@@ -18,71 +18,58 @@
 
 | circuit_id | 标题 | 类型 | 器件数 | 关键芯片 | 摘要 |
 | --- | --- | --- | --- | --- | --- |
-| `bridge-monitor-485` | 485 | label | 4 | - | 485：4 个器件；关键芯片 无 U 类芯片；网络 $1N210, $1N401, 12V |
-| `bridge-monitor-7-4v-to-12v` | 7.4V to 12V | label | 17 | U6(KF301-5.0-3P)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U9(ICM-42688P-HXY) | 7.4V to 12V：17 个器件；关键芯片 U6(KF301-5.0-3P)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U9(ICM-42688P-HXY)；网络 $1N15, $1N20, $1N26, $1N290, $1N305, $1N306, $1N309, +12 |
-| `bridge-monitor-7-4v-to-5v` | 7.4V to 5V | label | 8 | U6(KF301-5.0-3P) | 7.4V to 5V：8 个器件；关键芯片 U6(KF301-5.0-3P)；网络 $1N306, $1N309, +12V, 5V, GND, IN, VCC |
-| `bridge-monitor-dc-boost` | DC-BOOST | label | 7 | U5(TPS5450DDA)、U1(SS-12D00-G3) | DC-BOOST：7 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N26, 5V, 8.4V, B+, BATTER, GND |
-| `bridge-monitor-dc-buck` | DC-BUCK | label | 2 | - | DC-BUCK：2 个器件；关键芯片 无 U 类芯片；网络 3.3V, 5V, GND |
-| `bridge-monitor-dc12v4-5a-input` | DC12V4.5A-INPUT | label | 1 | - | DC12V4.5A-INPUT：1 个器件；关键芯片 无 U 类芯片；网络 - |
-| `bridge-monitor-gpio19` | GPIO19高电平即可开始充电 | label | 14 | U23(TP5100) | GPIO19高电平即可开始充电：14 个器件；关键芯片 U23(TP5100)；网络 $1N221, $1N226, $1N286, $1N289, $1N290, 8.4V, A0, BAT+, BATTER, CHARGE_EN, CHRG, GND |
-| `bridge-monitor-ldo` | LDO | label | 12 | U5(TPS5450DDA)、U1(SS-12D00-G3) | LDO：12 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N26, 3.3V, 5V, B+, BATTER, BOOT, EN, GND, RXD0, TXD0 |
-| `bridge-monitor-lora` | Lora | label | 34 | U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U2(AMS1117-3.3V)、U5(TPS5450DDA)、U23(TP5100) | Lora：34 个器件；关键芯片 U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U2(AMS1117-3.3V)、U5(TPS5450DDA)、U23(TP5100)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N15, $1N2 |
-| `bridge-monitor-rs485-ttl` | RS485转TTL | label | 14 | U18(SP485EEN-L/TR) | RS485转TTL：14 个器件；关键芯片 U18(SP485EEN-L/TR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, 5V, A+, B-, GND, RS485_RX, RS485_TX |
-| `bridge-monitor-tp5100` | TP5100充放一体核心 | label | 27 | U23(TP5100) | TP5100充放一体核心：27 个器件；关键芯片 U23(TP5100)；网络 $1N221, $1N226, $1N289, $1N290, $1N330, $1N332, 12V, 3.3V, 5V, 8.4V, A0, BAT+ |
-| `bridge-monitor-tvs` | TVS 防静电和浪涌 | label | 13 | U18(SP485EEN-L/TR) | TVS 防静电和浪涌：13 个器件；关键芯片 U18(SP485EEN-L/TR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, 5V, A+, B-, GND, RS485_RX, RS485_TX |
-| `bridge-monitor-c-78e0045b` | 不必要时不焊接 | label | 23 | U23(TP5100) | 不必要时不焊接：23 个器件；关键芯片 U23(TP5100)；网络 $1N221, $1N226, $1N290, $1N330, $1N332, $1N398, 12V, 3.3V, 8.4V, BAT+, CHRG, CHRG_NC |
-| `bridge-monitor-c-ba0e121f` | 主控 | label | 9 | U18(SP485EEN-L/TR) | 主控：9 个器件；关键芯片 U18(SP485EEN-L/TR)；网络 $1N103, $1N104, $1N109, $1N114, A+, B-, GND, RS485_RX, RS485_TX |
-| `bridge-monitor-c-9dfda16c` | 主控芯片供电 | label | 9 | U5(TPS5450DDA)、U1(SS-12D00-G3) | 主控芯片供电：9 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N26, 3.3V, 5V, 8.4V, B+, BATTER, GND |
-| `bridge-monitor-c-b4a02f24` | 充电控制 | label | 27 | U1(SS-12D00-G3)、U23(TP5100) | 充电控制：27 个器件；关键芯片 U1(SS-12D00-G3)、U23(TP5100)；网络 $1N221, $1N226, $1N286, $1N289, $1N290, $1N330, $1N332, 12V, 3.3V, 8.4V, A0, A1 |
-| `bridge-monitor-c-9a6e493c` | 外设供电控制 | label | 2 | - | 外设供电控制：2 个器件；关键芯片 无 U 类芯片；网络 - |
-| `bridge-monitor-8-4v` | 当前阻值最大输入支持8.4V | label | 9 | U5(TPS5450DDA)、U1(SS-12D00-G3) | 当前阻值最大输入支持8.4V：9 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N26, 3.3V, 5V, B+, BATTER, GND, MD0 |
-| `bridge-monitor-page-a1697c23` | 振动/加速度监测板图纸（整页） | page | 104 | U2(AMS1117-3.3V)、U9(ICM-42688P-HXY)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U6(KF301-5.0-3P) | 振动/加速度监测板图纸：104 个器件，7 个芯片/模块，45 个离线网络；标签 模拟地, DC12V4.5A-INPUT, 电源/光伏板均可, 电池充放, DC-BOOST, 7.4V to 12V |
-| `bridge-monitor-c-2124a0f1` | 模拟地 | label | 26 | U1(SS-12D00-G3)、U23(TP5100) | 模拟地：26 个器件；关键芯片 U1(SS-12D00-G3)、U23(TP5100)；网络 $1N221, $1N226, $1N289, $1N290, $1N330, $1N332, 12V, 3.3V, 8.4V, A0, A3, B+ |
-| `bridge-monitor-c-0a598d80` | 烧录 | label | 2 | - | 烧录：2 个器件；关键芯片 无 U 类芯片；网络 - |
-| `bridge-monitor-c-69b622fb` | 烧录引脚 | label | 2 | - | 烧录引脚：2 个器件；关键芯片 无 U 类芯片；网络 3.3V, 5V, BOOT, GND, RXD0, TXD0 |
-| `bridge-monitor-c-e5baba0f` | 电池 | label | 5 | - | 电池：5 个器件；关键芯片 无 U 类芯片；网络 $1N210, $1N401, 12V, 3.3V, GND, IO38 |
-| `bridge-monitor-c-ff6ee098` | 电池充放 | label | 23 | U23(TP5100) | 电池充放：23 个器件；关键芯片 U23(TP5100)；网络 $1N221, $1N226, $1N290, $1N330, $1N332, 12V, 3.3V, 5V, 8.4V, BAT+, CHRG, CHRG_NC |
-| `bridge-monitor-c-0eeea571` | 电源/光伏板均可 | label | 1 | - | 电源/光伏板均可：1 个器件；关键芯片 无 U 类芯片；网络 - |
-| `bridge-monitor-c-52e52d29` | 电源指示灯 | label | 27 | U23(TP5100) | 电源指示灯：27 个器件；关键芯片 U23(TP5100)；网络 $1N221, $1N226, $1N290, $1N330, $1N332, $1N83, 12V, 3.3V, 8.4V, BAT+, CHRG, CHRG_NC |
-| `bridge-monitor-12v-to-5v` | 12V to 5V | label | 6 | U9(ICM-42688P-HXY)、U8(TPS5450DDA) | 12V to 5V：6 个器件；关键芯片 U9(ICM-42688P-HXY)、U8(TPS5450DDA)；网络 3.3V, 5V, GND, SPI_ICM_CS, SPI_ICM_INT, SPI_MISO, SPI_MOSI, SPI_SCK |
-| `bridge-monitor-dc-buck-2` | DC-BUCK | label | 11 | U5(TPS5450DDA)、U1(SS-12D00-G3) | DC-BUCK：11 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N26, $1N306, 5V, B+, BATTER, GND |
-| `bridge-monitor-dc12v-input` | DC12V-INPUT | label | 4 | U26(SS-12D00-G3) | DC12V-INPUT：4 个器件；关键芯片 U26(SS-12D00-G3)；网络 $1N401, IN |
-| `bridge-monitor-esp32-c3-wroom-02-n8` | ESP32-C3-WROOM-02-N8 | label | 14 | U14(ADS1115IDGSR) | ESP32-C3-WROOM-02-N8：14 个器件；关键芯片 U14(ADS1115IDGSR)；网络 12V, 3.3V, 8.4V, A0, A1, A2, A3, GND, IIC_SCL, IIC_SDA, IN |
-| `bridge-monitor-esp32-s3-wroom-1u-n16r8` | ESP32-S3-WROOM-1U-N16R8 | label | 2 | - | ESP32-S3-WROOM-1U-N16R8：2 个器件；关键芯片 无 U 类芯片；网络 3.3V, GND |
-| `bridge-monitor-i2c-spi` | I2C & SPI | label | 40 | U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)、U5(TPS5450DDA)、U14(ADS1115IDGSR) | I2C & SPI：40 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N15,  |
-| `bridge-monitor-ldo-2` | LDO | label | 31 | U18(SP485EEN-L/TR)、U14(ADS1115IDGSR) | LDO：31 个器件；关键芯片 U18(SP485EEN-L/TR)、U14(ADS1115IDGSR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N83, 12V, 3.3V, 5V, 8.4V, A+, A0 |
-| `bridge-monitor-rs485-ttl-load-sw` | RS485-TTL&LOAD_SW | label | 39 | U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U14(ADS1115IDGSR) | RS485-TTL&LOAD_SW：39 个器件；关键芯片 U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N15, $1 |
-| `bridge-monitor-tvs-2` | TVS 防静电和浪涌 | label | 40 | U6(KF301-5.0-3P)、U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)、U5(TPS5450DDA) | TVS 防静电和浪涌：40 个器件；关键芯片 U6(KF301-5.0-3P)、U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)、U5(TPS5450DDA)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N15,  |
-| `bridge-monitor-typec-otg` | TYPEC--OTG | label | 25 | U17(ESP32-S3-WROOM-1U-N4)、U5(TPS5450DDA)、U1(SS-12D00-G3) | TYPEC--OTG：25 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N221, $1N26, $1N286, $1N289, $1N290, $1N306, $1N397 |
-| `bridge-monitor-uart0` | UART0 | label | 8 | U17(ESP32-S3-WROOM-1U-N4) | UART0：8 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)；网络 $1N286, 12V_EN, 3.3V, 5V, BOOT, CHARGE_EN, CHRG_NC, EN, GND, IIC_SCL, IIC_SDA, IO1 |
-| `bridge-monitor-c-4ca583f8` | 主控芯片供电 | label | 37 | U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U14(ADS1115IDGSR) | 主控芯片供电：37 个器件；关键芯片 U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N15, $1N20, $1N26, |
-| `bridge-monitor-c-d5dc67f3` | 倾角采集 | label | 12 | U5(TPS5450DDA)、U1(SS-12D00-G3) | 倾角采集：12 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N226, $1N26, $1N306, 3.3V, 5V, B+, BATTER, GND |
-| `bridge-monitor-0-20ma` | 双路模拟量采集【0-20mA】 | label | 11 | U14(ADS1115IDGSR) | 双路模拟量采集【0-20mA】：11 个器件；关键芯片 U14(ADS1115IDGSR)；网络 12V, 3.3V, 8.4V, A0, A1, A2, A3, GND, IIC_SCL, IIC_SDA |
-| `bridge-monitor-page-v2` | 桥梁监测主板V2图纸（整页） | page | 114 | U1(SS-12D00-G3)、U17(ESP32-S3-WROOM-1U-N4)、U9(ICM-42688P-HXY)、U8(TPS5450DDA)、U26(SS-12D00-G3) | 桥梁监测主板V2图纸：114 个器件，10 个芯片/模块，59 个离线网络；标签 I2C & SPI, UART0, ESP32-S3-WROOM-1U-N16R8, 35、36、37
-已被PSRAM占用, TYPEC--OTG, 主控芯片供电 |
-| `bridge-monitor-adc` | 预留ADC | label | 37 | U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U2(AMS1117-3.3V)、U5(TPS5450DDA)、U14(ADS1115IDGSR) | 预留ADC：37 个器件；关键芯片 U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U2(AMS1117-3.3V)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N1 |
-| `bridge-monitor-7-4v-to-5v-2` | 7.4V to 5V | label | 31 | U5(TPS5450DDA)、U1(SS-12D00-G3)、U14(ADS1115IDGSR)、U16(MT3608B) | 7.4V to 5V：31 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)、U14(ADS1115IDGSR)、U16(MT3608B)；网络 $1N15, $1N20, $1N26, $1N290, $1N305, $1N306, $1N309, +12V, 12V |
-| `bridge-monitor-as32-ttl-1w` | AS32-TTL-1W | label | 5 | - | AS32-TTL-1W：5 个器件；关键芯片 无 U 类芯片；网络 3.3V, 5V, GND, LoRa_RX, LoRa_TX, MD0, MD1 |
-| `bridge-monitor-dc-buck-3` | DC-BUCK | label | 40 | U1(SS-12D00-G3)、U26(SS-12D00-G3)、U5(TPS5450DDA)、U23(TP5100)、U14(ADS1115IDGSR) | DC-BUCK：40 个器件；关键芯片 U1(SS-12D00-G3)、U26(SS-12D00-G3)、U5(TPS5450DDA)、U23(TP5100)、U14(ADS1115IDGSR)、U16(MT3608B)；网络 $1N15, $1N20, $1N210, $1N221, $1N226 |
-| `bridge-monitor-dc12v1a-input` | DC12V1A-INPUT | label | 6 | U26(SS-12D00-G3) | DC12V1A-INPUT：6 个器件；关键芯片 U26(SS-12D00-G3)；网络 $1N210, $1N401, 12V, GND, IN |
-| `bridge-monitor-lora-2` | LoRa预留 | label | 5 | - | LoRa预留：5 个器件；关键芯片 无 U 类芯片；网络 3.3V, 5V, GND, LoRa_RX, LoRa_TX, MD0, MD1 |
-| `bridge-monitor-rs485-ttl-2` | RS485转TTL | label | 15 | U18(SP485EEN-L/TR) | RS485转TTL：15 个器件；关键芯片 U18(SP485EEN-L/TR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, 5V, A+, B-, GND, RS485_RX, RS485_TX |
-| `bridge-monitor-rst` | RST | label | 28 | U17(ESP32-S3-WROOM-1U-N4)、U14(ADS1115IDGSR) | RST：28 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U14(ADS1115IDGSR)；网络 $1N286, $1N290, $1N305, 12V, 12V_EN, 3.3V, 5V, 8.4V, A0, A1, A2, A3 |
-| `bridge-monitor-tvs-3` | TVS 防静电和浪涌 | label | 20 | U6(KF301-5.0-3P)、U18(SP485EEN-L/TR)、U16(MT3608B) | TVS 防静电和浪涌：20 个器件；关键芯片 U6(KF301-5.0-3P)、U18(SP485EEN-L/TR)、U16(MT3608B)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N305, $1N306, $1N309, +12V, 5V, A |
-| `bridge-monitor-typec-otg-2` | TYPEC--OTG | label | 28 | U16(MT3608B)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U23(TP5100)、U14(ADS1115IDGSR) | TYPEC--OTG：28 个器件；关键芯片 U16(MT3608B)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U23(TP5100)、U14(ADS1115IDGSR)；网络 $1N15, $1N20, $1N221, $1N226, $1N26, $1N289, $1N29 |
-| `bridge-monitor-uart0-2` | UART0 | label | 29 | U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR) | UART0：29 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N286, $1N305, 12V_EN, 3.3V, 5V, A+, B- |
-| `bridge-monitor-c-5f2ab890` | 主控 | label | 18 | U17(ESP32-S3-WROOM-1U-N4)、U23(TP5100)、U16(MT3608B) | 主控：18 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U23(TP5100)、U16(MT3608B)；网络 $1N221, $1N226, $1N286, $1N289, $1N305, $1N306, $1N309, $1N330, $1N332, 12V_EN, 3 |
-| `bridge-monitor-c-8ddd5a11` | 充电控制 | label | 40 | U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)、U23(TP5100) | 充电控制：40 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)、U23(TP5100)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N221, $1N226, $1N286, $1N289, $ |
-| `bridge-monitor-0-20ma-2` | 双路模拟量采集【0-20mA】 | label | 40 | U17(ESP32-S3-WROOM-1U-N4)、U23(TP5100)、U14(ADS1115IDGSR) | 双路模拟量采集【0-20mA】：40 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U23(TP5100)、U14(ADS1115IDGSR)；网络 $1N221, $1N226, $1N290, $1N330, $1N332, 12V, 12V_EN, 3.3V, 5V,  |
-| `bridge-monitor-c-06278130` | 备用 | label | 40 | U17(ESP32-S3-WROOM-1U-N4)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U23(TP5100)、U14(ADS1115IDGSR) | 备用：40 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U23(TP5100)、U14(ADS1115IDGSR)、U16(MT3608B)；网络 $1N15, $1N20, $1N221, $1N226, $1 |
-| `bridge-monitor-c-6880f86a` | 外设供电控制 | label | 29 | U17(ESP32-S3-WROOM-1U-N4)、U6(KF301-5.0-3P)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U16(MT3608B) | 外设供电控制：29 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U6(KF301-5.0-3P)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U16(MT3608B)；网络 $1N15, $1N20, $1N26, $1N286, $1N305, $1N3 |
-| `bridge-monitor-c-8db22c15` | 姿态检测 | label | 18 | U14(ADS1115IDGSR)、U9(ICM-42688P-HXY) | 姿态检测：18 个器件；关键芯片 U14(ADS1115IDGSR)、U9(ICM-42688P-HXY)；网络 $1N290, 12V, 3.3V, 8.4V, A0, A1, A2, A3, BAT+, BATTER, GND, IIC_SCL |
-| `bridge-monitor-c-032961f2` | 板载温湿度采集 | label | 4 | U11(SHT40-AD1B-R2)、U2(AMS1117-3.3V) | 板载温湿度采集：4 个器件；关键芯片 U11(SHT40-AD1B-R2)、U2(AMS1117-3.3V)；网络 $1N83, 3.3V, 5V, GND, IIC_SCL, IIC_SDA |
-| `bridge-monitor-page-9c3b7a3b` | 桥梁监测主板图纸（整页） | page | 123 | U16(MT3608B)、U17(ESP32-S3-WROOM-1U-N4)、U9(ICM-42688P-HXY)、U14(ADS1115IDGSR)、U1(SS-12D00-G3) | 桥梁监测主板图纸：123 个器件，12 个芯片/模块，49 个离线网络；标签 备用, TYPEC--OTG, RST, UART0, A0--电池电压
-A1--模拟量采集通道一
-A2--模拟量采集通道二
-A3--12V输入采集, 外设供电控制 |
-| `bridge-monitor-boost` | 电池Boost电路 | label | 21 | U6(KF301-5.0-3P)、U17(ESP32-S3-WROOM-1U-N4)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U16(MT3608B) | 电池Boost电路：21 个器件；关键芯片 U6(KF301-5.0-3P)、U17(ESP32-S3-WROOM-1U-N4)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U16(MT3608B)；网络 $1N15, $1N20, $1N26, $1N305, $1N306, $ |
+| `bridge-monitor-485` | 485 | label | 4 | - | 485：主要由 F1(SMD1812-150-16)、D8(LESD5D5.0CT1G)、CN2、D7(SS54) 等外围器件组成；共 4 个器件；信号网络：无（仅电源/地） |
+| `bridge-monitor-7-4v-to-12v` | 7.4V to 12V | label | 17 | U1(SS-12D00-G3)、U5(TPS5450DDA)、U9(ICM-42688P-HXY)、U6(KF301-5.0-3P) | 7.4V to 12V：关键芯片 U1(SS-12D00-G3)、U5(TPS5450DDA)、U9(ICM-42688P-HXY)、U6(KF301-5.0-3P)；共 17 个器件；信号网络：+12V、12V_EN、8.4V、A0、B+、BAT+、BATTER、SPI_ICM_CS |
+| `bridge-monitor-7-4v-to-5v` | 7.4V to 5V | label | 8 | U6(KF301-5.0-3P) | 7.4V to 5V：关键芯片 U6(KF301-5.0-3P)；共 8 个器件；信号网络：+12V |
+| `bridge-monitor-dc-boost` | DC-BOOST | label | 7 | U1(SS-12D00-G3)、U5(TPS5450DDA) | DC-BOOST：关键芯片 U1(SS-12D00-G3)、U5(TPS5450DDA)；共 7 个器件；信号网络：8.4V、B+、BATTER |
+| `bridge-monitor-gpio19` | GPIO19高电平即可开始充电 | label | 14 | U23(TP5100) | GPIO19高电平即可开始充电：关键芯片 U23(TP5100)；共 14 个器件；信号网络：8.4V、A0、BAT+、BATTER、CHARGE_EN、CHRG、LX、STDBY |
+| `bridge-monitor-ldo` | LDO | label | 12 | U5(TPS5450DDA)、U1(SS-12D00-G3) | LDO：关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；共 12 个器件；信号网络：B+、BATTER、BOOT、EN、RXD0、TXD0 |
+| `bridge-monitor-lora` | Lora | label | 30 | U1(SS-12D00-G3)、U23(TP5100)、U2(AMS1117-3.3V) | Lora：关键芯片 U1(SS-12D00-G3)、U23(TP5100)、U2(AMS1117-3.3V)；共 30 个器件；信号网络：8.4V、A0、B+、BAT+、BATTER、CHRG、LX、RS485_TX |
+| `bridge-monitor-rs485-ttl` | RS485转TTL | label | 14 | U18(SP485EEN-L/TR) | RS485转TTL：关键芯片 U18(SP485EEN-L/TR)；共 14 个器件；信号网络：A+、B-、RS485_RX、RS485_TX |
+| `bridge-monitor-tp5100` | TP5100充放一体核心 | label | 27 | U23(TP5100) | TP5100充放一体核心：关键芯片 U23(TP5100)；共 27 个器件；信号网络：8.4V、A0、BAT+、BATTER、CHRG、CHRG_NC、EN、LX |
+| `bridge-monitor-tvs` | TVS 防静电和浪涌 | label | 13 | U18(SP485EEN-L/TR) | TVS 防静电和浪涌：关键芯片 U18(SP485EEN-L/TR)；共 13 个器件；信号网络：A+、B-、RS485_RX、RS485_TX |
+| `bridge-monitor-c-78e0045b` | 不必要时不焊接 | label | 23 | U23(TP5100) | 不必要时不焊接：关键芯片 U23(TP5100)；共 23 个器件；信号网络：8.4V、BAT+、CHRG、CHRG_NC、LX、STDBY、VIN、VS |
+| `bridge-monitor-c-ba0e121f` | 主控 | label | 9 | U18(SP485EEN-L/TR) | 主控：关键芯片 U18(SP485EEN-L/TR)；共 9 个器件；信号网络：A+、B-、RS485_RX、RS485_TX |
+| `bridge-monitor-c-9dfda16c` | 主控芯片供电 | label | 9 | U5(TPS5450DDA)、U1(SS-12D00-G3) | 主控芯片供电：关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；共 9 个器件；信号网络：8.4V、B+、BATTER |
+| `bridge-monitor-c-b4a02f24` | 充电控制 | label | 27 | U1(SS-12D00-G3)、U23(TP5100) | 充电控制：关键芯片 U1(SS-12D00-G3)、U23(TP5100)；共 27 个器件；信号网络：8.4V、A0、A1、B+、BAT+、BATTER、CHRG、CHRG_NC |
+| `bridge-monitor-8-4v` | 当前阻值最大输入支持8.4V | label | 9 | U5(TPS5450DDA)、U1(SS-12D00-G3) | 当前阻值最大输入支持8.4V：关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；共 9 个器件；信号网络：B+、BATTER、MD0 |
+| `bridge-monitor-page-a1697c23` | 振动/加速度监测板图纸（整页） | page | 104 | U2(AMS1117-3.3V)、U9(ICM-42688P-HXY)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U6(KF301-5.0-3P) | 振动/加速度监测板图纸：整页 104 个器件，45 个离线网络；关键芯片 U2(AMS1117-3.3V)、U9(ICM-42688P-HXY)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U6(KF301-5.0-3P)、U23(TP5100) |
+| `bridge-monitor-c-2124a0f1` | 模拟地 | label | 26 | U1(SS-12D00-G3)、U23(TP5100) | 模拟地：关键芯片 U1(SS-12D00-G3)、U23(TP5100)；共 26 个器件；信号网络：8.4V、A0、A3、B+、BAT+、BATTER、CHRG、CHRG_NC |
+| `bridge-monitor-c-e5baba0f` | 电池 | label | 5 | - | 电池：主要由 F1(SMD1812-150-16)、SW2(TS-1088-AR02016)、C8(4.7uF)、D3(SS54) 等外围器件组成；共 5 个器件；信号网络：IO38 |
+| `bridge-monitor-c-ff6ee098` | 电池充放 | label | 23 | U23(TP5100) | 电池充放：关键芯片 U23(TP5100)；共 23 个器件；信号网络：8.4V、BAT+、CHRG、CHRG_NC、LX、STDBY、VIN、VS |
+| `bridge-monitor-c-52e52d29` | 电源指示灯 | label | 27 | U23(TP5100) | 电源指示灯：关键芯片 U23(TP5100)；共 27 个器件；信号网络：8.4V、BAT+、CHRG、CHRG_NC、LX、MD0、MD1、SPI_ICM_CS |
+| `bridge-monitor-12v-to-5v` | 12V to 5V | label | 6 | U9(ICM-42688P-HXY)、U8(TPS5450DDA) | 12V to 5V：关键芯片 U9(ICM-42688P-HXY)、U8(TPS5450DDA)；共 6 个器件；信号网络：SPI_ICM_CS、SPI_ICM_INT、SPI_MISO、SPI_MOSI、SPI_SCK |
+| `bridge-monitor-dc-buck-2` | DC-BUCK | label | 11 | U1(SS-12D00-G3)、U5(TPS5450DDA) | DC-BUCK：关键芯片 U1(SS-12D00-G3)、U5(TPS5450DDA)；共 11 个器件；信号网络：B+、BATTER |
+| `bridge-monitor-dc12v-input` | DC12V-INPUT | label | 4 | U26(SS-12D00-G3) | DC12V-INPUT：关键芯片 U26(SS-12D00-G3)；共 4 个器件；信号网络：无（仅电源/地） |
+| `bridge-monitor-esp32-c3-wroom-02-n8` | ESP32-C3-WROOM-02-N8 | label | 14 | U14(ADS1115IDGSR) | ESP32-C3-WROOM-02-N8：关键芯片 U14(ADS1115IDGSR)；共 14 个器件；信号网络：8.4V、A0、A1、A2、A3、IIC_SCL、IIC_SDA |
+| `bridge-monitor-i2c-spi` | I2C & SPI | label | 30 | U17(ESP32-S3-WROOM-1U-N4)、U5(TPS5450DDA)、U18(SP485EEN-L/TR)、U14(ADS1115IDGSR) | I2C & SPI：关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U5(TPS5450DDA)、U18(SP485EEN-L/TR)、U14(ADS1115IDGSR)；共 30 个器件；信号网络：12V_EN、8.4V、A0、A1、A2、A3、B+、B- |
+| `bridge-monitor-ldo-2` | LDO | label | 30 | U18(SP485EEN-L/TR)、U14(ADS1115IDGSR) | LDO：关键芯片 U18(SP485EEN-L/TR)、U14(ADS1115IDGSR)；共 30 个器件；信号网络：8.4V、A+、A0、A1、A2、A3、B-、IIC_SCL |
+| `bridge-monitor-rs485-ttl-load-sw` | RS485-TTL&LOAD_SW | label | 30 | U5(TPS5450DDA)、U18(SP485EEN-L/TR)、U14(ADS1115IDGSR) | RS485-TTL&LOAD_SW：关键芯片 U5(TPS5450DDA)、U18(SP485EEN-L/TR)、U14(ADS1115IDGSR)；共 30 个器件；信号网络：A+、A0、A1、A2、A3、B+、B-、IIC_SCL |
+| `bridge-monitor-tvs-2` | TVS 防静电和浪涌 | label | 30 | U17(ESP32-S3-WROOM-1U-N4)、U5(TPS5450DDA)、U6(KF301-5.0-3P)、U18(SP485EEN-L/TR) | TVS 防静电和浪涌：关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U5(TPS5450DDA)、U6(KF301-5.0-3P)、U18(SP485EEN-L/TR)；共 30 个器件；信号网络：+12V、12V_EN、A+、B+、B-、BAT+、BOOT、CHARGE_EN |
+| `bridge-monitor-typec-otg` | TYPEC--OTG | label | 22 | U1(SS-12D00-G3)、U17(ESP32-S3-WROOM-1U-N4)、U5(TPS5450DDA) | TYPEC--OTG：关键芯片 U1(SS-12D00-G3)、U17(ESP32-S3-WROOM-1U-N4)、U5(TPS5450DDA)；共 22 个器件；信号网络：12V_EN、B+、BAT+、BATTER、BOOT、CHARGE_EN、CHRG_NC、EN |
+| `bridge-monitor-c-2fcbd7e7` | 主控芯片供电 | label | 30 | U1(SS-12D00-G3)、U5(TPS5450DDA)、U18(SP485EEN-L/TR)、U14(ADS1115IDGSR) | 主控芯片供电：关键芯片 U1(SS-12D00-G3)、U5(TPS5450DDA)、U18(SP485EEN-L/TR)、U14(ADS1115IDGSR)；共 30 个器件；信号网络：8.4V、A+、A0、A1、A2、A3、B+、B- |
+| `bridge-monitor-c-6e98e0ec` | 倾角采集 | label | 12 | U1(SS-12D00-G3)、U5(TPS5450DDA) | 倾角采集：关键芯片 U1(SS-12D00-G3)、U5(TPS5450DDA)；共 12 个器件；信号网络：B+、BATTER |
+| `bridge-monitor-0-20ma` | 双路模拟量采集【0-20mA】 | label | 11 | U14(ADS1115IDGSR) | 双路模拟量采集【0-20mA】：关键芯片 U14(ADS1115IDGSR)；共 11 个器件；信号网络：8.4V、A0、A1、A2、A3、IIC_SCL、IIC_SDA |
+| `bridge-monitor-page-v2` | 桥梁监测主板V2图纸（整页） | page | 114 | U1(SS-12D00-G3)、U17(ESP32-S3-WROOM-1U-N4)、U9(ICM-42688P-HXY)、U8(TPS5450DDA)、U26(SS-12D00-G3) | 桥梁监测主板V2图纸：整页 114 个器件，59 个离线网络；关键芯片 U1(SS-12D00-G3)、U17(ESP32-S3-WROOM-1U-N4)、U9(ICM-42688P-HXY)、U8(TPS5450DDA)、U26(SS-12D00-G3)、U18(SP485EEN-L/TR) |
+| `bridge-monitor-adc` | 预留ADC | label | 30 | U1(SS-12D00-G3)、U2(AMS1117-3.3V)、U5(TPS5450DDA)、U14(ADS1115IDGSR) | 预留ADC：关键芯片 U1(SS-12D00-G3)、U2(AMS1117-3.3V)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；共 30 个器件；信号网络：8.4V、A0、A1、A2、A3、B+、B-、BATTER |
+| `bridge-monitor-7-4v-to-5v-2` | 7.4V to 5V | label | 30 | U1(SS-12D00-G3)、U16(MT3608B)、U5(TPS5450DDA)、U14(ADS1115IDGSR) | 7.4V to 5V：关键芯片 U1(SS-12D00-G3)、U16(MT3608B)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；共 30 个器件；信号网络：+12V、12V_EN、8.4V、A0、A1、A2、A3、B+ |
+| `bridge-monitor-as32-ttl-1w` | AS32-TTL-1W | label | 5 | - | AS32-TTL-1W：主要由 R5(NC)、H1(HDR-F_2.54_1x7P)、R8(NC)、R7(NC) 等外围器件组成；共 5 个器件；信号网络：LoRa_RX、LoRa_TX、MD0、MD1 |
+| `bridge-monitor-dc-buck-3` | DC-BUCK | label | 30 | U1(SS-12D00-G3)、U16(MT3608B)、U26(SS-12D00-G3)、U5(TPS5450DDA)、U14(ADS1115IDGSR) | DC-BUCK：关键芯片 U1(SS-12D00-G3)、U16(MT3608B)、U26(SS-12D00-G3)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；共 30 个器件；信号网络：+12V、8.4V、A0、A1、A2、A3、B+、BAT+ |
+| `bridge-monitor-dc12v1a-input` | DC12V1A-INPUT | label | 6 | U26(SS-12D00-G3) | DC12V1A-INPUT：关键芯片 U26(SS-12D00-G3)；共 6 个器件；信号网络：无（仅电源/地） |
+| `bridge-monitor-lora-2` | LoRa预留 | label | 5 | - | LoRa预留：主要由 R5(NC)、H1(HDR-F_2.54_1x7P)、R8(NC)、R7(NC) 等外围器件组成；共 5 个器件；信号网络：LoRa_RX、LoRa_TX、MD0、MD1 |
+| `bridge-monitor-rs485-ttl-2` | RS485转TTL | label | 15 | U18(SP485EEN-L/TR) | RS485转TTL：关键芯片 U18(SP485EEN-L/TR)；共 15 个器件；信号网络：A+、B-、RS485_RX、RS485_TX |
+| `bridge-monitor-rst` | RST | label | 22 | U17(ESP32-S3-WROOM-1U-N4)、U14(ADS1115IDGSR) | RST：关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U14(ADS1115IDGSR)；共 22 个器件；信号网络：12V_EN、8.4V、A0、A1、A2、A3、BAT+、BATTER |
+| `bridge-monitor-tvs-3` | TVS 防静电和浪涌 | label | 20 | U16(MT3608B)、U6(KF301-5.0-3P)、U18(SP485EEN-L/TR) | TVS 防静电和浪涌：关键芯片 U16(MT3608B)、U6(KF301-5.0-3P)、U18(SP485EEN-L/TR)；共 20 个器件；信号网络：+12V、A+、B+、B-、RS485_RX、RS485_TX |
+| `bridge-monitor-typec-otg-2` | TYPEC--OTG | label | 28 | U1(SS-12D00-G3)、U23(TP5100)、U16(MT3608B)、U5(TPS5450DDA)、U14(ADS1115IDGSR) | TYPEC--OTG：关键芯片 U1(SS-12D00-G3)、U23(TP5100)、U16(MT3608B)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；共 28 个器件；信号网络：8.4V、A0、A1、A2、A3、B+、BAT+、BATTER |
+| `bridge-monitor-c-1b05082b` | 主控 | label | 3 | U17(ESP32-S3-WROOM-1U-N4) | 主控：关键芯片 U17(ESP32-S3-WROOM-1U-N4)；共 3 个器件；信号网络：12V_EN、BOOT、CHARGE_EN、CHRG_NC、EN、IIC_SCL、IIC_SDA、IO1 |
+| `bridge-monitor-c-d040ab34` | 充电控制 | label | 30 | U23(TP5100)、U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR) | 充电控制：关键芯片 U23(TP5100)、U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)；共 30 个器件；信号网络：12V_EN、8.4V、A0、BAT+、BATTER、BOOT、CHARGE_EN、CHRG |
+| `bridge-monitor-0-20ma-2` | 双路模拟量采集【0-20mA】 | label | 30 | U23(TP5100)、U17(ESP32-S3-WROOM-1U-N4)、U14(ADS1115IDGSR) | 双路模拟量采集【0-20mA】：关键芯片 U23(TP5100)、U17(ESP32-S3-WROOM-1U-N4)、U14(ADS1115IDGSR)；共 30 个器件；信号网络：12V_EN、8.4V、A0、A1、A2、A3、BAT+、BOOT |
+| `bridge-monitor-c-06278130` | 备用 | label | 30 | U1(SS-12D00-G3)、U23(TP5100) | 备用：关键芯片 U1(SS-12D00-G3)、U23(TP5100)；共 30 个器件；信号网络：8.4V、A3、B+、BAT+、BATTER、CHRG、CHRG_NC、IO38 |
+| `bridge-monitor-c-0785339b` | 外设供电控制 | label | 21 | U1(SS-12D00-G3)、U17(ESP32-S3-WROOM-1U-N4)、U16(MT3608B)、U5(TPS5450DDA)、U6(KF301-5.0-3P) | 外设供电控制：关键芯片 U1(SS-12D00-G3)、U17(ESP32-S3-WROOM-1U-N4)、U16(MT3608B)、U5(TPS5450DDA)、U6(KF301-5.0-3P)；共 21 个器件；信号网络：+12V、12V_EN、8.4V、B+、BATTER、BOOT、CHARG |
+| `bridge-monitor-c-b5e45f58` | 姿态检测 | label | 18 | U9(ICM-42688P-HXY)、U14(ADS1115IDGSR) | 姿态检测：关键芯片 U9(ICM-42688P-HXY)、U14(ADS1115IDGSR)；共 18 个器件；信号网络：8.4V、A0、A1、A2、A3、BAT+、BATTER、IIC_SCL |
+| `bridge-monitor-c-2c684ab4` | 板载温湿度采集 | label | 11 | U11(SHT40-AD1B-R2)、U17(ESP32-S3-WROOM-1U-N4)、U2(AMS1117-3.3V) | 板载温湿度采集：关键芯片 U11(SHT40-AD1B-R2)、U17(ESP32-S3-WROOM-1U-N4)、U2(AMS1117-3.3V)；共 11 个器件；信号网络：12V_EN、BOOT、CHARGE_EN、CHRG_NC、EN、IIC_SCL、IIC_SDA、IO1 |
+| `bridge-monitor-page-9c3b7a3b` | 桥梁监测主板图纸（整页） | page | 123 | U16(MT3608B)、U17(ESP32-S3-WROOM-1U-N4)、U9(ICM-42688P-HXY)、U14(ADS1115IDGSR)、U1(SS-12D00-G3) | 桥梁监测主板图纸：整页 123 个器件，49 个离线网络；关键芯片 U16(MT3608B)、U17(ESP32-S3-WROOM-1U-N4)、U9(ICM-42688P-HXY)、U14(ADS1115IDGSR)、U1(SS-12D00-G3)、U23(TP5100) |
+| `bridge-monitor-boost` | 电池Boost电路 | label | 21 | U1(SS-12D00-G3)、U17(ESP32-S3-WROOM-1U-N4)、U16(MT3608B)、U5(TPS5450DDA)、U6(KF301-5.0-3P) | 电池Boost电路：关键芯片 U1(SS-12D00-G3)、U17(ESP32-S3-WROOM-1U-N4)、U16(MT3608B)、U5(TPS5450DDA)、U6(KF301-5.0-3P)；共 21 个器件；信号网络：+12V、12V_EN、8.4V、B+、BATTER、BOOT、CH |
 
 ## 芯片 / 模块目录
 

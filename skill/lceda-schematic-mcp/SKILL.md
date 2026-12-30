@@ -29,6 +29,8 @@ description: >-
 | --- | --- | --- |
 | 开始前探测环境 | `lceda_status` | CLI 版本、bridge、模式、会话、库存配置 |
 | 看本机 API/格式文档 | `lceda_doc` | 先 `search`，再 `class_name`，再 `method_name`；`query_type=api|format` |
+| 行动手册（先出计划） | `create_action_manual` | 根据用户需求生成/完善行动手册：工程目录、工程名/id、检索关键词、复用/补齐/排版/校验/验收；确认后照着手册执行 |
+| 导入预检 | `preview_library_import` | 导入云端/历史工程前查重：库中已有/疑似多版本/重复/需确认，空白工程不导入 |
 | 查项目库 | `list_library_projects` | 列出完整 `.eprj3` 工程与规模（图页/PCB/器件/芯片/电路） |
 | 检索目录 | `search_catalog(query, kind)` | `kind=all/circuit/chip/component/project`；先搜芯片型号/功能词 |
 | 看电路记录 | `get_circuit(circuit_id)` | 器件清单（位号/型号/封装/立创/坐标）、关键芯片、网络、bbox、源工程/源文件 |
@@ -49,6 +51,7 @@ description: >-
 
 ## 标准工作流：从需求到可验证原理图
 
+0. **先出行动手册**：用 `create_action_manual` 根据用户需求生成/完善带工程目录、工程名/id、检索关键词、复用/补齐、排版、校验与验收清单的**行动手册**；逻辑完整经确认后再照着手册执行，并填写执行记录表。
 1. **探测与检索**：`lceda_status` → `search_catalog("ESP32-S3")` / `search_catalog("SHT40")` / `search_catalog("温湿度")` / `search_catalog("AMS1117")`。
 2. **阅读记录**：`get_chip` 看引脚网络/相邻外围/所在分区；`get_circuit` 看器件清单/网络/源文件；必要时打开源工程 `inspect_project` 或导出源图页 PNG 对照排版。
 3. **拷贝基线**：
@@ -56,7 +59,7 @@ description: >-
    - 用 `run_project_js` 做源级微调：删无关外设、调整器件/网络/位号；器件放置优先 `sch_SourcePrimitiveComponent.add`，连线 `sch_SourcePrimitiveWire.add`，网络标签 `sch_SourcePrimitiveAttribute.addNetLabel`；写后等 `waitForPersistReady` 与 `waitForAllDocsConsistent`。
    - 微调前先整目录备份；不要破坏原库工程（只操作克隆副本/新工程）。
 4. **补齐库外器件**：`search_library_device` → 选型（立创编号/封装/库存）→ `datasheet_links` 查阅手册典型应用 → 按手册放置（去耦电容、I2C 上拉、地址脚、复位/BOOT 等）。
-5. **排版规范**（对齐 `docs/drawing-route.md` / 校准记录）：A3 图框 + 标题栏字段齐全；功能分区框 + 加粗标题 TEXT；电源在上/左、主控居中、接口边沿、传感器与去耦靠芯片；100mil 网格对齐、导线只走横竖、文字不重叠；电源/信号/位号命名统一；NC 标记清楚。
+5. **排版规范**（对齐 `docs/绘制路线.md` / 校准记录）：A3 图框 + 标题栏字段齐全；功能分区框 + 加粗标题 TEXT；电源链在左上/上方（DC12V-INPUT → TVS/防浪涌 → DC-BUCK `12V to 5V`（TPS5450DDA+15uH）→ LDO `主控芯片供电`（MIC29302/AMS1117-3.3），模数分离 AGND/AVDD）；ESP32-S3 主控居右/中（PSRAM 占用 IO35/36/37 不得复用；晶振 12pF 可省外接电容）；I2C 温湿度 SHT40 + 4.7k 上拉 + 100nF；气体 BME680；`4.0寸TFT` + 触摸（SPI + CTP I2C）；ES8311 音频（I2S MCLK/SCLK/LRCK/DSDIN/ASDOUT + MIC/SPK）；RS485（SP485EEN，RS485_TX/RX）、ETHERNET--UART、LoRa；4 路继电器（KF301）、Button1~4 + EC11 编码器、WS2812 状态灯、预留 IO/测试焊盘；短注释紧贴模块（TVS 防静电和浪涌 / 12V to 5V / DC-BUCK / 模数分离 / NC）；100mil 网格对齐、导线只走横竖、文字不重叠；新位号统一 `R/C/U/J/TP/SW/LED` 并补齐型号/封装/立创编号。
 6. **校验闭环**：`validate_source`（严格）→ `inspect_project` → `export_netlist`（核对电源/地/I2C/EN/BOOT/去耦/悬空）→ `run_erc`（0 error，warning 逐条说明）。
 7. **视觉核对**：`export_page_png` → `zoom_schematic_image` 放大每个分区 + 网格检查文字/引脚/连线；改动后再次导出复核（“放大再确认、改后复核”）。
 8. **交付**：给出工程路径、网表摘要（器件/网络数）、ERC 结果、PNG 路径、已解决问题与遗留项；不要声称通过除非有工具输出证据。

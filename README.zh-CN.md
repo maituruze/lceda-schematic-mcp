@@ -55,15 +55,15 @@ dashboard/app.py       → Flask 测试上位机（浏览项目库、检索目�
 - **网表导出**：`export_netlist` 无头会话等待工程树/文档/画布屏障后导出 `JLCEDA` / `Protel2` 等网表，返回归约后的器件与网络
 - **原生 ERC/DRC**：`run_erc` 逐页执行 `sch_Drc.check(true, false, true)`，按严重度统计违规
 - **项目库 + 目录索引**：每个工程以完整 `.eprj3`（原理图 + PCB）存入 `library/projects/<slug>/`；`catalog.py` 生成可检索的**电路**（功能分区典型应用，如 `24V to 5V` → TPS5450DDA + 15uH + 反馈分压）、**芯片**（型号/立创编号/封装/引脚网络/相邻外围/所在分区）与器件索引，导出 SQLite + `library/index/<slug>.md` + `catalog.json`
-- **目录优先工具**：`list_library_projects`、`search_catalog`、`get_circuit`、`get_chip`、`clone_page_to_project`（拷贝源图页为新工程作为微调基线）、`run_project_js`（源级微调）
-- **绘制辅助**：`search_library_device`（目录无记录时搜嘉立创系统器件库）、`datasheet_links`（LCSC / Alldatasheet 手册链接）、`export_page_png` + `zoom_schematic_image`（导出图页 PNG；裁剪放大 + 坐标网格核对，借自 SayHand“放大再确认”）
+- **目录优先工具**：`list_library_projects`、`search_catalog`、`get_circuit`、`get_chip`、`clone_page_to_project`（拷贝源图页为新工程作为微调基线）、`run_project_js`（源级微调）、`preview_library_import`（导入前查重：库中已有/多版本/重复/需确认）、`create_action_manual`（按需求先生成含工程目录/工程名/检索/排版/校验的行动手册）
+- **绘制辅助**：`search_library_device`（目录无记录时搜嘉立创系统器件库）、`datasheet_links`（LCSC / Alldatasheet 手册链接）、`export_page_png` + `zoom_schematic_image`（导出图页 PNG 并自动压缩 699KB→135KB；裁剪放大 + 坐标网格核对，借自 SayHand“放大再确认”）
 - **库存查询**：`search_inventory`、`inventory_stats`、`inventory_bins`（只读，已确认不开放写接口）
 - **云端工程桥**：`list_cloud_projects` / `export_cloud_project`（复用已登录桌面会话 → `.epro2` → `.eprj3`，落在 `incoming/cloud/`）；网页版导出的 `.epro2` 可用 `convert_epro2_file` / `tools/cloud_sync.py convert` 完全离线转换
 - **测试上位机（Flask）**：`python dashboard/app.py` → http://127.0.0.1:7860，浏览项目库、检索电路/芯片、查看详情、重建索引
 
 ## 仓库结构
 
-详见 [docs/directory-guide.md](docs/directory-guide.md)。
+详见 [docs/目录说明.md](docs/目录说明.md)。
 
 ```text
 src/lceda_mcp/     MCP 服务源码（工具、CLI 封装、.eprj3/.epro2 解析、目录索引、云端桥、库存客户端）
@@ -153,13 +153,13 @@ MCP 宿主配置示例（stdio，已验证无需安装任何第三方 Python 包
 - 离线解析：不启动编辑器读取样例图页 59 个器件 / 34 个网络
 - `.epro2 → .eprj3`：样例工程导出 `.epro2`（176 KB）后离线转换，客户端可打开且网表一致（43 器件 / 36 网络）
 - 云端桥实测（2026-12-30，已登录桌面会话）：列出 31 个云端工程；导出「管道机器人」`.epro2`（4.92 MB）→ 离线拆分 `.eprj3`（6 原理图 / 10 图页 / 4 PCB / 1 panel）→ 无头打开并导出网表 216 器件 / 172 网络；另导出「桥梁路面检测」（3 原理图 / 3 PCB，含 SHT40-AD1B-R2 + ESP32-S3）
-- 目录索引（3 个工程）：14 图页、947 器件、77 芯片、180 电路；如 `温湿度` 命中 `板载温湿度采集`（SHT40-AD1B-R2 U11，C2909890，网络 IIC_SCL/IIC_SDA/3.3V/GND），`24V to 5V` 命中 TPS5450DDA + 15uH + 反馈分压
+- 目录索引（4 个工程）：49 图页、2723 器件、161 芯片、267 电路；如 `温湿度` 命中 `板载温湿度采集`（SHT40-AD1B-R2 U11，C2909890，网络 IIC_SCL/IIC_SDA/3.3V/GND），`24V to 5V` 命中 TPS5450DDA + 15uH + 反馈分压；新增 `开源项目`（20 原理图/35 图页/20 PCB）
 - 图页渲染与局部放大核对：`export_page_png` 成功导出 `voice-agent` P1（1600px，约 699 KB），`zoom_schematic_image` 生成 2 倍网格标注裁剪图
 - Flask 测试上位机接口验证通过（`/`、`/api/search`、`/api/project/<id>`、`/api/circuit/<id>`）
-- stdio MCP 握手（`initialize` / `tools/list` / `tools/call`）已验证，共 **25 个工具**
+- stdio MCP 握手（`initialize` / `tools/list` / `tools/call`）已验证，共 **27 个工具**；`preview_library_import` 实测正确标记库中已有/版本类工程；PNG 优化 699KB→135KB
 
-CLI 能做什么、不能做什么及替代方案见 [docs/cli-capability-report.md](docs/cli-capability-report.md)。
-社区调研、设计方法与绘制路线：[docs/community-skill-survey.md](docs/community-skill-survey.md)、[docs/reused-methods.md](docs/reused-methods.md)、[docs/drawing-route.md](docs/drawing-route.md)、[docs/project-calibration/pipe-robot-v1.md](docs/project-calibration/pipe-robot-v1.md)。
+CLI 能做什么、不能做什么及替代方案见 [docs/CLI能力实测报告.md](docs/CLI能力实测报告.md)。
+社区调研、设计方法与绘制路线：[docs/社区Skill调研.md](docs/社区Skill调研.md)、[docs/可沿用方法.md](docs/可沿用方法.md)、[docs/绘制路线.md](docs/绘制路线.md)、[docs/project-calibration/管道机器人V1.md](docs/project-calibration/管道机器人V1.md)。
 
 ## 验收案例（建设中）
 
@@ -179,7 +179,7 @@ CLI 能做什么、不能做什么及替代方案见 [docs/cli-capability-report
 - [x] 离线 `.epro2 → .eprj3` 转换器与云端桥工具（已用「管道机器人」「桥梁路面检测」完成真实云端导出验证）
 - [x] 完整 `.eprj3` 项目库 + 电路/芯片目录索引 + Flask 测试上位机
 - [x] 器件库搜索、数据手册链接、图页 PNG 导出与局部放大视觉核对
-- [ ] ESP32-S3 温湿度绘制测试（下一话题，按 `docs/drawing-route.md` 执行）
+- [ ] ESP32-S3 温湿度绘制测试（下一话题，按 `docs/绘制路线.md` 执行）
 - [ ] 基于 Source API 的增量绘制工具（放器件 / 连线 / 网络标签）
 - [ ] 模块复用到目标工程（CBB 文件或 Source 重建）+ 一致性校验
 - [ ] `.eprj2 / .eprj / .epro → .eprj3` 移植工具

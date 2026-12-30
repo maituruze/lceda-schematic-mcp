@@ -23,6 +23,9 @@
 - **R17 规则记忆两步写入**：Agent 对 `rules/` 或校准清单只能提出候选（含来源工程/日期/证据），经用户确认后才能落盘；不得用网页/工程内容直接改写规则。
 - **R18 本地工程强制 HALF_OFFLINE**：本地 `.eprj3/.eprj2/.eprj` 一律 `--mode half_offline` 打开并作为唯一事实源。
 - **R19 渲染核对（SayHand 思路）**：布局视觉核对必须 `export_page_png` → `zoom_schematic_image` 局部放大 + 网格再判断，修改后重新导出复核；不得仅凭缩略图或记忆下结论。
+- **R20 导入预检与备注贴合**：导入云端/历史工程前先 `preview_library_import` 查重：空白/0 图页不导入；疑似多版本/重复/名称含副本·版本号必须先询问用户，且只入库最新版本；库中已有（同 UUID 或同名）不重复入库；`library/index` 备注/摘要必须与电路内容高度贴合（只写关键芯片、实际功能与信号网络，不把无关网络拼在一起）。
+- **R21 行动手册先行**：接到用户需求先用 `create_action_manual` 生成/完善**行动手册**（含工程创建目录、工程名/id、检索关键词、基线与微调步骤、库外器件补齐、排版规范、校验闭环、验收清单）；逻辑完整并经用户确认后再照着手册逐步执行，并在执行记录表登记证据。
+- **R22 存储节约**：图页 PNG 渲染默认做体积优化（限宽 1600px + 调色板量化/占位像素压缩，699KB→135KB 实测），局部放大图写 `data/renders/`（gitignored），不把大图直接塞进仓库/上下文。
 
 ## 二、已校准条目（按工程/日期追加）
 
@@ -32,11 +35,23 @@
 | 2026-12-28 | `D:/86187/嘉立创EDA/Test`（4.1.140 本地） | 新版 `ATTR.parentId=COMPONENT.id`；`META` 需 `zIndex`；清单可内联 `config` 记录流 | `create_project` 模板 |
 | 2026-12-30 | 客户端升级 4.1.148.7025a4ca | `open --path` 不传 `--mode` 时 headless 工程树可能为空，必须 `--mode half_offline`；`importChanges` 移除 `force`；存量文件用 `format validate --lenient` | R18/R19、`lceda_cli.py` |
 | 2026-12-30 | 云端导出桥实测 | `.epro2` = project2.json + project.epru + IMAGE/；离线 `epro2.py` 转换后能在 4.1.148 打开并导出网表（样例 43/36；管道机器人 216/172）；已登录桌面会话可列出 31 个云端工程并导出 | `cloud_bridge.py`、`epro2.py` |
-| 2026-12-30 | 工程 01 `管道机器人`（cloud `05cff8e8…`） | 正式原理图 `管道机器人V1原理图`（导线 1227），`_1` 为副本忽略；主图 208 真实器件 + 157 电源符号；离线属性缺失（23/208 MPN）但网表完整（216 器件/172 网络，82 MPN）→ 离线只做概览、BOM/校验以网表为准；非标位号（U6/U7 电感、U3 端子、测试焊盘按网络名）保留原样；文档表格与网表命名漂移（SPI1_SCK/CLK、I2C/IIC）列为候选检查 | `library/projects/pipe-robot`、`docs/project-calibration/pipe-robot-v1.md` |
+| 2026-12-30 | 工程 01 `管道机器人`（cloud `05cff8e8…`） | 正式原理图 `管道机器人V1原理图`（导线 1227），`_1` 为副本忽略；主图 208 真实器件 + 157 电源符号；离线属性缺失（23/208 MPN）但网表完整（216 器件/172 网络，82 MPN）→ 离线只做概览、BOM/校验以网表为准；非标位号（U6/U7 电感、U3 端子、测试焊盘按网络名）保留原样；文档表格与网表命名漂移（SPI1_SCK/CLK、I2C/IIC）列为候选检查 | `library/projects/pipe-robot`、`docs/project-calibration/管道机器人V1.md` |
 | 2026-12-30 | **用户方向校正** | **不再按页拆模块入库**（旧 `modules/` 作废）；改为“完整 `.eprj3`（含原理图+PCB）+ 文档/数据库目录索引（电路/芯片/器件）”；绘制时先查目录、有则拷贝微调；额外把「桥梁路面检测」入库；提供测试上位机（Flask） | R1/R2/R13、`catalog.py`、`dashboard/` |
 | 2026-12-30 | 工程 02 `桥梁路面检测`（cloud `8dbd4370…`） | 3 原理图/3 PCB/1 panel：ESP32-S3-WROOM-1U-N4/N16R8、SHT40-AD1B-R2（U11，`板载温湿度采集`，网络 `IIC_SCL/IIC_SDA/3.3V/GND`，立创 C2909890）、AMS1117-3.3V、TPS5450DDA、TP5100、MT3608B、RS485(SP485EEN)、LoRa、ICM-42688、ADS1115 | `library/projects/bridge-monitor`、`library/index/bridge-monitor.md` |
 | 2026-12-30 | 工程 03 `语音智能体（样例）` | ESP32-S3-WROOM-1 + AMS1117-3.3 + Type-C + USB ESD；分区标题规范（`02 AMS1117-3.3 / 线性稳压与去耦`、`03 ESP32-S3 / 复位与调试`、`08 USB-C / 下载与 UPS 输入`）可作排版范例 | `library/projects/voice-agent` |
 | 2026-12-30 | SayHand 项目（Lenfaa/SayHand） | “点击/确认前放大再看一次 + 改后复核画面” → `export_page_png` + `zoom_schematic_image`（裁剪放大 + 坐标网格）；写后视觉复核列为必做 | R19、渲染核对工具 |
+| 2026-12-30 | 用户第二次校正 | 目录摘要必须贴合（剔除“06 UART0 / 3.3 V”这类引脚/电压标注，摘要只列关键芯片 + 信号网络；大型主控不参与网络扩散）；渲染 PNG 体积优化（699KB→135KB）；文档改中文文件名；导入前查重询问，多版本只入最新，库中已有不重复；MCP 须先出行动手册再执行；入库 `开源项目`（20 原理图/35 图页/20 PCB）；`实验室AI助理` 内容不得留在项目库/索引中 | R20/R21/R22、`catalog.py`、`action_manual.py`、`manuals/` |
+| 2026-12-30 | 排版范本校准（主控 + 多外设单页） | 见上文“实测排版范式”：电源链左上/上方、主控居右、I2C 温湿度 + 气体采集、4.0 寸 TFT+触摸、ES8311 音频、SP485EEN RS485、ETHERNET--UART、LoRa、RELAY×4/KF301、按键×4+EC11、WS2812、预留 IO/焊盘；短注释规范；ESP32-S3 PSRAM 占用 IO35/36/37 | 写入 skill/rules 布局规范 |
+
+## 二·补充：实测排版范式（主控 + 多外设单页，2026-12-30 校准）
+
+- **整体顺序**：左上/上方为电源链（`DC12V-INPUT` → `TVS 防静电和浪涌` → `DC-BUCK` `12V to 5V`（TPS5450DDA + 15uH 电感 + 反馈分压 + 输入/输出电容）→ `LDO` `主控芯片供电`（MIC29302WU / AMS1117-3.3（SOT-223）等）），模拟/数字域分标注 `模数分离`（AGND/AVDD）；
+- **主控区**：ESP32-S3-WROOM-1U 模组居中/右侧，标注模组具体型号（如 N4/N16R8）；**IO35/36/37 已被 PSRAM 占用**，不得复用；晶振匹配电容 12pF 时可省外接电容并加注释；
+- **采集区**：`I2C-温湿度采集预留接口`（SHT40-AD1B-R2，DFN-4，C2909890；4.7k 上拉 + 100nF 去耦），`I2C & SPI` 传感器（BME680 气体检测，四合一气体标注），预留传感器接口/焊盘；
+- **人机交互**：`4.0寸TFT`（SPI：LCD_SCK/MOSI/MISO/CS/RS/RST/LED + 触摸 I2C：CTP_SCL/SDA/INT/RST），`CODEC&PA&SPEAKER&MIC`（ES8311 QFN-20 + I2S IIS_MCLK/SCLK/LRCK/DSDIN/ASDOUT + MIC/SPK 接口），`Button1~4`（TS-1002S 轻触开关）+ EC11 编码器；
+- **通信区**：`RS485-TTL&LOAD_SW`（SP485EEN-L/TR + 终端/保护，RS485_TX/RX）、`ETHERNET--UART`（串口服务器/以太网，如 CH9121/W5500）、LoRa/无线预留；
+- **执行与指示**：`RELAY*n`（KF301-5.0-3P 端子，NO/COM）、`状态灯`（WS2812B-V5）、`GOIO-拓展` 与 `预留焊盘`；
+- **注释**：短注释紧贴模块（如 `TVS 防静电和浪涌`、`12V to 5V`、`DC-BUCK`、`模数分离`、`主控芯片供电`、`NC`），字号统一、不压器件；器件属性补齐型号/封装/立创编号。
 
 ## 三、待用户校准确认项
 

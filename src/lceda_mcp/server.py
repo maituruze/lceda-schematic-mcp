@@ -14,6 +14,7 @@ from typing import Any
 from urllib.parse import quote
 
 from . import __version__
+from .action_manual import write_action_manual as _write_action_manual
 from .catalog import CatalogStore
 from .cloud_bridge import convert_local_epro2, export_cloud_project as _export_cloud_project, find_logged_in_session, list_cloud_projects as _list_cloud_projects
 from .config import Settings, get_settings
@@ -65,6 +66,27 @@ def _error(exc: Exception) -> dict:
     if isinstance(exc, ElemError):
         return {"ok": False, "error": {"code": "ELEM_API_ERROR", "message": str(exc)}}
     return {"ok": False, "error": {"code": type(exc).__name__, "message": str(exc)}}
+
+
+def _optimize_png_file(path: Path, max_width: int = 1600, colors: int = 128) -> dict:
+    """PNG 体积优化（借鉴 SayHand 的像素化/省存储思路）：限宽重采样 + 调色板量化 + optimize。"""
+    try:
+        from PIL import Image
+
+        before = path.stat().st_size
+        image = Image.open(path).convert("RGB")
+        if image.width > max_width:
+            ratio = max_width / image.width
+            image = image.resize((max_width, int(image.height * ratio)), Image.LANCZOS)
+        quantized = image.quantize(colors=colors, method=Image.MEDIANCUT, dither=Image.FLOYDSTEINBERG)
+        quantized.save(path, optimize=True)
+        after = path.stat().st_size
+        return {
+            "optimized": after < before, "original_bytes": before, "saved_bytes": after,
+            "width": image.width, "height": image.height,
+        }
+    except Exception as exc:
+        return {"optimized": False, "error": str(exc)}
 
 
 def _resolve_open_target(project_path: str | Path) -> Path:
@@ -478,6 +500,86 @@ def list_library_projects() -> dict:
 
 
 @_tool
+def create_action_manual(
+    title: str,
+    request: str,
+    project_id: str,
+    project_name: str | None = None,
+    directory: str | None = None,
+    notes: str = "",
+) -> dict:
+    """根据用户需求生成/完善行动手册（含工程目录、工程名、检索关键词、复用/补齐/排版/校验计划），确认后照手册执行。"""
+    try:
+        info = _write_action_manual(title=title, request=request, project_id=project_id, project_name=project_name or title, directory=directory or "", notes=notes)
+        return {"ok": True, **info}
+    except Exception as exc:
+        return _error(exc)
+
+
+@_tool
+def preview_library_import(query: str = "") -> dict:
+    """导入项目前预检：列出云端工程并标记 库中已有 / 疑似多版本 / 疑似重复 / 需要确认，避免重复或误导入。"""
+    try:
+        settings = get_settings()
+        with CatalogStore(settings) as store:
+            library = store.list_projects()
+        known_uuids = {str(p.get("source_uuid") or "") for p in library if p.get("source_uuid")}
+        known_names = {(p.get("name") or "").strip().lower() for p in library}
+        session = find_logged_in_session()
+        if not session.get("logged_in"):
+            return {"ok": False, "error": {"code": "NOT_LOGGED_IN", "message": session.get("hint") or "未登录"}, "session": session}
+        listing = _list_cloud_projects(session["session_id"])
+        projects = listing["projects"]
+        keyword = (query or "").strip().lower()
+        if keyword:
+            projects = [p for p in projects if keyword in (p.get("friendlyName") or "").lower() or keyword in (p.get("uuid") or "").lower()]
+
+        def norm(name: str) -> str:
+            n = re.sub(r"(副本|备份|copy|最终稿|最终版|最新|新版|旧版|v?\d+(\.\d+)+|升级版|[-_ ]*\d+)\s*$", "", (name or "").strip(), flags=re.I)
+            return re.sub(r"[\s\-_（）()【】]+", "", n).lower()
+
+        groups: dict[str, list[dict]] = {}
+        for p in listing["projects"]:
+            groups.setdefault(norm(p.get("friendlyName") or ""), []).append(p)
+
+        items = []
+        for p in projects:
+            name = p.get("friendlyName") or ""
+            flags = []
+            if p["uuid"] in known_uuids or name.strip().lower() in known_names:
+                flags.append("already_in_library")
+            base = norm(name)
+            if len(groups.get(base, [])) > 1:
+                flags.append("multi_version_or_duplicate")
+            if re.search(r"(副本|备份|copy|最终|最新|v?\d+\.\d+|升级版|旧版|测试|test)", name, re.I):
+                flags.append("version_like_name")
+            items.append({
+                "uuid": p["uuid"], "name": name, "team": p.get("teamName", ""),
+                "flags": flags, "need_confirm": bool(flags),
+                "suggestion": (
+                    "已在库中：跳过不重复导入" if "already_in_library" in flags
+                    else "存在多版本/重复：请用户确认并只导入最新版本" if "multi_version_or_duplicate" in flags
+                    else "名称含版本/副本字样：导入前请确认是否为最新版本" if "version_like_name" in flags
+                    else "可导入；如工程为空则跳过并询问用户"
+                ),
+            })
+        items.sort(key=lambda x: (-len(x["flags"]), x["name"].lower()))
+        return {
+            "ok": True, "total": len(items),
+            "need_confirm_count": sum(1 for x in items if x["need_confirm"]),
+            "items": items,
+            "rules": [
+                "空白工程/0 图页：不导入，先询问用户",
+                "疑似多版本/重复：先询问用户，只入库最新版本",
+                "库中已有（同 UUID 或同名）：不重复入库",
+                "导入后在 library/index 备注需人工核对，确保描述与电路内容高度贴合",
+            ],
+        }
+    except Exception as exc:
+        return _error(exc)
+
+
+@_tool
 def search_library_device(keyword: str, limit: int = 10, session_id: str | None = None) -> dict:
     """当目录无相关芯片时，在嘉立创 EDA 系统器件库模糊搜索（返回器件 uuid/立创编号/符号名/封装名）。"""
     try:
@@ -568,7 +670,8 @@ def export_page_png(
         target = Path(output_path) if output_path else (default_dir / f"{safe_file_stem(Path(value.get('name') or 'page').stem, 'page')}.png")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(raw)
-        return {"ok": True, "image": target.as_posix(), "bytes": len(raw), "source_name": value.get("name")}
+        optimization = _optimize_png_file(target) if target.suffix.lower() == ".png" else {}
+        return {"ok": True, "image": target.as_posix(), "bytes": len(raw), "source_name": value.get("name"), "optimization": optimization}
     except Exception as exc:
         return _error(exc)
 

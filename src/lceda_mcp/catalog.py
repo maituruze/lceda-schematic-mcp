@@ -487,7 +487,17 @@ def ingest_project_into_catalog(
                 t = (raw or "").strip()
                 if len(t) < 2 or len(t) > 32 or "\n" in t:
                     return False
-                return t.lower() not in TRIVIAL_LABELS
+                if t.lower() in TRIVIAL_LABELS:
+                    return False
+                # 排除引脚/电压类标注（如 “06 UART0 / 3.3 V”），它们不是功能分区标题
+                if re.match(r"^\d{1,2}\s+\S.*/\s*[\d.]+\s*V\s*$", t, re.I):
+                    return False
+                if not re.search(r"[\u4e00-\u9fff]", t) and re.search(r"(/|&|\+)\s*[\d.]+\s*V\s*$", t, re.I):
+                    return False
+                # 排除纯接口/引脚名标注（如 UART0、I2C、GPIO1），它们不是功能分区标题
+                if re.match(r"^(uart|usart|i2c|iic|spi|usb|can|swd|gpio|io|tx|rx|txd|rxd|en|boot|reset|nrst)\d*$", t, re.I):
+                    return False
+                return True
 
             meaningful_items = [it for it in text_items if _is_block_label(it.get("text") or "")]
             real_components: list[Component] = [c for c in page.components if c.part_id != NET_FLAG_PART_ID]
@@ -595,17 +605,20 @@ def ingest_project_into_catalog(
                 re.I,
             )
 
-            def expand_seed(seed_dsns: set[str], max_hops: int = 2, max_total: int = 40) -> set[str]:
+            def expand_seed(seed_dsns: set[str], max_hops: int = 2, max_total: int = 30) -> set[str]:
                 selected = set(seed_dsns)
                 frontier = set(seed_dsns)
                 for _ in range(max_hops):
                     new: set[str] = set()
                     for dsn in frontier:
+                        # 引脚很多的大型主控/连接器不作为网络扩散源，避免把无关外设并入其它分区
+                        if len(page_netmap.get(dsn, set())) > 10:
+                            continue
                         for net in page_netmap.get(dsn, set()):
                             if net in global_nets or bus_net_pattern.search(net):
                                 continue
                             members = net_members.get(net, set())
-                            if len(members) > 12:
+                            if len(members) > 8:
                                 continue
                             new |= members
                     new -= selected
@@ -653,11 +666,26 @@ def ingest_project_into_catalog(
                 xs.append(group["label_x"])
                 ys.append(group["label_y"])
                 bbox = {"x1": min(xs), "y1": min(ys), "x2": max(xs), "y2": max(ys)}
-                chip_text = "、".join(f"{c['designator']}({c['mpn'] or c['name']})" for c in chip_briefs[:6]) or "无 U 类芯片"
+                if not chip_briefs and len(comps) < 3:
+                    continue
+                chip_text = "、".join(f"{c['designator']}({c['mpn'] or c['name']})" for c in chip_briefs[:5])
+                signal_nets = [
+                    n for n in nets
+                    if n.lower() not in power_net_names and not n.startswith("$")
+                ]
+                if chip_briefs:
+                    summary_head = f"关键芯片 {chip_text}"
+                else:
+                    top_parts = "、".join(
+                        f"{x['designator']}{('(' + (x['value'] or x['mpn'] or x['name']) + ')') if (x['value'] or x['mpn'] or x['name']) else ''}"
+                        for x in comp_brief[:4]
+                    )
+                    summary_head = f"主要由 {top_parts} 等外围器件组成"
+                signal_text = "、".join(signal_nets[:8]) if signal_nets else "无（仅电源/地）"
                 circuit_rows.append({
                     "id": circuit_id, "project_id": slug, "schematic": sch["name"], "page_title": page.title,
                     "title": title, "kind": "label",
-                    "summary": f"{title}：{len(comps)} 个器件；关键芯片 {chip_text}；网络 {', '.join(nets[:12]) or '-'}",
+                    "summary": f"{title}：{summary_head}；共 {len(comps)} 个器件；信号网络：{signal_text}",
                     "keywords": " ".join(filter(None, [slug, display_name, sch["name"], page.title, title, " ".join(c["designator"] + " " + c["mpn"] + " " + c["name"] for c in comp_brief), " ".join(nets)])),
                     "components": comp_brief, "chips": chip_briefs, "nets": nets, "bbox": bbox,
                     "source_file": page.file.relative_to(project_dir).as_posix(),
@@ -684,10 +712,11 @@ def ingest_project_into_catalog(
             ]
             xs = [c.x for c in real_components] or [0]
             ys = [c.y for c in real_components] or [0]
+            page_chip_text = "、".join(f"{c['designator']}({c['mpn'] or c['name']})" for c in page_chip_briefs[:6])
             circuit_rows.append({
                 "id": page_circuit_id, "project_id": slug, "schematic": sch["name"], "page_title": page.title,
                 "title": f"{page.title}（整页）", "kind": "page",
-                "summary": f"{page.title}：{len(real_components)} 个器件，{len(page_chip_briefs)} 个芯片/模块，{len(page.nets)} 个离线网络；标签 {', '.join(page.texts[:6])[:120]}",
+                "summary": f"{page.title}：整页 {len(real_components)} 个器件，{len(page.nets)} 个离线网络" + (f"；关键芯片 {page_chip_text}" if page_chip_text else ""),
                 "keywords": " ".join(filter(None, [slug, display_name, sch["name"], page.title, " ".join(page.texts), " ".join(c["designator"] + " " + c["mpn"] + " " + c["name"] for c in all_comp_brief[:80])])),
                 "components": all_comp_brief, "chips": page_chip_briefs, "nets": sorted(page.nets),
                 "bbox": {"x1": min(xs), "y1": min(ys), "x2": max(xs), "y2": max(ys)},

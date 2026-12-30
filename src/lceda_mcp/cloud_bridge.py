@@ -59,6 +59,30 @@ if (!out.projects.length) {
 return out;
 '''
 
+_JS_EXPORT_CHUNK = r'''
+const args = __CLI__.args || {};
+const key = args.projectUuid + "|" + (args.fileName || "");
+globalThis.__lcedaMcpFileCache = globalThis.__lcedaMcpFileCache || {};
+let file = globalThis.__lcedaMcpFileCache[key];
+if (!file) {
+  for (let i = 0; i < 15; i++) {
+    try { file = await eda.sys_FileManager.getProjectFileByProjectUuid(args.projectUuid, args.fileName, undefined, "epro2"); } catch (e) { file = null; }
+    if (file) break;
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  if (!file) throw new Error("下载云端工程失败: 文件未返回");
+  globalThis.__lcedaMcpFileCache[key] = file;
+}
+const size = file.size || 0;
+const start = Math.max(0, args.start || 0);
+const end = Math.min(size, args.end || 0);
+if (end <= start) return { name: file.name || "", size, b64: "" };
+const buf = new Uint8Array(await file.slice(start, end).arrayBuffer());
+let s = ""; const chunk = 0x8000;
+for (let i = 0; i < buf.length; i += chunk) s += String.fromCharCode.apply(null, buf.subarray(i, i + chunk));
+return { name: file.name || "", size, start, end, b64: btoa(s) };
+'''
+
 _JS_EXPORT_PROJECT = r'''
 const args = __CLI__.args || {};
 const fileName = args.fileName || "cloud_export";
@@ -208,6 +232,37 @@ def download_cloud_epro2(session_id: str, project_uuid: str, file_name: str, cli
     return {"name": str(value.get("name") or f"{file_name}.epro2"), "size": len(raw), "bytes": raw}
 
 
+def download_cloud_epro2_chunked(
+    session_id: str,
+    project_uuid: str,
+    file_name: str,
+    cli: LcedaCli | None = None,
+    chunk_size: int = 3_500_000,
+) -> dict:
+    """分块下载 .epro2（绕过 invoke 单次结果 8MB 上限），返回 {name, size, bytes}。"""
+    cli = cli or LcedaCli()
+    meta = cli.invoke(session_id, code=_JS_EXPORT_CHUNK, args={"projectUuid": project_uuid, "fileName": file_name, "start": 0, "end": 0}, timeout_ms=120000)
+    if not isinstance(meta, dict):
+        raise CliError("CLOUD_DOWNLOAD_FAILED", "获取工程文件信息失败")
+    total = int(meta.get("size") or 0)
+    if total <= 0:
+        raise CliError("CLOUD_DOWNLOAD_FAILED", "工程文件为空或无法获取")
+    buffer = bytearray()
+    start = 0
+    while start < total:
+        end = min(total, start + chunk_size)
+        part = cli.invoke(
+            session_id, code=_JS_EXPORT_CHUNK,
+            args={"projectUuid": project_uuid, "fileName": file_name, "start": start, "end": end},
+            timeout_ms=180000,
+        )
+        if not isinstance(part, dict) or not part.get("b64"):
+            raise CliError("CLOUD_DOWNLOAD_FAILED", f"分块 {start}-{end} 下载失败")
+        buffer.extend(base64.b64decode(part["b64"]))
+        start = end
+    return {"name": str(meta.get("name") or f"{file_name}.epro2"), "size": len(buffer), "bytes": bytes(buffer)}
+
+
 def export_cloud_project(
     project_uuid: str,
     file_name: str | None = None,
@@ -229,14 +284,32 @@ def export_cloud_project(
     stem = safe_file_stem(file_name or f"cloud_{project_uuid[:8]}", f"cloud_{project_uuid[:8]}")
     cloud_dir = settings.root / "incoming" / "cloud"
     cloud_dir.mkdir(parents=True, exist_ok=True)
-    downloaded = download_cloud_epro2(session, project_uuid, stem, cli=cli)
+    try:
+        downloaded = download_cloud_epro2(session, project_uuid, stem, cli=cli)
+        epro2_path = cloud_dir / f"{stem}.epro2"
+        epro2_path.write_bytes(downloaded["bytes"])
+        converted = convert_epro2_to_eprj3(epro2_path, output_dir=cloud_dir, name=stem)
+        return {
+            "ok": True,
+            "project_uuid": project_uuid,
+            "session_id": session,
+            "epro2_path": epro2_path.as_posix(),
+            "epro2_bytes": len(downloaded["bytes"]),
+            "eprj3": converted,
+        }
+    except CliError as exc:
+        if exc.code != "RESULT_TOO_LARGE":
+            raise
+    # 大工程（base64 超过 invoke 8MB 结果上限）：分块传输 .epro2 再离线转 .eprj3
     epro2_path = cloud_dir / f"{stem}.epro2"
+    downloaded = download_cloud_epro2_chunked(session, project_uuid, stem, cli=cli)
     epro2_path.write_bytes(downloaded["bytes"])
     converted = convert_epro2_to_eprj3(epro2_path, output_dir=cloud_dir, name=stem)
     return {
         "ok": True,
         "project_uuid": project_uuid,
         "session_id": session,
+        "mode": "chunked_download",
         "epro2_path": epro2_path.as_posix(),
         "epro2_bytes": len(downloaded["bytes"]),
         "eprj3": converted,

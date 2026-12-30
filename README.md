@@ -55,15 +55,15 @@ dashboard/app.py       → Flask test console (browse library, search circuits/c
 - **Netlist export**: `export_netlist` opens a headless session, waits for project/document/canvas barriers, exports `JLCEDA` / `Protel2` … netlists and returns normalized components + nets
 - **Native ERC/DRC**: `run_erc` runs `sch_Drc.check(true, false, true)` per page and reports violations by severity
 - **Project library + catalog index**: each captured project is stored as a complete `.eprj3` (schematic + PCB) under `library/projects/<slug>/`; `catalog.py` builds a searchable index of **circuits** (functional blocks, e.g. `24V to 5V` → TPS5450DDA + 15uH + feedback divider), **chips** (MPN, LCSC part, footprint, pin nets, neighbors, nearest block label) and components, exported to SQLite + `library/index/<slug>.md` + `catalog.json`
-- **Catalog-first tooling**: `list_library_projects`, `search_catalog`, `get_circuit`, `get_chip`, `clone_page_to_project` (copy a source page into a new project as a tweak baseline), `run_project_js` (advanced source-level tweaks)
-- **Drawing aids**: `search_library_device` (JLCEDA system library search when the catalog has no record), `datasheet_links` (LCSC / Alldatasheet links for reading typical applications), `export_page_png` + `zoom_schematic_image` (export schematic PNG and inspect zoomed crops with a coordinate grid — crop-before-confirm idea borrowed from SayHand)
+- **Catalog-first tooling**: `list_library_projects`, `search_catalog`, `get_circuit`, `get_chip`, `clone_page_to_project` (copy a source page into a new project as a tweak baseline), `run_project_js` (advanced source-level tweaks), `preview_library_import` (duplicate / multi-version / already-in-library guard before import), `create_action_manual` (draft a Chinese action manual with project dir/name, search keywords, layout and verification plan before drawing)
+- **Drawing aids**: `search_library_device` (JLCEDA system library search when the catalog has no record), `datasheet_links` (LCSC / Alldatasheet links for reading typical applications), `export_page_png` + `zoom_schematic_image` (export schematic PNG with automatic size optimization 699 KB → 135 KB, then inspect zoomed crops with a coordinate grid — crop-before-confirm idea borrowed from SayHand)
 - **Inventory lookup**: `search_inventory`, `inventory_stats`, `inventory_bins` (read-only, ELEM inventory API)
 - **Cloud project bridge**: `list_cloud_projects` / `export_cloud_project` (reuses a logged-in desktop client session → `.epro2` → `.eprj3` in `incoming/cloud/`) and offline `convert_epro2_file` / `tools/cloud_sync.py convert` for `.epro2` archives exported from the web editor
 - **Test console (Flask)**: `python dashboard/app.py` → http://127.0.0.1:7860 to browse projects, search circuits/chips, view details and rebuild the index
 
 ## Repository layout
 
-See [docs/directory-guide.md](docs/directory-guide.md) for details.
+See [docs/目录说明.md](docs/目录说明.md) for details.
 
 ```text
 src/lceda_mcp/     MCP server source (tools, CLI wrapper, .eprj3/.epro2 parsing, catalog, cloud bridge, inventory client)
@@ -153,13 +153,14 @@ Example MCP host configuration (stdio, tested without any third-party Python pac
 - Offline parser: 59 components / 34 nets read from the sample page without the editor
 - `.epro2 → .eprj3`: sample exported to `.epro2` (176 KB) was converted offline, opened in EDA and produced the same 43 components / 36 nets
 - Cloud bridge live test (2026-12-30, logged-in desktop session): listed 31 cloud projects; exported `管道机器人` (4.92 MB `.epro2`) → offline `.eprj3` (6 schematics / 10 pages / 4 PCBs / 1 panel) → opened headless and exported netlist with 216 components / 172 nets; also exported `桥梁路面检测` (3 schematics / 3 PCBs, contains SHT40-AD1B-R2 + ESP32-S3)
-- Catalog index (3 projects): 14 pages, 947 components, 77 chips, 180 circuits; e.g. `温湿度` → `板载温湿度采集` (SHT40-AD1B-R2 U11, C2909890, nets IIC_SCL/IIC_SDA/3.3V/GND), `24V to 5V` → TPS5450DDA + 15uH + feedback divider
+- Catalog index (4 projects): 49 pages, 2723 components, 161 chips, 267 circuits; e.g. `温湿度` → `板载温湿度采集` (SHT40-AD1B-R2 U11, C2909890, nets IIC_SCL/IIC_SDA/3.3V/GND), `24V to 5V` → TPS5450DDA + 15uH + feedback divider; added `open-source-collection` (20 schematics / 35 pages / 20 PCBs)
+- Import preview tool flags already-in-library and version-like cloud projects before any import; page renders are palette-optimized (699 KB → 135 KB)
 - Rendering + zoom-grid inspection: `export_page_png` exported `voice-agent` P1 at 1600 px (~699 KB) and `zoom_schematic_image` produced a 2× annotated crop
 - Flask test console verified (`/`, `/api/search`, `/api/project/<id>`, `/api/circuit/<id>`)
-- stdio MCP handshake (`initialize` / `tools/list` / `tools/call`) verified with **25 tools**
+- stdio MCP handshake (`initialize` / `tools/list` / `tools/call`) verified with **27 tools**
 
-Details and limitations (what the CLI can and cannot do) are recorded in [docs/cli-capability-report.md](docs/cli-capability-report.md).
-Surveys and design notes: [docs/community-skill-survey.md](docs/community-skill-survey.md), [docs/reused-methods.md](docs/reused-methods.md), [docs/drawing-route.md](docs/drawing-route.md), [docs/project-calibration/pipe-robot-v1.md](docs/project-calibration/pipe-robot-v1.md).
+Details and limitations (what the CLI can and cannot do) are recorded in [docs/CLI能力实测报告.md](docs/CLI能力实测报告.md).
+Surveys and design notes: [docs/社区Skill调研.md](docs/社区Skill调研.md), [docs/可沿用方法.md](docs/可沿用方法.md), [docs/绘制路线.md](docs/绘制路线.md), [docs/project-calibration/管道机器人V1.md](docs/project-calibration/管道机器人V1.md).
 
 ## Acceptance cases (in progress)
 
@@ -179,7 +180,7 @@ Acceptance checklist (target):
 - [x] Offline `.epro2 → .eprj3` converter and cloud bridge tools (live cloud export verified with `管道机器人` and `桥梁路面检测`)
 - [x] Complete `.eprj3` project library + circuit/chip catalog index + Flask test console
 - [x] Device library search, datasheet links, PNG export and zoom-grid visual checks
-- [ ] ESP32-S3 temperature/humidity drawing test (next topic, see `docs/drawing-route.md`)
+- [ ] ESP32-S3 temperature/humidity drawing test (next topic, see `docs/绘制路线.md`)
 - [ ] Source-API based incremental drawing tools (place component / wire / net label)
 - [ ] Module reuse into an existing project (CBB file or Source rebuild) + consistency check
 - [ ] `.eprj2 / .eprj / .epro → .eprj3` migration tool
