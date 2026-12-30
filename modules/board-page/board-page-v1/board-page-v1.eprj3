@@ -1,0 +1,43 @@
+{
+  "name": "管道机器人V1-主控与接口主图（整页）",
+  "format": "folder",
+  "boards": [],
+  "profile": {
+    "boards": {
+      "23dfc54fa7394a37": {
+        "uuid": "23dfc54fa7394a37",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "19cabd172fd9f022": {
+        "uuid": "19cabd172fd9f022",
+        "name": "管道机器人V1原理图",
+        "board": "23dfc54fa7394a37",
+        "version": "1798614163335",
+        "updateTime": 1798614163335
+      }
+    },
+    "sheets": {
+      "7dc3219ae22ff091": {
+        "uuid": "7dc3219ae22ff091",
+        "title": "管道机器人V1图纸",
+        "schematic_uuid": "19cabd172fd9f022",
+        "version": "1798614163335",
+        "updateTime": 1798614163335
+      }
+    },
+    "pcbs": {},
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "default_sheet": ""
+}

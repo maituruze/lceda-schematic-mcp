@@ -1,0 +1,43 @@
+{
+  "name": "管道机器人V1-交换机五路端口引出（整页）",
+  "format": "folder",
+  "boards": [],
+  "profile": {
+    "boards": {
+      "25e7bd43867f4a7e": {
+        "uuid": "25e7bd43867f4a7e",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "19cabd172fd9f022": {
+        "uuid": "19cabd172fd9f022",
+        "name": "管道机器人V1原理图",
+        "board": "25e7bd43867f4a7e",
+        "version": "1798614163931",
+        "updateTime": 1798614163931
+      }
+    },
+    "sheets": {
+      "f4caa79a3a565a9b": {
+        "uuid": "f4caa79a3a565a9b",
+        "title": "管道机器人V1图纸2",
+        "schematic_uuid": "19cabd172fd9f022",
+        "version": "1798614163931",
+        "updateTime": 1798614163931
+      }
+    },
+    "pcbs": {},
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "default_sheet": ""
+}

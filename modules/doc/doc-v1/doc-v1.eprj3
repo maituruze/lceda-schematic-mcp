@@ -1,0 +1,43 @@
+{
+  "name": "管道机器人V1-主控引脚分配表（文档页）",
+  "format": "folder",
+  "boards": [],
+  "profile": {
+    "boards": {
+      "de81ecf4cb0b4a01": {
+        "uuid": "de81ecf4cb0b4a01",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "19cabd172fd9f022": {
+        "uuid": "19cabd172fd9f022",
+        "name": "管道机器人V1原理图",
+        "board": "de81ecf4cb0b4a01",
+        "version": "1798614164472",
+        "updateTime": 1798614164472
+      }
+    },
+    "sheets": {
+      "b1c0507e519a1ece": {
+        "uuid": "b1c0507e519a1ece",
+        "title": "管道机器人V1图纸3",
+        "schematic_uuid": "19cabd172fd9f022",
+        "version": "1798614164472",
+        "updateTime": 1798614164472
+      }
+    },
+    "pcbs": {},
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "default_sheet": ""
+}

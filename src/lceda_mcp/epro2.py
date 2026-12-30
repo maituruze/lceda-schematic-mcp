@@ -8,6 +8,7 @@ SCH_PAGE（原理图图页）、PCB、PANEL，以及内嵌的 SYMBOL/DEVICE/FOOT
 from __future__ import annotations
 
 import json
+import re
 import zipfile
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -125,10 +126,34 @@ def convert_epro2_to_eprj3(epro2_path: str | Path, output_dir: str | Path | None
     pcb_docs = [d for d in docs if d.doc_type == "PCB"]
     panel_docs = [d for d in docs if d.doc_type == "PANEL"]
 
-    # PCB 不包含网络标识（Power/Ground 等）符号与器件
-    pcb_lib_docs = [d for d in lib_docs if not d.is_net_flag]
-    lib_lines = [line for doc in lib_docs for line in doc.lines]
-    pcb_lib_lines = [line for doc in pcb_lib_docs for line in doc.lines]
+    # 按引用筛选内嵌库文档：只嵌入图页/PCB 实际引用的 SYMBOL/DEVICE/FOOTPRINT（含传递引用），
+    # 避免每页都携带全部库文档导致单文件数 MB～十几 MB。
+    uuid_pattern = re.compile(r"(?<![0-9a-f])[0-9a-f]{16}(?![0-9a-f])")
+    lib_by_uuid = {d.uuid: d for d in lib_docs if d.uuid}
+
+    def referenced_lib_docs(target_docs: list[EpruDoc], exclude_net_flags: bool = False) -> list[EpruDoc]:
+        if not target_docs:
+            return []
+        frontier: set[str] = set()
+        for doc in target_docs:
+            for line in doc.lines:
+                frontier.update(uuid_pattern.findall(line))
+        selected: set[str] = set()
+        for _ in range(3):
+            next_frontier: set[str] = set()
+            for token in frontier:
+                doc = lib_by_uuid.get(token)
+                if doc is None or token in selected:
+                    continue
+                if exclude_net_flags and doc.is_net_flag:
+                    continue
+                selected.add(token)
+                for line in doc.lines:
+                    next_frontier.update(uuid_pattern.findall(line))
+            frontier = next_frontier - selected
+            if not frontier:
+                break
+        return [d for d in lib_docs if d.uuid in selected]
 
     board_docs = [d for d in config_docs if d.doc_type == "BOARD"]
     board_uuid = board_docs[0].uuid if board_docs else ""
@@ -196,7 +221,8 @@ def convert_epro2_to_eprj3(epro2_path: str | Path, output_dir: str | Path | None
         for page in pages:
             page_title = safe_file_stem(page.title or "P1", "P1")
             page_path = sch_dir / f"{page_title}.esch2"
-            page_text = "\n".join(lib_lines + page.lines) + "\n"
+            page_lib = referenced_lib_docs([page])
+            page_text = "\n".join([line for doc in page_lib for line in doc.lines] + page.lines) + "\n"
             page_path.write_bytes(page_text.encode("utf-8"))
             written.append({"file": page_path.as_posix(), "type": "SCH_PAGE"})
             page_version = str(page.meta.get("version") or version_str) if isinstance(page.meta, dict) else version_str
@@ -216,7 +242,8 @@ def convert_epro2_to_eprj3(epro2_path: str | Path, output_dir: str | Path | None
         pcb_dir = project_dir / "pcb"
         pcb_dir.mkdir(parents=True, exist_ok=True)
         pcb_path = pcb_dir / f"{pcb_title}.epcb2"
-        pcb_path.write_bytes(("\n".join(pcb_lib_lines + pcb.lines) + "\n").encode("utf-8"))
+        pcb_lib = referenced_lib_docs([pcb], exclude_net_flags=True)
+        pcb_path.write_bytes(("\n".join([line for doc in pcb_lib for line in doc.lines] + pcb.lines) + "\n").encode("utf-8"))
         written.append({"file": pcb_path.as_posix(), "type": "PCB"})
         pcb_version = str(pcb.meta.get("version") or version_str) if isinstance(pcb.meta, dict) else version_str
         profile["pcbs"][pcb.uuid] = {
