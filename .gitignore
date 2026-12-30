@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Local secrets & runtime data
+.env
+data/module_library.db*
+data/exports/
+data/tmp/
+.scratch/
+projects/
+incoming/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

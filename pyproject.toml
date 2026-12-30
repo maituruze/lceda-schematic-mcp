@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lceda-schematic-mcp"
+version = "0.1.0"
+description = "MCP server for JLCEDA / EasyEDA Pro schematic workflows: verified module library, .eprj3 parsing, CLI orchestration, ERC checks and inventory lookup."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "JLCEDA MCP contributors" }]
+keywords = ["lceda", "easyeda", "eda", "mcp", "schematic", "eprj3"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+]
+# stdio 模式零第三方依赖；仅 Streamable HTTP 模式需要可选依赖 mcp
+dependencies = []
+
+[project.optional-dependencies]
+http = ["mcp>=1.9.0"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+lceda-schematic-mcp = "lceda_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lceda_mcp = ["js/*.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
