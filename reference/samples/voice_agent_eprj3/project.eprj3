@@ -1,0 +1,51 @@
+{
+  "name": "语音智能体",
+  "format": "folder",
+  "boards": [],
+  "profile": {
+    "boards": {
+      "25d3cf58b0e340e5": {
+        "uuid": "25d3cf58b0e340e5",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "d76f5ce7cbc44c65": {
+        "uuid": "d76f5ce7cbc44c65",
+        "name": "Schematic1",
+        "board": "25d3cf58b0e340e5",
+        "version": "1798179355299",
+        "updateTime": 1798179355299
+      }
+    },
+    "sheets": {
+      "ee6418d3b0a846cb": {
+        "uuid": "ee6418d3b0a846cb",
+        "title": "P1",
+        "schematic_uuid": "d76f5ce7cbc44c65",
+        "version": "1798179355299",
+        "updateTime": 1798179355299
+      }
+    },
+    "pcbs": {
+      "c10bc9a96e7e49f7": {
+        "uuid": "c10bc9a96e7e49f7",
+        "title": "PCB1",
+        "board": "25d3cf58b0e340e5",
+        "version": "1798187894967",
+        "updateTime": 1798187894967
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {},
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "default_sheet": ""
+}
