@@ -86,6 +86,13 @@
 - 导出/转换生成的 `.eprj3` 若源自旧版工程，严格 `format validate` 会报旧字段缺失，请用 `--lenient` 复核（`value.ok=true`）。
 - 转换器按 DOCHEAD 拆分 `project.epru`：BOARD/CONFIG → manifest 内联 `config`；SCH → `*.ecfg`；SCH_PAGE(+全部 SYMBOL/DEVICE/FOOTPRINT) → `*.esch2`；PCB(+库文档，排除 Power/Ground 网络标识器件) → `*.epcb2`；PANEL → `*.epan2`。
 
+### 2.5.1 器件库搜索、图页渲染与视觉核对 API（2026-12-30 实测）
+
+- `eda.lib_Device.search(keyword, libraryUuid?, classification?, symbolType?, itemsOfPage?, page?)`：模糊搜索系统器件库，实测 `SHT30` 命中 `SHT30-DIS-B2.5KS`（C77361，DFN-8，Sensirion），`SHT40` 仅返回 SHT3x 近似（需按立创编号精确查 `searchByProperties` 或改用具体型号）；返回项含 `uuid/libraryUuid/name/supplierId/symbolName/symbolUuid/footprintName/footprintUuid/manufacturer/description`。冷启动约 2 秒内可能抛 `DOCUMENT_NOT_READY`，需重试。
+- `eda.sch_ManufactureData.getPngFile(fileName?, {width}|{height}?)`：按当前激活图页导出 PNG；实测对 `voice-agent` 图页导出 1600px 宽 PNG（约 699 KB）。多图页时可能返回 ZIP，需要解包。
+- 视觉核对工具：`export_page_png`（调用上述 API 并保存 `library/renders/`）+ `zoom_schematic_image`（Pillow 裁剪放大 + 坐标网格叠加，借用 SayHand 的“放大再确认”思路）。
+- `lib_Device.searchByProperties` 用于按 `supplierId`（立创编号）精确检索，后续可封装为参数。
+
 ### 2.6 写入与模块复用 API（已查文档，待真实写入验证）
 - Source API（原理图，稳定，强制异步落盘）：
   - `eda.sch_SourcePrimitiveComponent.add({projectId, schematicName, pageName, libraryUuid, name, x, y, designator?, rotation?, properties?})`

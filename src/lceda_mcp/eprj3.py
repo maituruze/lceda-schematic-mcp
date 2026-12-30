@@ -82,6 +82,8 @@ class PageInfo:
     components: list[Component] = field(default_factory=list)
     nets: list[str] = field(default_factory=list)
     texts: list[str] = field(default_factory=list)
+    text_items: list[dict] = field(default_factory=list)
+    rects: list[dict] = field(default_factory=list)
     record_counts: dict[str, int] = field(default_factory=dict)
     wire_count: int = 0
     line_count: int = 0
@@ -188,6 +190,8 @@ def read_page(page_file: str | Path) -> PageInfo:
 
     counts: dict[str, int] = {}
     texts: list[str] = []
+    text_items: list[dict] = []
+    rects: list[dict] = []
     nets: set[str] = set()
     components: list[Component] = []
     by_id: dict[str, Component] = {}
@@ -216,6 +220,24 @@ def read_page(page_file: str | Path) -> PageInfo:
             value = data.get("value")
             if value:
                 texts.append(str(value))
+                text_items.append({
+                    "text": str(value),
+                    "x": float(data.get("x") or 0),
+                    "y": float(data.get("y") or 0),
+                    "font_size": data.get("fontSize"),
+                    "bold": bool(data.get("fontWeight")),
+                    "font_family": data.get("fontFamily"),
+                })
+        elif record.type == "RECT":
+            try:
+                rects.append({
+                    "x1": float(data.get("dotX1") or 0),
+                    "y1": float(data.get("dotY1") or 0),
+                    "x2": float(data.get("dotX2") or 0),
+                    "y2": float(data.get("dotY2") or 0),
+                })
+            except Exception:
+                pass
 
     # 第二遍：把 ATTR 归属到器件，同时收集网络名
     for record in page_records:
@@ -251,6 +273,8 @@ def read_page(page_file: str | Path) -> PageInfo:
         components=components,
         nets=sorted(nets),
         texts=texts,
+        text_items=text_items,
+        rects=rects,
         record_counts=counts,
         wire_count=counts.get("WIRE", 0),
         line_count=counts.get("LINE", 0),

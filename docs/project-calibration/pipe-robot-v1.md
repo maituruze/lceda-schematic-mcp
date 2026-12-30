@@ -108,3 +108,15 @@ PCB（4 个）：`管道机器人V1_PCB`、`管道机器人V1_PCB_1`、`线缆�
 按用户“整页 + 功能块都要”的结论，下一步需要实现从整页按区域/位号提取子电路（器件 + 连线 + 网络标签 + 必需库文档）的裁剪工具，并优先产出：
 `DC-BUCK 24V→5V`、`DC-BUCK 24V→12V`、`LDO 3.3V 主控供电`、`LDO 1.0V PLL 供电`、`主控最小系统（STM32F405+FLASH+晶振+SWD）`、`TTL→ETH（CH9121T）`、`5 路 RJ45 端口`、`姿态/温湿度/气压采集`、`双路电机驱动`。
 裁剪时须保留原网络名与库文档引用完整，并经 `validate_source` + `export_netlist` 核对。
+
+## 9. 方向校正（2026-12-30 第二次用户确认）
+
+用户指出“按页拆成独立模块工程”的入库方式不符合最终目标，校正为：
+- **先转完整 `.eprj3`（含原理图 + PCB）**：`library/projects/pipe-robot/pipe-robot.eprj3`（10 图页 / 4 PCB，25 MB），不再拆页；
+- **建立目录/数据库索引**（`catalog.py` + `data/catalog.db` + `library/index/pipe-robot.md`）：
+  - 电路记录（分区标签 + 非全局网络扩展的典型应用器件集，例如 `pipe-robot-24v-to-5v` = U5 TPS5450DDA + U7 15uH + D2 + C6 + R2/R4）；
+  - 芯片记录（型号/立创编号/封装/引脚网络/相邻外围/最近分区，例如 `pipe-robot-u21-stm32f405rgt6`）；
+  - 器件记录（位号/型号/值/封装/立创编号/网络/坐标/分区）与整页条目；
+- **绘制时先检索目录 → 有则拷贝微调**（`search_catalog` → `get_circuit/get_chip` → `clone_page_to_project` / `run_project_js`）；
+- 同一流程已把「桥梁路面检测」入库（`library/projects/bridge-monitor`，含 SHT40-AD1B-R2 / ESP32-S3 等，可直接服务下一话题 ESP32-S3 温湿度绘制）；
+- 旧 §8.1 的 4 个按页拆出的 draft 模块（`board-page-v1` 等）**已废弃**，`modules/` 遗留文件未删除，待用户确认清理。

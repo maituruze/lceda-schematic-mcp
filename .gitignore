@@ -10,7 +10,10 @@ dist/
 # Local secrets & runtime data
 .env
 data/module_library.db*
+data/catalog.db*
+data/cache/
 data/exports/
+data/renders/
 data/tmp/
 .scratch/
 projects/

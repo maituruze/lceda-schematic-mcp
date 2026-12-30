@@ -1,30 +1,51 @@
-"""MCP 服务入口：对外暴露工程、模块库、校验与库存查询工具。"""
+"""MCP 服务入口：对外暴露工程、项目库目录索引、校验、渲染核对与库存查询工具。"""
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import re
+import shutil
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from . import __version__
+from .catalog import CatalogStore
 from .cloud_bridge import convert_local_epro2, export_cloud_project as _export_cloud_project, find_logged_in_session, list_cloud_projects as _list_cloud_projects
 from .config import Settings, get_settings
 from .elem_client import ElemClient, ElemError
-from .eprj3 import get_page, inspect_project as _inspect_project, load_project, resolve_project_dir, write_minimal_project
+from .eprj3 import get_page, inspect_project as _inspect_project, load_project, resolve_project_dir, safe_file_stem, write_minimal_project
 from .lceda_cli import CliError, LcedaCli, to_forward_slashes
 from .mcp_core import serve_stdio
-from .module_store import ModuleStore
 
 JS_DIR = Path(__file__).resolve().parent / "js"
 
 INSTRUCTIONS = (
-    "嘉立创 EDA 原理图自动化 MCP 服务。工作流：先 search_modules 检索已审核模块并复用，"
-    "仅对库外部分做增量绘制；用 inspect_project 离线读取 .eprj3，用 validate_source / "
-    "export_netlist / run_erc 做校验。CLI 命令与 API 签名一律以本机 lceda-pro --help / doc 输出为准。"
+    "嘉立创 EDA 原理图自动化 MCP 服务。标准工作流：先 search_catalog 检索项目库目录（已有电路/芯片记录），"
+    "命中则 get_circuit / get_chip 查看并用 clone_page_to_project 拷贝微调；目录无记录时用 search_library_device "
+    "在嘉立创器件库搜索并用 datasheet_links 阅览数据手册典型应用，再放置绘制；最后 validate_source / export_netlist / run_erc "
+    "校验，并用 export_page_png + zoom_schematic_image 做视觉核对。CLI 命令与 API 签名一律以本机 lceda-pro --help / doc 输出为准。"
 )
+
+_JS_LIB_SEARCH = r'''
+const args = __CLI__.args || {};
+let lastErr = null, results = null;
+for (let i = 0; i < 10; i++) {
+  try { results = await eda.lib_Device.search(args.keyword, undefined, undefined, undefined, args.limit || 10, 1); break; }
+  catch (e) { lastErr = String((e && e.message) || e); if (!/DOCUMENT_NOT_READY/.test(lastErr)) break; await new Promise((r) => setTimeout(r, 1500)); }
+}
+if (!results) throw new Error(lastErr || "LIB_SEARCH_FAILED");
+return (results || []).map((d) => ({
+  uuid: d.uuid, libraryUuid: d.libraryUuid, name: d.name, supplierId: d.supplierId,
+  symbolName: d.symbolName, symbolUuid: d.symbolUuid,
+  footprintName: d.footprintName, footprintUuid: d.footprintUuid,
+  manufacturer: d.manufacturer, description: d.description, classification: d.classification
+}));
+'''
 
 # 工具注册表：stdio 模式用内置 JSON-RPC 实现，HTTP 模式复用同一批函数注册到 FastMCP
 _TOOLS: dict[str, Any] = {}
@@ -402,106 +423,274 @@ def run_erc(project_path: str, session_id: str | None = None, timeout_ms: int = 
 
 
 # ---------------------------------------------------------------------------
-# 模块库
+# 项目库目录索引（电路 / 芯片 / 器件记录）——先检索目录，有则拷贝微调
 # ---------------------------------------------------------------------------
 @_tool
-def search_modules(
-    query: str = "",
-    category: str | None = None,
-    status: str = "approved",
-    limit: int = 10,
-) -> dict:
-    """检索标准化原理图模块库；默认只返回已审核（approved）模块，status='all' 查看全部。"""
+def search_catalog(query: str = "", kind: str = "all", limit: int = 12) -> dict:
+    """检索项目库目录索引（circuit 电路分区 / chip 芯片记录 / component 器件 / project 工程 / all）。
+
+    绘制原理图第一步：用芯片型号（如 SHT40、ESP32-S3）或电路名称（如 温湿度、DC-BUCK、LDO）检索，
+    命中后用 get_circuit / get_chip 查看详细器件与网络并拷贝微调。
+    """
     try:
-        store = ModuleStore()
-        try:
-            items = store.search_modules(query=query, category=category, status=status, limit=limit)
-            return {"ok": True, "total": len(items), "items": items}
-        finally:
-            store.close()
+        with CatalogStore() as store:
+            items = store.search(query=query, kind=kind, limit=limit)
+            return {"ok": True, "query": query, "kind": kind, "total": len(items), "items": items}
     except Exception as exc:
         return _error(exc)
 
 
 @_tool
-def get_module(module_id: str) -> dict:
-    """读取单个模块的完整元数据（器件清单、网络、片段文件路径、审核信息）。"""
+def get_circuit(circuit_id: str) -> dict:
+    """读取目录中某条电路记录：器件清单（位号/型号/封装/立创编号/坐标）、关键芯片、网络、bbox 与源工程路径。"""
     try:
-        store = ModuleStore()
-        try:
-            module = store.get_module(module_id)
-            if module is None:
-                return {"ok": False, "error": {"code": "MODULE_NOT_FOUND", "message": f"模块不存在：{module_id}"}}
-            return {"ok": True, "module": module}
-        finally:
-            store.close()
+        with CatalogStore() as store:
+            circuit = store.get_circuit(circuit_id)
+            if circuit is None:
+                return {"ok": False, "error": {"code": "CIRCUIT_NOT_FOUND", "message": f"电路记录不存在：{circuit_id}"}}
+            return {"ok": True, "circuit": circuit}
     except Exception as exc:
         return _error(exc)
 
 
 @_tool
-def add_module_to_lib(
+def get_chip(chip_id_or_mpn: str) -> dict:
+    """读取芯片记录：型号/立创编号/封装/引脚连接网络/相邻外围器件/所在分区标签与源工程。"""
+    try:
+        with CatalogStore() as store:
+            chip = store.get_chip(chip_id_or_mpn)
+            if chip is None:
+                return {"ok": False, "error": {"code": "CHIP_NOT_FOUND", "message": f"芯片记录不存在：{chip_id_or_mpn}"}}
+            return {"ok": True, "chip": chip}
+    except Exception as exc:
+        return _error(exc)
+
+
+@_tool
+def list_library_projects() -> dict:
+    """列出项目库里的完整 .eprj3 工程（原理图 + PCB）与规模统计。"""
+    try:
+        with CatalogStore() as store:
+            projects = store.list_projects()
+            return {"ok": True, "total": len(projects), "projects": projects, "stats": store.stats()}
+    except Exception as exc:
+        return _error(exc)
+
+
+@_tool
+def search_library_device(keyword: str, limit: int = 10, session_id: str | None = None) -> dict:
+    """当目录无相关芯片时，在嘉立创 EDA 系统器件库模糊搜索（返回器件 uuid/立创编号/符号名/封装名）。"""
+    try:
+        cli = LcedaCli()
+        owns = False
+        sid = session_id
+        if not sid:
+            temp_dir = get_settings().tmp_dir / "lib_search_proj"
+            if temp_dir.exists():
+                shutil.rmtree(temp_dir, ignore_errors=True)
+            info = write_minimal_project(temp_dir, name="lib_search")
+            opened = cli.open_project(info["manifest"], headless=True, wait_timeout=15, wait_project=False)
+            sid = opened.get("sessionId")
+            if not sid:
+                raise CliError("OPEN_FAILED", "无法打开临时工程会话进行器件库搜索")
+            owns = True
+            time.sleep(3)
+        try:
+            value = cli.invoke(sid, code=_JS_LIB_SEARCH, args={"keyword": keyword, "limit": max(1, min(limit, 30))}, timeout_ms=60000)
+            items = value if isinstance(value, list) else []
+            return {"ok": True, "keyword": keyword, "count": len(items), "items": items}
+        finally:
+            if owns and sid:
+                try:
+                    cli.close_session(sid, destroy=True)
+                except Exception:
+                    pass
+    except Exception as exc:
+        return _error(exc)
+
+
+@_tool
+def datasheet_links(mpn: str = "", supplier_part: str = "") -> dict:
+    """给出芯片数据手册与立创商城检索链接（目录无资料时用于阅览典型应用、引脚定义与外围参数）。"""
+    try:
+        links = []
+        if supplier_part:
+            links.append({"title": "LCSC 立创商城（按立创编号搜索）", "url": f"https://www.lcsc.com/search?q={quote(supplier_part)}"})
+            links.append({"title": "立创商城中文站", "url": f"https://so.szlcsc.com/global.html?k={quote(supplier_part)}"})
+        if mpn:
+            links.append({"title": "LCSC（按型号搜索）", "url": f"https://www.lcsc.com/search?q={quote(mpn)}"})
+            links.append({"title": "Alldatasheet（数据手册）", "url": f"https://www.alldatasheet.com/view.jsp?Searchword={quote(mpn)}"})
+            links.append({"title": "立创 EDA 器件搜索", "url": f"https://lceda.cn/search?keyword={quote(mpn)}"})
+        return {
+            "ok": True, "mpn": mpn, "supplier_part": supplier_part, "links": links,
+            "note": "以原厂数据手册为准；典型应用需补齐电源去耦/上拉/I2C 地址与复位等外围，并在绘制后用 export_netlist + run_erc 复核。",
+        }
+    except Exception as exc:
+        return _error(exc)
+
+
+@_tool
+def export_page_png(
     project_path: str,
     schematic: str | None = None,
     page: str | None = None,
-    name: str | None = None,
-    category: str = "uncategorized",
-    summary: str = "",
-    tags: list[str] | None = None,
-    status: str = "draft",
-    reviewer: str = "",
-    review_note: str = "",
+    session_id: str | None = None,
+    width: int = 2400,
+    output_path: str | None = None,
 ) -> dict:
-    """从 .eprj3 工程提取一个图页入库（默认 draft，需人工审核后 approved 才可检索复用）。"""
+    """把指定原理图图页导出为 PNG（无头会话），用于视觉核对排版/连线；多页导出为 ZIP 时自动解包。"""
     try:
-        project = load_project(project_path)
-        page_info = get_page(project, schematic, page)
-        page_source = page_info.file.read_text(encoding="utf-8")
-        schematic_name = next(
-            (sch["name"] for sch in project["schematics"] if page_info in sch["pages"]),
-            schematic or "",
+        result = _run_in_project(
+            project_path, "export_png.js",
+            args={"schematic": schematic, "page": page, "width": width},
+            session_id=session_id, timeout_ms=120000,
         )
-        module_name = name or f"{schematic_name}/{page_info.title}"
-        store = ModuleStore()
-        try:
-            module = store.add_module(
-                name=module_name,
-                category=category,
-                summary=summary,
-                tags=tags or [],
-                source_project=Path(project_path).expanduser().as_posix(),
-                source_schematic=schematic_name,
-                source_page=page_info.title,
-                page_source_text=page_source,
-                components=[comp.to_dict() for comp in page_info.components],
-                nets=page_info.nets,
-                status=status,
-                reviewer=reviewer,
-                review_note=review_note,
-                schematic_uuid=page_info.schematic_uuid,
-                page_uuid=page_info.uuid,
-            )
-            return {"ok": True, "module": module}
-        finally:
-            store.close()
+        value = result["value"] or {}
+        raw = base64.b64decode(value.get("b64") or "")
+        if not raw:
+            return {"ok": False, "error": {"code": "EMPTY_PNG", "message": "未获取到 PNG 数据"}}
+        settings = get_settings()
+        default_dir = settings.root / "library" / "renders" / safe_file_stem(Path(project_path).name, "project")
+        default_dir.mkdir(parents=True, exist_ok=True)
+        if raw[:2] == b"PK":
+            target = Path(output_path) if output_path else (default_dir / f"{safe_file_stem(Path(project_path).name, 'project')}.zip")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+            extracted = []
+            import zipfile
+            with zipfile.ZipFile(target) as archive:
+                for name in archive.namelist():
+                    if name.lower().endswith(".png"):
+                        out_file = target.parent / safe_file_stem(Path(name).stem, "page") + ".png"
+                        out_file.write_bytes(archive.read(name))
+                        extracted.append(out_file.as_posix())
+            return {"ok": True, "zip": target.as_posix(), "images": extracted}
+        target = Path(output_path) if output_path else (default_dir / f"{safe_file_stem(Path(value.get('name') or 'page').stem, 'page')}.png")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+        return {"ok": True, "image": target.as_posix(), "bytes": len(raw), "source_name": value.get("name")}
     except Exception as exc:
         return _error(exc)
 
 
 @_tool
-def review_module(module_id: str, decision: str, reviewer: str, note: str = "") -> dict:
-    """模块入库审核：decision 取 approve / reject / deprecate；approve 必须填写审核人。"""
+def zoom_schematic_image(
+    image_path: str,
+    x: int = 0,
+    y: int = 0,
+    width: int | None = None,
+    height: int | None = None,
+    scale: float = 2.0,
+    grid: int = 40,
+) -> dict:
+    """裁剪放大原理图渲染图局部并叠加坐标网格，输出 PNG 供视觉核对（借用 sayhand 的局部放大再确认思路）。"""
     try:
-        mapping = {"approve": "approved", "approved": "approved", "reject": "draft", "draft": "draft", "deprecate": "deprecated", "deprecated": "deprecated"}
-        target_status = mapping.get((decision or "").strip().lower())
-        if target_status is None:
-            return {"ok": False, "error": {"code": "INVALID_DECISION", "message": "decision 仅支持 approve / reject / deprecate"}}
-        store = ModuleStore()
+        from PIL import Image, ImageDraw
+
+        src = Path(image_path).expanduser()
+        if not src.is_file():
+            return {"ok": False, "error": {"code": "FILE_NOT_FOUND", "message": f"图片不存在：{image_path}"}}
+        image = Image.open(src).convert("RGB")
+        full_w, full_h = image.size
+        x = max(0, min(int(x), full_w - 1))
+        y = max(0, min(int(y), full_h - 1))
+        w = int(width) if width else (full_w - x)
+        h = int(height) if height else (full_h - y)
+        w = max(1, min(w, full_w - x))
+        h = max(1, min(h, full_h - y))
+        scale = max(0.5, min(float(scale), 6.0))
+        crop = image.crop((x, y, x + w, y + h))
+        out_w, out_h = max(1, int(w * scale)), max(1, int(h * scale))
+        if out_w > 8000 or out_h > 8000:
+            factor = min(8000 / out_w, 8000 / out_h)
+            out_w, out_h = int(out_w * factor), int(out_h * factor)
+            scale = scale * factor
+        crop = crop.resize((out_w, out_h), Image.LANCZOS)
+        if grid and grid > 0:
+            draw = ImageDraw.Draw(crop)
+            start_gx = ((x + grid - 1) // grid) * grid
+            gx = start_gx
+            while gx <= x + w:
+                px = int((gx - x) * scale)
+                draw.line([(px, 0), (px, out_h)], fill=(140, 170, 255), width=1)
+                draw.text((px + 2, 2), str(gx), fill=(0, 0, 200))
+                gx += grid
+            start_gy = ((y + grid - 1) // grid) * grid
+            gy = start_gy
+            while gy <= y + h:
+                py = int((gy - y) * scale)
+                draw.line([(0, py), (out_w, py)], fill=(140, 170, 255), width=1)
+                draw.text((2, py + 1), str(gy), fill=(0, 0, 200))
+                gy += grid
+            draw.rectangle([0, 0, out_w - 1, out_h - 1], outline=(255, 80, 80), width=2)
+        out_dir = get_settings().data_dir / "renders"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_file = out_dir / f"{safe_file_stem(src.stem, 'img')}_crop_{x}_{y}_{w}x{h}_x{str(round(scale, 2)).replace('.', 'p')}.png"
+        crop.save(out_file)
+        return {
+            "ok": True, "image": out_file.as_posix(), "original_size": [full_w, full_h],
+            "region": {"x": x, "y": y, "width": w, "height": h}, "scale": round(scale, 3),
+            "output_size": [out_w, out_h],
+        }
+    except Exception as exc:
+        return _error(exc)
+
+
+@_tool
+def clone_page_to_project(
+    source_project: str,
+    schematic: str,
+    page: str,
+    project_id: str,
+    project_name: str | None = None,
+    directory: str | None = None,
+) -> dict:
+    """把目录中某个源工程的图页整页拷贝为新的独立 .eprj3 工程（拷贝微调的起点），随后可再用 run_project_js 微调。"""
+    try:
+        source = load_project(source_project)
+        page_info = get_page(source, schematic, page)
+        source_text = page_info.file.read_text(encoding="utf-8")
+        settings = get_settings()
+        base_dir = Path(directory).expanduser() if directory else settings.projects_dir
+        target_dir = base_dir / project_id
+        if target_dir.exists() and any(target_dir.iterdir()):
+            return {"ok": False, "error": {"code": "PROJECT_EXISTS", "message": f"目标目录已存在且非空：{target_dir}"}}
+        info = write_minimal_project(
+            target_dir,
+            name=project_name or project_id,
+            schematic_name=schematic,
+            page_name=page_info.title,
+            page_source=source_text,
+        )
+        return {"ok": True, "cloned_from": {"project": Path(source_project).expanduser().as_posix(), "schematic": schematic, "page": page_info.title}, "project": info}
+    except Exception as exc:
+        return _error(exc)
+
+
+@_tool
+def run_project_js(project_path: str, code: str, session_id: str | None = None, timeout_ms: int = 90000) -> dict:
+    """在无头工程会话中执行 JS（async 函数体，可调用 eda.*，用于高级微调/放置/连线；写入后必须校验）。"""
+    try:
+        if not (code or "").strip():
+            return {"ok": False, "error": {"code": "EMPTY_CODE", "message": "code 不能为空"}}
+        cli = LcedaCli()
+        owns = not session_id
+        sid = session_id
+        if owns:
+            target = _resolve_open_target(project_path)
+            opened = cli.open_project(target, headless=True)
+            sid = opened.get("sessionId")
+            if not sid:
+                raise CliError("OPEN_FAILED", "无法打开工程会话")
         try:
-            module = store.set_status(module_id, target_status, reviewer=reviewer, note=note)
-            return {"ok": True, "module": module}
+            value = cli.invoke(sid, code=code, timeout_ms=timeout_ms)
+            return {"ok": True, "session_id": sid, "result": value}
         finally:
-            store.close()
+            if owns and sid:
+                try:
+                    cli.close_session(sid, destroy=True)
+                except Exception:
+                    pass
     except Exception as exc:
         return _error(exc)
 

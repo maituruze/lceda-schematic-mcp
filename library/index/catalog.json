@@ -1,0 +1,5166 @@
+{
+  "generated_at": "2026-12-30T08:48:54Z",
+  "projects": [
+    {
+      "id": "bridge-monitor",
+      "name": "桥梁路面检测",
+      "path": "D:/Company_Code_Development/LCEDA_MCP/library/projects/bridge-monitor",
+      "manifest": "D:/Company_Code_Development/LCEDA_MCP/library/projects/bridge-monitor/bridge-monitor.eprj3",
+      "source": "cloud",
+      "source_uuid": "8dbd4370dd7e4623bb1744412c581d8e",
+      "page_count": 3,
+      "pcb_count": 3,
+      "component_count": 341,
+      "chip_count": 29,
+      "circuit_count": 61,
+      "chips": [
+        "bridge-monitor-u1-ss-12d00-g3",
+        "bridge-monitor-u18-sp485een-l-tr",
+        "bridge-monitor-u2-ams1117-3-3v",
+        "bridge-monitor-u23-tp5100",
+        "bridge-monitor-u5-tps5450dda",
+        "bridge-monitor-u6-kf301-5-0-3p",
+        "bridge-monitor-u9-icm-42688p-hxy",
+        "bridge-monitor-u1-ss-12d00-g3-2",
+        "bridge-monitor-u14-ads1115idgsr",
+        "bridge-monitor-u17-esp32-s3-wroom-1u-n4",
+        "bridge-monitor-u18-sp485een-l-tr-2",
+        "bridge-monitor-u2-ams1117-3-3v-2",
+        "bridge-monitor-u26-ss-12d00-g3",
+        "bridge-monitor-u5-tps5450dda-2",
+        "bridge-monitor-u6-kf301-5-0-3p-2",
+        "bridge-monitor-u8-tps5450dda",
+        "bridge-monitor-u9-icm-42688p-hxy-2",
+        "bridge-monitor-u1-ss-12d00-g3-3",
+        "bridge-monitor-u11-sht40-ad1b-r2",
+        "bridge-monitor-u14-ads1115idgsr-2",
+        "bridge-monitor-u16-mt3608b",
+        "bridge-monitor-u17-esp32-s3-wroom-1u-n4-2",
+        "bridge-monitor-u18-sp485een-l-tr-3",
+        "bridge-monitor-u2-ams1117-3-3v-3",
+        "bridge-monitor-u23-tp5100-2",
+        "bridge-monitor-u26-ss-12d00-g3-2",
+        "bridge-monitor-u5-tps5450dda-3",
+        "bridge-monitor-u6-kf301-5-0-3p-3",
+        "bridge-monitor-u9-icm-42688p-hxy-3"
+      ],
+      "circuits": [
+        "bridge-monitor-485",
+        "bridge-monitor-7-4v-to-12v",
+        "bridge-monitor-7-4v-to-5v",
+        "bridge-monitor-dc-boost",
+        "bridge-monitor-dc-buck",
+        "bridge-monitor-dc12v4-5a-input",
+        "bridge-monitor-gpio19",
+        "bridge-monitor-ldo",
+        "bridge-monitor-lora",
+        "bridge-monitor-rs485-ttl",
+        "bridge-monitor-tp5100",
+        "bridge-monitor-tvs",
+        "bridge-monitor-c-78e0045b",
+        "bridge-monitor-c-ba0e121f",
+        "bridge-monitor-c-9dfda16c",
+        "bridge-monitor-c-b4a02f24",
+        "bridge-monitor-c-9a6e493c",
+        "bridge-monitor-8-4v",
+        "bridge-monitor-page-a1697c23",
+        "bridge-monitor-c-2124a0f1",
+        "bridge-monitor-c-0a598d80",
+        "bridge-monitor-c-69b622fb",
+        "bridge-monitor-c-e5baba0f",
+        "bridge-monitor-c-ff6ee098",
+        "bridge-monitor-c-0eeea571",
+        "bridge-monitor-c-52e52d29",
+        "bridge-monitor-12v-to-5v",
+        "bridge-monitor-dc-buck-2",
+        "bridge-monitor-dc12v-input",
+        "bridge-monitor-esp32-c3-wroom-02-n8",
+        "bridge-monitor-esp32-s3-wroom-1u-n16r8",
+        "bridge-monitor-i2c-spi",
+        "bridge-monitor-ldo-2",
+        "bridge-monitor-rs485-ttl-load-sw",
+        "bridge-monitor-tvs-2",
+        "bridge-monitor-typec-otg",
+        "bridge-monitor-uart0",
+        "bridge-monitor-c-4ca583f8",
+        "bridge-monitor-c-d5dc67f3",
+        "bridge-monitor-0-20ma",
+        "bridge-monitor-page-v2",
+        "bridge-monitor-adc",
+        "bridge-monitor-7-4v-to-5v-2",
+        "bridge-monitor-as32-ttl-1w",
+        "bridge-monitor-dc-buck-3",
+        "bridge-monitor-dc12v1a-input",
+        "bridge-monitor-lora-2",
+        "bridge-monitor-rs485-ttl-2",
+        "bridge-monitor-rst",
+        "bridge-monitor-tvs-3",
+        "bridge-monitor-typec-otg-2",
+        "bridge-monitor-uart0-2",
+        "bridge-monitor-c-5f2ab890",
+        "bridge-monitor-c-8ddd5a11",
+        "bridge-monitor-0-20ma-2",
+        "bridge-monitor-c-06278130",
+        "bridge-monitor-c-6880f86a",
+        "bridge-monitor-c-8db22c15",
+        "bridge-monitor-c-032961f2",
+        "bridge-monitor-page-9c3b7a3b",
+        "bridge-monitor-boost"
+      ]
+    },
+    {
+      "id": "pipe-robot",
+      "name": "管道机器人",
+      "path": "D:/Company_Code_Development/LCEDA_MCP/library/projects/pipe-robot",
+      "manifest": "D:/Company_Code_Development/LCEDA_MCP/library/projects/pipe-robot/pipe-robot.eprj3",
+      "source": "cloud",
+      "source_uuid": "05cff8e81a54481bac1e04e342d4ef79",
+      "page_count": 10,
+      "pcb_count": 4,
+      "component_count": 565,
+      "chip_count": 45,
+      "circuit_count": 89,
+      "chips": [
+        "pipe-robot-u1-mic29302wu-umw",
+        "pipe-robot-u2-ap7361-10er-13",
+        "pipe-robot-u16-bmp280-3",
+        "pipe-robot-u17-ds18b20-3",
+        "pipe-robot-u25-w25q128jvsiq-3",
+        "pipe-robot-u27-ams1117-1-8v",
+        "pipe-robot-u28-ch9121",
+        "pipe-robot-u1-mic29302wu-umw-2",
+        "pipe-robot-u1-mic29302wu-umw-3",
+        "pipe-robot-u10-ina240a2pwr",
+        "pipe-robot-u10-ina240a2pwr-2",
+        "pipe-robot-u11-ws2812",
+        "pipe-robot-u13-2-54-6pwt",
+        "pipe-robot-u13-2-54-6pwt-2",
+        "pipe-robot-u14-ads1115idgsr",
+        "pipe-robot-u14-ads1115idgsr-2",
+        "pipe-robot-u16-bmp280",
+        "pipe-robot-u16-bmp280-2",
+        "pipe-robot-u17-ds18b20",
+        "pipe-robot-u17-ds18b20-2",
+        "pipe-robot-u18-2-54-6pwt",
+        "pipe-robot-u18-2-54-6pwt-2",
+        "pipe-robot-u19-2-54-6pwt",
+        "pipe-robot-u19-2-54-6pwt-2",
+        "pipe-robot-u2-ap7361-10er-13-2",
+        "pipe-robot-u2-ap7361-10er-13-3",
+        "pipe-robot-u21-stm32f405rgt6",
+        "pipe-robot-u21-stm32f405rgt6-2",
+        "pipe-robot-u21-stm32f405rgt6-3",
+        "pipe-robot-u21-stm32f405rgt6-4",
+        "pipe-robot-u22-ch9121t",
+        "pipe-robot-u22-ch9121t-2",
+        "pipe-robot-u23-rtl8367n-vb-cg",
+        "pipe-robot-u23-rtl8367n-vb-cg-2",
+        "pipe-robot-u24-ph2-54-01-03pzd",
+        "pipe-robot-u24-ph2-54-01-03pzd-2",
+        "pipe-robot-u25-w25q128jvsiq",
+        "pipe-robot-u25-w25q128jvsiq-2",
+        "pipe-robot-u4-tps5450dda",
+        "pipe-robot-u4-tps5450dda-2",
+        "pipe-robot-u5-tps5450dda",
+        "pipe-robot-u5-tps5450dda-2",
+        "pipe-robot-u8-chip",
+        "pipe-robot-u9-icm-42688p-hxy",
+        "pipe-robot-u9-icm-42688p-hxy-2"
+      ],
+      "circuits": [
+        "pipe-robot-page-ch9121a-r0-1v1",
+        "pipe-robot-ch9121t",
+        "pipe-robot-eth",
+        "pipe-robot-pin",
+        "pipe-robot-power",
+        "pipe-robot-xtal",
+        "pipe-robot-15",
+        "pipe-robot-page-p1",
+        "pipe-robot-page-p1-2",
+        "pipe-robot-uart-to-rj45",
+        "pipe-robot-w5500-module",
+        "pipe-robot-c-8b0dcb4f",
+        "pipe-robot-16",
+        "pipe-robot-16-2",
+        "pipe-robot-1v1a-ldo",
+        "pipe-robot-1v1a-ldo-2",
+        "pipe-robot-24v-to-12v",
+        "pipe-robot-24v-to-12v-2",
+        "pipe-robot-24v-to-5v",
+        "pipe-robot-24v-to-5v-2",
+        "pipe-robot-5-phy",
+        "pipe-robot-5-phy-2",
+        "pipe-robot-dc-buck",
+        "pipe-robot-dc-buck-2",
+        "pipe-robot-dc24v6a-input",
+        "pipe-robot-dc24v6a-input-2",
+        "pipe-robot-flash",
+        "pipe-robot-flash-2",
+        "pipe-robot-ldo",
+        "pipe-robot-ldo-2",
+        "pipe-robot-uart4",
+        "pipe-robot-uart4-2",
+        "pipe-robot-uart5",
+        "pipe-robot-uart5-2",
+        "pipe-robot-rgb",
+        "pipe-robot-rgb-2",
+        "pipe-robot-c-02284628",
+        "pipe-robot-c-23f50cd8",
+        "pipe-robot-ttl-to-eth",
+        "pipe-robot-ttl-to-eth-2",
+        "pipe-robot-c-197b207c",
+        "pipe-robot-c-34ff8517",
+        "pipe-robot-c-f76a889e",
+        "pipe-robot-c-be3bae0c",
+        "pipe-robot-c-1adca842",
+        "pipe-robot-c-d87df936",
+        "pipe-robot-c-a80dec4c",
+        "pipe-robot-c-cc1d0cca",
+        "pipe-robot-pll",
+        "pipe-robot-pll-2",
+        "pipe-robot-c-b7c72380",
+        "pipe-robot-c-62689453",
+        "pipe-robot-c-a9f654b3",
+        "pipe-robot-c-e27fe68a",
+        "pipe-robot-c-c2aa5e6d",
+        "pipe-robot-c-5b12aedc",
+        "pipe-robot-c-13d6a836",
+        "pipe-robot-c-ff183bab",
+        "pipe-robot-c-b99d764a",
+        "pipe-robot-c-cbb89c8d",
+        "pipe-robot-c-773a2629",
+        "pipe-robot-c-7265f92a",
+        "pipe-robot-ch9121",
+        "pipe-robot-ch9121-2",
+        "pipe-robot-c-8a504605",
+        "pipe-robot-c-c469726d",
+        "pipe-robot-sht30-40",
+        "pipe-robot-sht30-40-2",
+        "pipe-robot-c-a88bcd4f",
+        "pipe-robot-c-8bfa14ae",
+        "pipe-robot-pwm",
+        "pipe-robot-pwm-3",
+        "pipe-robot-pwm-2",
+        "pipe-robot-pwm-2-2",
+        "pipe-robot-c-71d4c966",
+        "pipe-robot-c-b3676855",
+        "pipe-robot-page-v1",
+        "pipe-robot-page-v1-4",
+        "pipe-robot-c-29fd8486",
+        "pipe-robot-c-c4876e1f",
+        "pipe-robot-c-3ed4b995",
+        "pipe-robot-c-dcebcde0",
+        "pipe-robot-c-db04dcb7",
+        "pipe-robot-c-db04dcb7-2",
+        "pipe-robot-page-v1-2",
+        "pipe-robot-page-v1-2-2",
+        "pipe-robot-page-v1-3",
+        "pipe-robot-page-v1-3-2",
+        "pipe-robot-page-v1-5"
+      ]
+    },
+    {
+      "id": "voice-agent",
+      "name": "语音智能体（样例）",
+      "path": "D:/Company_Code_Development/LCEDA_MCP/library/projects/voice-agent",
+      "manifest": "D:/Company_Code_Development/LCEDA_MCP/library/projects/voice-agent/voice-agent.eprj3",
+      "source": "reference/samples/voice_agent_eprj3",
+      "source_uuid": "",
+      "page_count": 1,
+      "pcb_count": 1,
+      "component_count": 41,
+      "chip_count": 3,
+      "circuit_count": 11,
+      "chips": [
+        "voice-agent-u1-esp32-s3-wroom-1",
+        "voice-agent-u2-ams1117-3-3",
+        "voice-agent-u5-msusblc6-2sc6"
+      ],
+      "circuits": [
+        "voice-agent-02-ams1117-3-3",
+        "voice-agent-03-esp32-s3",
+        "voice-agent-04-mic-max9814",
+        "voice-agent-06-uart0-3-3-v",
+        "voice-agent-08-usb-c-ups",
+        "voice-agent-3-5v-out-ups",
+        "voice-agent-j-tp",
+        "voice-agent-page-p1",
+        "voice-agent-ups-ldo",
+        "voice-agent-vbus-in-f1-5v-in",
+        "voice-agent-ups-usb"
+      ]
+    }
+  ],
+  "chips": [
+    {
+      "id": "bridge-monitor-u1-ss-12d00-g3",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "designator": "U1",
+      "mpn": "SS-12D00-G3",
+      "name": "SS-12D00-G3",
+      "supplier_part": "C22355741",
+      "footprint": "SW-TH_3P-L8.8-W3.9-P2.50_SS12D00G3",
+      "pin_count": 3,
+      "nearest_label": "7.4V to 12V"
+    },
+    {
+      "id": "bridge-monitor-u18-sp485een-l-tr",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "designator": "U18",
+      "mpn": "SP485EEN-L/TR",
+      "name": "SP485EEN-L/TR",
+      "supplier_part": "C6855",
+      "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "pin_count": 8,
+      "nearest_label": "RS485转TTL"
+    },
+    {
+      "id": "bridge-monitor-u2-ams1117-3-3v",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "designator": "U2",
+      "mpn": "AMS1117-3.3V",
+      "name": "AMS1117-3.3V",
+      "supplier_part": "C5120765",
+      "footprint": "SOT-223-4_L6.5-W3.5-P2.30-LS7.0-TR",
+      "pin_count": 4,
+      "nearest_label": "Lora"
+    },
+    {
+      "id": "bridge-monitor-u23-tp5100",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "designator": "U23",
+      "mpn": "TP5100",
+      "name": "TP5100",
+      "supplier_part": "C379389",
+      "footprint": "TQFN-16_L4.0-W4.0-P0.65-BL-EP",
+      "pin_count": 17,
+      "nearest_label": "TP5100充放一体核心"
+    },
+    {
+      "id": "bridge-monitor-u5-tps5450dda",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "designator": "U5",
+      "mpn": "TPS5450DDA",
+      "name": "TPS5450DDA",
+      "supplier_part": "C1355315",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-TL-EP-1",
+      "pin_count": 9,
+      "nearest_label": "主控芯片供电"
+    },
+    {
+      "id": "bridge-monitor-u6-kf301-5-0-3p",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "designator": "U6",
+      "mpn": "KF301-5.0-3P",
+      "name": "KF301-5.0-3P",
+      "supplier_part": "C474882",
+      "footprint": "CONN-TH_3P-P5.00_KF301-5.0-3P",
+      "pin_count": 3,
+      "nearest_label": "7.4V to 5V"
+    },
+    {
+      "id": "bridge-monitor-u9-icm-42688p-hxy",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "designator": "U9",
+      "mpn": "ICM-42688P-HXY",
+      "name": "ICM-42688P-HXY",
+      "supplier_part": "C46550687",
+      "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+      "pin_count": 14,
+      "nearest_label": "7.4V to 12V"
+    },
+    {
+      "id": "bridge-monitor-u1-ss-12d00-g3-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "designator": "U1",
+      "mpn": "SS-12D00-G3",
+      "name": "SS-12D00-G3",
+      "supplier_part": "C22355741",
+      "footprint": "SW-TH_3P-L8.8-W3.9-P2.50_SS12D00G3",
+      "pin_count": 3,
+      "nearest_label": "倾角采集"
+    },
+    {
+      "id": "bridge-monitor-u14-ads1115idgsr",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "designator": "U14",
+      "mpn": "ADS1115IDGSR",
+      "name": "ADS1115IDGSR",
+      "supplier_part": "C37593",
+      "footprint": "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL",
+      "pin_count": 10,
+      "nearest_label": "预留ADC"
+    },
+    {
+      "id": "bridge-monitor-u17-esp32-s3-wroom-1u-n4",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "designator": "U17",
+      "mpn": "ESP32-S3-WROOM-1U-N4",
+      "name": "ESP32-S3-WROOM-1U-N4",
+      "supplier_part": "C2980296",
+      "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1U",
+      "pin_count": 41,
+      "nearest_label": "I2C & SPI"
+    },
+    {
+      "id": "bridge-monitor-u18-sp485een-l-tr-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "designator": "U18",
+      "mpn": "SP485EEN-L/TR",
+      "name": "SP485EEN-L/TR",
+      "supplier_part": "C6855",
+      "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "pin_count": 8,
+      "nearest_label": "RS485-TTL&LOAD_SW"
+    },
+    {
+      "id": "bridge-monitor-u2-ams1117-3-3v-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "designator": "U2",
+      "mpn": "AMS1117-3.3V",
+      "name": "AMS1117-3.3V",
+      "supplier_part": "C5120765",
+      "footprint": "SOT-223-4_L6.5-W3.5-P2.30-LS7.0-TR",
+      "pin_count": 4,
+      "nearest_label": "预留ADC"
+    },
+    {
+      "id": "bridge-monitor-u26-ss-12d00-g3",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "designator": "U26",
+      "mpn": "SS-12D00-G3",
+      "name": "SS-12D00-G3",
+      "supplier_part": "C22355741",
+      "footprint": "SW-TH_3P-L8.8-W3.9-P2.50_SS12D00G3",
+      "pin_count": 3,
+      "nearest_label": "DC12V-INPUT"
+    },
+    {
+      "id": "bridge-monitor-u5-tps5450dda-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "designator": "U5",
+      "mpn": "TPS5450DDA",
+      "name": "TPS5450DDA",
+      "supplier_part": "C1355315",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-TL-EP-1",
+      "pin_count": 9,
+      "nearest_label": "预留ADC"
+    },
+    {
+      "id": "bridge-monitor-u6-kf301-5-0-3p-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "designator": "U6",
+      "mpn": "KF301-5.0-3P",
+      "name": "KF301-5.0-3P",
+      "supplier_part": "C474882",
+      "footprint": "CONN-TH_3P-P5.00_KF301-5.0-3P",
+      "pin_count": 3,
+      "nearest_label": "TVS 防静电和浪涌"
+    },
+    {
+      "id": "bridge-monitor-u8-tps5450dda",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "designator": "U8",
+      "mpn": "TPS5450DDA",
+      "name": "",
+      "supplier_part": "C1355315",
+      "footprint": "d939a4a8087d6fdc",
+      "pin_count": 0,
+      "nearest_label": "12V to 5V"
+    },
+    {
+      "id": "bridge-monitor-u9-icm-42688p-hxy-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "designator": "U9",
+      "mpn": "ICM-42688P-HXY",
+      "name": "ICM-42688P-HXY",
+      "supplier_part": "C46550687",
+      "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+      "pin_count": 14,
+      "nearest_label": "12V to 5V"
+    },
+    {
+      "id": "bridge-monitor-u1-ss-12d00-g3-3",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U1",
+      "mpn": "SS-12D00-G3",
+      "name": "SS-12D00-G3",
+      "supplier_part": "C22355741",
+      "footprint": "SW-TH_3P-L8.8-W3.9-P2.50_SS12D00G3",
+      "pin_count": 3,
+      "nearest_label": "备用"
+    },
+    {
+      "id": "bridge-monitor-u11-sht40-ad1b-r2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U11",
+      "mpn": "SHT40-AD1B-R2",
+      "name": "SHT40-AD1B-R2",
+      "supplier_part": "C2909890",
+      "footprint": "DFN-4_L1.5-W1.5-P0.8-TL-EP",
+      "pin_count": 5,
+      "nearest_label": "板载温湿度采集"
+    },
+    {
+      "id": "bridge-monitor-u14-ads1115idgsr-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U14",
+      "mpn": "ADS1115IDGSR",
+      "name": "ADS1115IDGSR",
+      "supplier_part": "C37593",
+      "footprint": "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL",
+      "pin_count": 10,
+      "nearest_label": "姿态检测"
+    },
+    {
+      "id": "bridge-monitor-u16-mt3608b",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U16",
+      "mpn": "MT3608B",
+      "name": "MT3608B",
+      "supplier_part": "C19189893",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+      "pin_count": 6,
+      "nearest_label": "电池Boost电路"
+    },
+    {
+      "id": "bridge-monitor-u17-esp32-s3-wroom-1u-n4-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U17",
+      "mpn": "ESP32-S3-WROOM-1U-N4",
+      "name": "ESP32-S3-WROOM-1U-N4",
+      "supplier_part": "C2980296",
+      "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1U",
+      "pin_count": 41,
+      "nearest_label": "主控"
+    },
+    {
+      "id": "bridge-monitor-u18-sp485een-l-tr-3",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U18",
+      "mpn": "SP485EEN-L/TR",
+      "name": "SP485EEN-L/TR",
+      "supplier_part": "C6855",
+      "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "pin_count": 8,
+      "nearest_label": "RS485转TTL"
+    },
+    {
+      "id": "bridge-monitor-u2-ams1117-3-3v-3",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U2",
+      "mpn": "AMS1117-3.3V",
+      "name": "AMS1117-3.3V",
+      "supplier_part": "C5120765",
+      "footprint": "SOT-223-4_L6.5-W3.5-P2.30-LS7.0-TR",
+      "pin_count": 4,
+      "nearest_label": "板载温湿度采集"
+    },
+    {
+      "id": "bridge-monitor-u23-tp5100-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U23",
+      "mpn": "TP5100",
+      "name": "TP5100",
+      "supplier_part": "C379389",
+      "footprint": "TQFN-16_L4.0-W4.0-P0.65-BL-EP",
+      "pin_count": 17,
+      "nearest_label": "备用"
+    },
+    {
+      "id": "bridge-monitor-u26-ss-12d00-g3-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U26",
+      "mpn": "SS-12D00-G3",
+      "name": "SS-12D00-G3",
+      "supplier_part": "C22355741",
+      "footprint": "SW-TH_3P-L8.8-W3.9-P2.50_SS12D00G3",
+      "pin_count": 3,
+      "nearest_label": "DC12V1A-INPUT"
+    },
+    {
+      "id": "bridge-monitor-u5-tps5450dda-3",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U5",
+      "mpn": "TPS5450DDA",
+      "name": "TPS5450DDA",
+      "supplier_part": "C1355315",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-TL-EP-1",
+      "pin_count": 9,
+      "nearest_label": "7.4V to 5V"
+    },
+    {
+      "id": "bridge-monitor-u6-kf301-5-0-3p-3",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U6",
+      "mpn": "KF301-5.0-3P",
+      "name": "KF301-5.0-3P",
+      "supplier_part": "C474882",
+      "footprint": "CONN-TH_3P-P5.00_KF301-5.0-3P",
+      "pin_count": 3,
+      "nearest_label": "TVS 防静电和浪涌"
+    },
+    {
+      "id": "bridge-monitor-u9-icm-42688p-hxy-3",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "designator": "U9",
+      "mpn": "ICM-42688P-HXY",
+      "name": "ICM-42688P-HXY",
+      "supplier_part": "C46550687",
+      "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+      "pin_count": 14,
+      "nearest_label": "姿态检测"
+    },
+    {
+      "id": "pipe-robot-u1-mic29302wu-umw",
+      "project_id": "pipe-robot",
+      "schematic": "CH9121A-R0-1v1",
+      "page_title": "CH9121A-R0-1v1",
+      "designator": "U1",
+      "mpn": "MIC29302WU(UMW)",
+      "name": "MIC29302WU(UMW)",
+      "supplier_part": "C2995533",
+      "footprint": "TO-263-5_L10.1-W8.7-P1.70-LS15.2-BR",
+      "pin_count": 6,
+      "nearest_label": "POWER"
+    },
+    {
+      "id": "pipe-robot-u2-ap7361-10er-13",
+      "project_id": "pipe-robot",
+      "schematic": "CH9121A-R0-1v1",
+      "page_title": "CH9121A-R0-1v1",
+      "designator": "U2",
+      "mpn": "AP7361-10ER-13",
+      "name": "AP7361-10ER-13",
+      "supplier_part": "C460389",
+      "footprint": "SOT-223_L6.5-W3.5-P2.30-LS7.0-BR",
+      "pin_count": 4,
+      "nearest_label": "CH9121T"
+    },
+    {
+      "id": "pipe-robot-u16-bmp280-3",
+      "project_id": "pipe-robot",
+      "schematic": "舍弃部分留存",
+      "page_title": "P1",
+      "designator": "U16",
+      "mpn": "BMP280",
+      "name": "BMP280",
+      "supplier_part": "C83291",
+      "footprint": "LGA-8_L2.5-W2.0-P0.65_AMP6127",
+      "pin_count": 8,
+      "nearest_label": "UART to RJ45"
+    },
+    {
+      "id": "pipe-robot-u17-ds18b20-3",
+      "project_id": "pipe-robot",
+      "schematic": "舍弃部分留存",
+      "page_title": "P1",
+      "designator": "U17",
+      "mpn": "DS18B20",
+      "name": "DS18B20",
+      "supplier_part": "C5451632",
+      "footprint": "TO-92-3_L4.5-W3.5-P1.27-L",
+      "pin_count": 3,
+      "nearest_label": "UART to RJ45"
+    },
+    {
+      "id": "pipe-robot-u25-w25q128jvsiq-3",
+      "project_id": "pipe-robot",
+      "schematic": "舍弃部分留存",
+      "page_title": "P1",
+      "designator": "U25",
+      "mpn": "W25Q128JVSIQ",
+      "name": "W25Q128JVSIQ",
+      "supplier_part": "C97521",
+      "footprint": "SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL",
+      "pin_count": 8,
+      "nearest_label": "W5500_Module"
+    },
+    {
+      "id": "pipe-robot-u27-ams1117-1-8v",
+      "project_id": "pipe-robot",
+      "schematic": "舍弃部分留存",
+      "page_title": "P1",
+      "designator": "U27",
+      "mpn": "AMS1117-1.8V",
+      "name": "",
+      "supplier_part": "C5120766",
+      "footprint": "SOT-89",
+      "pin_count": 0,
+      "nearest_label": "UART to RJ45"
+    },
+    {
+      "id": "pipe-robot-u28-ch9121",
+      "project_id": "pipe-robot",
+      "schematic": "舍弃部分留存",
+      "page_title": "P1",
+      "designator": "U28",
+      "mpn": "CH9121",
+      "name": "",
+      "supplier_part": "C87389",
+      "footprint": "LQFP-64M(10x10)",
+      "pin_count": 0,
+      "nearest_label": "15"
+    },
+    {
+      "id": "pipe-robot-u1-mic29302wu-umw-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U1",
+      "mpn": "MIC29302WU(UMW)",
+      "name": "MIC29302WU(UMW)",
+      "supplier_part": "C2995533",
+      "footprint": "TO-263-5_L10.1-W8.7-P1.70-LS15.2-BR",
+      "pin_count": 6,
+      "nearest_label": "主控芯片供电"
+    },
+    {
+      "id": "pipe-robot-u1-mic29302wu-umw-3",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U1",
+      "mpn": "MIC29302WU(UMW)",
+      "name": "MIC29302WU(UMW)",
+      "supplier_part": "C2995533",
+      "footprint": "TO-263-5_L10.1-W8.7-P1.70-LS15.2-BR",
+      "pin_count": 6,
+      "nearest_label": "主控芯片供电"
+    },
+    {
+      "id": "pipe-robot-u10-ina240a2pwr",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U10",
+      "mpn": "INA240A2PWR",
+      "name": "INA240A2PWR",
+      "supplier_part": "C129949",
+      "footprint": "TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL",
+      "pin_count": 8,
+      "nearest_label": "16位电压电流采集"
+    },
+    {
+      "id": "pipe-robot-u10-ina240a2pwr-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U10",
+      "mpn": "INA240A2PWR",
+      "name": "INA240A2PWR",
+      "supplier_part": "C129949",
+      "footprint": "TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL",
+      "pin_count": 8,
+      "nearest_label": "16位电压电流采集"
+    },
+    {
+      "id": "pipe-robot-u11-ws2812",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U11",
+      "mpn": "WS2812",
+      "name": "WS2812",
+      "supplier_part": "C42417498",
+      "footprint": "LED-SMD_4P-L5.0-W5.0-TL-A",
+      "pin_count": 4,
+      "nearest_label": "两路RGB状态灯"
+    },
+    {
+      "id": "pipe-robot-u13-2-54-6pwt",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U13",
+      "mpn": "2.54-6PWT",
+      "name": "2.54-6PWT",
+      "supplier_part": "C3008583",
+      "footprint": "COMM-SMD_6P-P2.50_SHOUHAN_2.54-6PWT",
+      "pin_count": 8,
+      "nearest_label": "照明灯PWM调光2"
+    },
+    {
+      "id": "pipe-robot-u13-2-54-6pwt-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U13",
+      "mpn": "2.54-6PWT",
+      "name": "2.54-6PWT",
+      "supplier_part": "C3008583",
+      "footprint": "COMM-SMD_6P-P2.50_SHOUHAN_2.54-6PWT",
+      "pin_count": 8,
+      "nearest_label": "照明灯PWM调光2"
+    },
+    {
+      "id": "pipe-robot-u14-ads1115idgsr",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U14",
+      "mpn": "ADS1115IDGSR",
+      "name": "ADS1115IDGSR",
+      "supplier_part": "C37593",
+      "footprint": "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL",
+      "pin_count": 10,
+      "nearest_label": "5路交换机【仅PHY，已禁用其余功能】"
+    },
+    {
+      "id": "pipe-robot-u14-ads1115idgsr-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U14",
+      "mpn": "ADS1115IDGSR",
+      "name": "ADS1115IDGSR",
+      "supplier_part": "C37593",
+      "footprint": "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL",
+      "pin_count": 10,
+      "nearest_label": "5路交换机【仅PHY，已禁用其余功能】"
+    },
+    {
+      "id": "pipe-robot-u16-bmp280",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U16",
+      "mpn": "BMP280",
+      "name": "BMP280",
+      "supplier_part": "C83291",
+      "footprint": "LGA-8_L2.5-W2.0-P0.65_AMP6127",
+      "pin_count": 8,
+      "nearest_label": "气压检测"
+    },
+    {
+      "id": "pipe-robot-u16-bmp280-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U16",
+      "mpn": "BMP280",
+      "name": "BMP280",
+      "supplier_part": "C83291",
+      "footprint": "LGA-8_L2.5-W2.0-P0.65_AMP6127",
+      "pin_count": 8,
+      "nearest_label": "气压检测"
+    },
+    {
+      "id": "pipe-robot-u17-ds18b20",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U17",
+      "mpn": "DS18B20",
+      "name": "DS18B20",
+      "supplier_part": "C5451632",
+      "footprint": "TO-92-3_L4.5-W3.5-P1.27-L",
+      "pin_count": 3,
+      "nearest_label": "设备仓温度"
+    },
+    {
+      "id": "pipe-robot-u17-ds18b20-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U17",
+      "mpn": "DS18B20",
+      "name": "DS18B20",
+      "supplier_part": "C5451632",
+      "footprint": "TO-92-3_L4.5-W3.5-P1.27-L",
+      "pin_count": 3,
+      "nearest_label": "设备仓温度"
+    },
+    {
+      "id": "pipe-robot-u18-2-54-6pwt",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U18",
+      "mpn": "2.54-6PWT",
+      "name": "2.54-6PWT",
+      "supplier_part": "C3008583",
+      "footprint": "COMM-SMD_6P-P2.50_SHOUHAN_2.54-6PWT",
+      "pin_count": 8,
+      "nearest_label": "两路电机驱动"
+    },
+    {
+      "id": "pipe-robot-u18-2-54-6pwt-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U18",
+      "mpn": "2.54-6PWT",
+      "name": "2.54-6PWT",
+      "supplier_part": "C3008583",
+      "footprint": "COMM-SMD_6P-P2.50_SHOUHAN_2.54-6PWT",
+      "pin_count": 8,
+      "nearest_label": "两路电机驱动"
+    },
+    {
+      "id": "pipe-robot-u19-2-54-6pwt",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U19",
+      "mpn": "2.54-6PWT",
+      "name": "2.54-6PWT",
+      "supplier_part": "C3008583",
+      "footprint": "COMM-SMD_6P-P2.50_SHOUHAN_2.54-6PWT",
+      "pin_count": 8,
+      "nearest_label": "两路电机驱动"
+    },
+    {
+      "id": "pipe-robot-u19-2-54-6pwt-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U19",
+      "mpn": "2.54-6PWT",
+      "name": "2.54-6PWT",
+      "supplier_part": "C3008583",
+      "footprint": "COMM-SMD_6P-P2.50_SHOUHAN_2.54-6PWT",
+      "pin_count": 8,
+      "nearest_label": "两路电机驱动"
+    },
+    {
+      "id": "pipe-robot-u2-ap7361-10er-13-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U2",
+      "mpn": "AP7361-10ER-13",
+      "name": "AP7361-10ER-13",
+      "supplier_part": "C460389",
+      "footprint": "SOT-223_L6.5-W3.5-P2.30-LS7.0-BR",
+      "pin_count": 4,
+      "nearest_label": "1V1A-LDO"
+    },
+    {
+      "id": "pipe-robot-u2-ap7361-10er-13-3",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U2",
+      "mpn": "AP7361-10ER-13",
+      "name": "AP7361-10ER-13",
+      "supplier_part": "C460389",
+      "footprint": "SOT-223_L6.5-W3.5-P2.30-LS7.0-BR",
+      "pin_count": 4,
+      "nearest_label": "1V1A-LDO"
+    },
+    {
+      "id": "pipe-robot-u21-stm32f405rgt6",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U21",
+      "mpn": "STM32F405RGT6",
+      "name": "STM32F405RGT6",
+      "supplier_part": "C15742",
+      "footprint": "LQFP-64_L10.0-W10.0-P0.50-LS12.0-BL",
+      "pin_count": 64,
+      "nearest_label": "主控芯片"
+    },
+    {
+      "id": "pipe-robot-u21-stm32f405rgt6-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U21",
+      "mpn": "STM32F405RGT6",
+      "name": "STM32F405RGT6",
+      "supplier_part": "C15742",
+      "footprint": "LQFP-64_L10.0-W10.0-P0.50-LS12.0-BL",
+      "pin_count": 64,
+      "nearest_label": "FLASH"
+    },
+    {
+      "id": "pipe-robot-u21-stm32f405rgt6-3",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U21",
+      "mpn": "STM32F405RGT6",
+      "name": "STM32F405RGT6",
+      "supplier_part": "C15742",
+      "footprint": "LQFP-64_L10.0-W10.0-P0.50-LS12.0-BL",
+      "pin_count": 64,
+      "nearest_label": "主控芯片"
+    },
+    {
+      "id": "pipe-robot-u21-stm32f405rgt6-4",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U21",
+      "mpn": "STM32F405RGT6",
+      "name": "STM32F405RGT6",
+      "supplier_part": "C15742",
+      "footprint": "LQFP-64_L10.0-W10.0-P0.50-LS12.0-BL",
+      "pin_count": 64,
+      "nearest_label": "FLASH"
+    },
+    {
+      "id": "pipe-robot-u22-ch9121t",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U22",
+      "mpn": "CH9121T",
+      "name": "CH9121T_C45354919",
+      "supplier_part": "C45354919",
+      "footprint": "TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL",
+      "pin_count": 20,
+      "nearest_label": "测试引脚【CH9121】"
+    },
+    {
+      "id": "pipe-robot-u22-ch9121t-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U22",
+      "mpn": "CH9121T",
+      "name": "CH9121T_C45354919",
+      "supplier_part": "C45354919",
+      "footprint": "TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL",
+      "pin_count": 20,
+      "nearest_label": "测试引脚【CH9121】"
+    },
+    {
+      "id": "pipe-robot-u23-rtl8367n-vb-cg",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U23",
+      "mpn": "RTL8367N-VB-CG",
+      "name": "RTL8367N-VB-CG",
+      "supplier_part": "C2760851",
+      "footprint": "QFN-88_L10.0-W10.0-P0.40-BL-EP6.75",
+      "pin_count": 89,
+      "nearest_label": "FLASH"
+    },
+    {
+      "id": "pipe-robot-u23-rtl8367n-vb-cg-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U23",
+      "mpn": "RTL8367N-VB-CG",
+      "name": "RTL8367N-VB-CG",
+      "supplier_part": "C2760851",
+      "footprint": "QFN-88_L10.0-W10.0-P0.40-BL-EP6.75",
+      "pin_count": 89,
+      "nearest_label": "FLASH"
+    },
+    {
+      "id": "pipe-robot-u24-ph2-54-01-03pzd",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U24",
+      "mpn": "PH2.54-01-03PZD",
+      "name": "PH2.54-01-03PZD",
+      "supplier_part": "C7501581",
+      "footprint": "HDR-TH_3P-P2.54-V-M",
+      "pin_count": 3,
+      "nearest_label": "5路交换机【仅PHY，已禁用其余功能】"
+    },
+    {
+      "id": "pipe-robot-u24-ph2-54-01-03pzd-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U24",
+      "mpn": "PH2.54-01-03PZD",
+      "name": "PH2.54-01-03PZD",
+      "supplier_part": "C7501581",
+      "footprint": "HDR-TH_3P-P2.54-V-M",
+      "pin_count": 3,
+      "nearest_label": "5路交换机【仅PHY，已禁用其余功能】"
+    },
+    {
+      "id": "pipe-robot-u25-w25q128jvsiq",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U25",
+      "mpn": "W25Q128JVSIQ",
+      "name": "W25Q128JVSIQ",
+      "supplier_part": "C97521",
+      "footprint": "SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL",
+      "pin_count": 8,
+      "nearest_label": "FLASH"
+    },
+    {
+      "id": "pipe-robot-u25-w25q128jvsiq-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U25",
+      "mpn": "W25Q128JVSIQ",
+      "name": "W25Q128JVSIQ",
+      "supplier_part": "C97521",
+      "footprint": "SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL",
+      "pin_count": 8,
+      "nearest_label": "FLASH"
+    },
+    {
+      "id": "pipe-robot-u4-tps5450dda",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U4",
+      "mpn": "TPS5450DDA",
+      "name": "TPS5450DDA",
+      "supplier_part": "C1355315",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-TL-EP-1",
+      "pin_count": 9,
+      "nearest_label": "24V to 12V"
+    },
+    {
+      "id": "pipe-robot-u4-tps5450dda-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U4",
+      "mpn": "TPS5450DDA",
+      "name": "TPS5450DDA",
+      "supplier_part": "C1355315",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-TL-EP-1",
+      "pin_count": 9,
+      "nearest_label": "24V to 12V"
+    },
+    {
+      "id": "pipe-robot-u5-tps5450dda",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U5",
+      "mpn": "TPS5450DDA",
+      "name": "TPS5450DDA",
+      "supplier_part": "C1355315",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-TL-EP-1",
+      "pin_count": 9,
+      "nearest_label": "24V to 5V"
+    },
+    {
+      "id": "pipe-robot-u5-tps5450dda-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U5",
+      "mpn": "TPS5450DDA",
+      "name": "TPS5450DDA",
+      "supplier_part": "C1355315",
+      "footprint": "SOP-8_L4.9-W3.9-P1.27-LS6.0-TL-EP-1",
+      "pin_count": 9,
+      "nearest_label": "24V to 5V"
+    },
+    {
+      "id": "pipe-robot-u8-chip",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U8",
+      "mpn": "",
+      "name": "",
+      "supplier_part": "",
+      "footprint": "",
+      "pin_count": 0,
+      "nearest_label": "两路RGB状态灯"
+    },
+    {
+      "id": "pipe-robot-u9-icm-42688p-hxy",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U9",
+      "mpn": "ICM-42688P-HXY",
+      "name": "ICM-42688P-HXY",
+      "supplier_part": "C46550687",
+      "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+      "pin_count": 14,
+      "nearest_label": "姿态检测"
+    },
+    {
+      "id": "pipe-robot-u9-icm-42688p-hxy-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "designator": "U9",
+      "mpn": "ICM-42688P-HXY",
+      "name": "ICM-42688P-HXY",
+      "supplier_part": "C46550687",
+      "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+      "pin_count": 14,
+      "nearest_label": "姿态检测"
+    },
+    {
+      "id": "voice-agent-u1-esp32-s3-wroom-1",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "designator": "U1",
+      "mpn": "ESP32-S3-WROOM-1",
+      "name": "ESP32-S3-WROOM-1",
+      "supplier_part": "C9900163599",
+      "footprint": "WIRELM-SMD_ESP32-S3-WROOM-1",
+      "pin_count": 41,
+      "nearest_label": "08   USB-C    /    下载与 UPS 输入"
+    },
+    {
+      "id": "voice-agent-u2-ams1117-3-3",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "designator": "U2",
+      "mpn": "AMS1117-3.3",
+      "name": "AMS1117-3.3",
+      "supplier_part": "C2891839",
+      "footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+      "pin_count": 4,
+      "nearest_label": "04    MIC   /   MAX9814"
+    },
+    {
+      "id": "voice-agent-u5-msusblc6-2sc6",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "designator": "U5",
+      "mpn": "MSUSBLC6-2SC6",
+      "name": "MSUSBLC6-2SC6",
+      "supplier_part": "C2830148",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "pin_count": 6,
+      "nearest_label": "08   USB-C    /    下载与 UPS 输入"
+    }
+  ],
+  "circuits": [
+    {
+      "id": "bridge-monitor-485",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "485",
+      "kind": "label",
+      "summary": "485：4 个器件；关键芯片 无 U 类芯片；网络 $1N210, $1N401, 12V",
+      "chips": [],
+      "component_count": 4
+    },
+    {
+      "id": "bridge-monitor-7-4v-to-12v",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "7.4V to 12V",
+      "kind": "label",
+      "summary": "7.4V to 12V：17 个器件；关键芯片 U6(KF301-5.0-3P)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U9(ICM-42688P-HXY)；网络 $1N15, $1N20, $1N26, $1N290, $1N305, $1N306, $1N309, +12V, 12V_EN, 3.3V, 5V, 8.4V",
+      "chips": [
+        {
+          "designator": "U6",
+          "mpn": "KF301-5.0-3P",
+          "name": "KF301-5.0-3P"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U9",
+          "mpn": "ICM-42688P-HXY",
+          "name": "ICM-42688P-HXY"
+        }
+      ],
+      "component_count": 17
+    },
+    {
+      "id": "bridge-monitor-7-4v-to-5v",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "7.4V to 5V",
+      "kind": "label",
+      "summary": "7.4V to 5V：8 个器件；关键芯片 U6(KF301-5.0-3P)；网络 $1N306, $1N309, +12V, 5V, GND, IN, VCC",
+      "chips": [
+        {
+          "designator": "U6",
+          "mpn": "KF301-5.0-3P",
+          "name": "KF301-5.0-3P"
+        }
+      ],
+      "component_count": 8
+    },
+    {
+      "id": "bridge-monitor-dc-boost",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "DC-BOOST",
+      "kind": "label",
+      "summary": "DC-BOOST：7 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N26, 5V, 8.4V, B+, BATTER, GND",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        }
+      ],
+      "component_count": 7
+    },
+    {
+      "id": "bridge-monitor-dc-buck",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "DC-BUCK",
+      "kind": "label",
+      "summary": "DC-BUCK：2 个器件；关键芯片 无 U 类芯片；网络 3.3V, 5V, GND",
+      "chips": [],
+      "component_count": 2
+    },
+    {
+      "id": "bridge-monitor-dc12v4-5a-input",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "DC12V4.5A-INPUT",
+      "kind": "label",
+      "summary": "DC12V4.5A-INPUT：1 个器件；关键芯片 无 U 类芯片；网络 -",
+      "chips": [],
+      "component_count": 1
+    },
+    {
+      "id": "bridge-monitor-gpio19",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "GPIO19高电平即可开始充电",
+      "kind": "label",
+      "summary": "GPIO19高电平即可开始充电：14 个器件；关键芯片 U23(TP5100)；网络 $1N221, $1N226, $1N286, $1N289, $1N290, 8.4V, A0, BAT+, BATTER, CHARGE_EN, CHRG, GND",
+      "chips": [
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        }
+      ],
+      "component_count": 14
+    },
+    {
+      "id": "bridge-monitor-ldo",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "LDO",
+      "kind": "label",
+      "summary": "LDO：12 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N26, 3.3V, 5V, B+, BATTER, BOOT, EN, GND, RXD0, TXD0",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        }
+      ],
+      "component_count": 12
+    },
+    {
+      "id": "bridge-monitor-lora",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "Lora",
+      "kind": "label",
+      "summary": "Lora：34 个器件；关键芯片 U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U2(AMS1117-3.3V)、U5(TPS5450DDA)、U23(TP5100)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N15, $1N20, $1N221, $1N226, $1N26, $1N289, $1N290",
+      "chips": [
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U2",
+          "mpn": "AMS1117-3.3V",
+          "name": "AMS1117-3.3V"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        }
+      ],
+      "component_count": 34
+    },
+    {
+      "id": "bridge-monitor-rs485-ttl",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "RS485转TTL",
+      "kind": "label",
+      "summary": "RS485转TTL：14 个器件；关键芯片 U18(SP485EEN-L/TR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, 5V, A+, B-, GND, RS485_RX, RS485_TX",
+      "chips": [
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        }
+      ],
+      "component_count": 14
+    },
+    {
+      "id": "bridge-monitor-tp5100",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "TP5100充放一体核心",
+      "kind": "label",
+      "summary": "TP5100充放一体核心：27 个器件；关键芯片 U23(TP5100)；网络 $1N221, $1N226, $1N289, $1N290, $1N330, $1N332, 12V, 3.3V, 5V, 8.4V, A0, BAT+",
+      "chips": [
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        }
+      ],
+      "component_count": 27
+    },
+    {
+      "id": "bridge-monitor-tvs",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "TVS 防静电和浪涌",
+      "kind": "label",
+      "summary": "TVS 防静电和浪涌：13 个器件；关键芯片 U18(SP485EEN-L/TR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, 5V, A+, B-, GND, RS485_RX, RS485_TX",
+      "chips": [
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        }
+      ],
+      "component_count": 13
+    },
+    {
+      "id": "bridge-monitor-c-78e0045b",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "不必要时不焊接",
+      "kind": "label",
+      "summary": "不必要时不焊接：23 个器件；关键芯片 U23(TP5100)；网络 $1N221, $1N226, $1N290, $1N330, $1N332, $1N398, 12V, 3.3V, 8.4V, BAT+, CHRG, CHRG_NC",
+      "chips": [
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        }
+      ],
+      "component_count": 23
+    },
+    {
+      "id": "bridge-monitor-c-ba0e121f",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "主控",
+      "kind": "label",
+      "summary": "主控：9 个器件；关键芯片 U18(SP485EEN-L/TR)；网络 $1N103, $1N104, $1N109, $1N114, A+, B-, GND, RS485_RX, RS485_TX",
+      "chips": [
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        }
+      ],
+      "component_count": 9
+    },
+    {
+      "id": "bridge-monitor-c-9dfda16c",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "主控芯片供电",
+      "kind": "label",
+      "summary": "主控芯片供电：9 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N26, 3.3V, 5V, 8.4V, B+, BATTER, GND",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        }
+      ],
+      "component_count": 9
+    },
+    {
+      "id": "bridge-monitor-c-b4a02f24",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "充电控制",
+      "kind": "label",
+      "summary": "充电控制：27 个器件；关键芯片 U1(SS-12D00-G3)、U23(TP5100)；网络 $1N221, $1N226, $1N286, $1N289, $1N290, $1N330, $1N332, 12V, 3.3V, 8.4V, A0, A1",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        }
+      ],
+      "component_count": 27
+    },
+    {
+      "id": "bridge-monitor-c-9a6e493c",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "外设供电控制",
+      "kind": "label",
+      "summary": "外设供电控制：2 个器件；关键芯片 无 U 类芯片；网络 -",
+      "chips": [],
+      "component_count": 2
+    },
+    {
+      "id": "bridge-monitor-8-4v",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "当前阻值最大输入支持8.4V",
+      "kind": "label",
+      "summary": "当前阻值最大输入支持8.4V：9 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N26, 3.3V, 5V, B+, BATTER, GND, MD0",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        }
+      ],
+      "component_count": 9
+    },
+    {
+      "id": "bridge-monitor-page-a1697c23",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "振动/加速度监测板图纸（整页）",
+      "kind": "page",
+      "summary": "振动/加速度监测板图纸：104 个器件，7 个芯片/模块，45 个离线网络；标签 模拟地, DC12V4.5A-INPUT, 电源/光伏板均可, 电池充放, DC-BOOST, 7.4V to 12V",
+      "chips": [
+        {
+          "designator": "U2",
+          "mpn": "AMS1117-3.3V",
+          "name": "AMS1117-3.3V"
+        },
+        {
+          "designator": "U9",
+          "mpn": "ICM-42688P-HXY",
+          "name": "ICM-42688P-HXY"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U6",
+          "mpn": "KF301-5.0-3P",
+          "name": "KF301-5.0-3P"
+        },
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        },
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        }
+      ],
+      "component_count": 104
+    },
+    {
+      "id": "bridge-monitor-c-2124a0f1",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "模拟地",
+      "kind": "label",
+      "summary": "模拟地：26 个器件；关键芯片 U1(SS-12D00-G3)、U23(TP5100)；网络 $1N221, $1N226, $1N289, $1N290, $1N330, $1N332, 12V, 3.3V, 8.4V, A0, A3, B+",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        }
+      ],
+      "component_count": 26
+    },
+    {
+      "id": "bridge-monitor-c-0a598d80",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "烧录",
+      "kind": "label",
+      "summary": "烧录：2 个器件；关键芯片 无 U 类芯片；网络 -",
+      "chips": [],
+      "component_count": 2
+    },
+    {
+      "id": "bridge-monitor-c-69b622fb",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "烧录引脚",
+      "kind": "label",
+      "summary": "烧录引脚：2 个器件；关键芯片 无 U 类芯片；网络 3.3V, 5V, BOOT, GND, RXD0, TXD0",
+      "chips": [],
+      "component_count": 2
+    },
+    {
+      "id": "bridge-monitor-c-e5baba0f",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "电池",
+      "kind": "label",
+      "summary": "电池：5 个器件；关键芯片 无 U 类芯片；网络 $1N210, $1N401, 12V, 3.3V, GND, IO38",
+      "chips": [],
+      "component_count": 5
+    },
+    {
+      "id": "bridge-monitor-c-ff6ee098",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "电池充放",
+      "kind": "label",
+      "summary": "电池充放：23 个器件；关键芯片 U23(TP5100)；网络 $1N221, $1N226, $1N290, $1N330, $1N332, 12V, 3.3V, 5V, 8.4V, BAT+, CHRG, CHRG_NC",
+      "chips": [
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        }
+      ],
+      "component_count": 23
+    },
+    {
+      "id": "bridge-monitor-c-0eeea571",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "电源/光伏板均可",
+      "kind": "label",
+      "summary": "电源/光伏板均可：1 个器件；关键芯片 无 U 类芯片；网络 -",
+      "chips": [],
+      "component_count": 1
+    },
+    {
+      "id": "bridge-monitor-c-52e52d29",
+      "project_id": "bridge-monitor",
+      "schematic": "振动_加速度监测板",
+      "page_title": "振动/加速度监测板图纸",
+      "title": "电源指示灯",
+      "kind": "label",
+      "summary": "电源指示灯：27 个器件；关键芯片 U23(TP5100)；网络 $1N221, $1N226, $1N290, $1N330, $1N332, $1N83, 12V, 3.3V, 8.4V, BAT+, CHRG, CHRG_NC",
+      "chips": [
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        }
+      ],
+      "component_count": 27
+    },
+    {
+      "id": "bridge-monitor-12v-to-5v",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "12V to 5V",
+      "kind": "label",
+      "summary": "12V to 5V：6 个器件；关键芯片 U9(ICM-42688P-HXY)、U8(TPS5450DDA)；网络 3.3V, 5V, GND, SPI_ICM_CS, SPI_ICM_INT, SPI_MISO, SPI_MOSI, SPI_SCK",
+      "chips": [
+        {
+          "designator": "U9",
+          "mpn": "ICM-42688P-HXY",
+          "name": "ICM-42688P-HXY"
+        },
+        {
+          "designator": "U8",
+          "mpn": "TPS5450DDA",
+          "name": ""
+        }
+      ],
+      "component_count": 6
+    },
+    {
+      "id": "bridge-monitor-dc-buck-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "DC-BUCK",
+      "kind": "label",
+      "summary": "DC-BUCK：11 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N26, $1N306, 5V, B+, BATTER, GND",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        }
+      ],
+      "component_count": 11
+    },
+    {
+      "id": "bridge-monitor-dc12v-input",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "DC12V-INPUT",
+      "kind": "label",
+      "summary": "DC12V-INPUT：4 个器件；关键芯片 U26(SS-12D00-G3)；网络 $1N401, IN",
+      "chips": [
+        {
+          "designator": "U26",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        }
+      ],
+      "component_count": 4
+    },
+    {
+      "id": "bridge-monitor-esp32-c3-wroom-02-n8",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "ESP32-C3-WROOM-02-N8",
+      "kind": "label",
+      "summary": "ESP32-C3-WROOM-02-N8：14 个器件；关键芯片 U14(ADS1115IDGSR)；网络 12V, 3.3V, 8.4V, A0, A1, A2, A3, GND, IIC_SCL, IIC_SDA, IN",
+      "chips": [
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 14
+    },
+    {
+      "id": "bridge-monitor-esp32-s3-wroom-1u-n16r8",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "ESP32-S3-WROOM-1U-N16R8",
+      "kind": "label",
+      "summary": "ESP32-S3-WROOM-1U-N16R8：2 个器件；关键芯片 无 U 类芯片；网络 3.3V, GND",
+      "chips": [],
+      "component_count": 2
+    },
+    {
+      "id": "bridge-monitor-i2c-spi",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "I2C & SPI",
+      "kind": "label",
+      "summary": "I2C & SPI：40 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N15, $1N20, $1N26, $1N286, $1N289, 12V, 12V_EN",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "bridge-monitor-ldo-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "LDO",
+      "kind": "label",
+      "summary": "LDO：31 个器件；关键芯片 U18(SP485EEN-L/TR)、U14(ADS1115IDGSR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N83, 12V, 3.3V, 5V, 8.4V, A+, A0",
+      "chips": [
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 31
+    },
+    {
+      "id": "bridge-monitor-rs485-ttl-load-sw",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "RS485-TTL&LOAD_SW",
+      "kind": "label",
+      "summary": "RS485-TTL&LOAD_SW：39 个器件；关键芯片 U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N15, $1N20, $1N26, $1N306, 12V, 3.3V, 5V",
+      "chips": [
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 39
+    },
+    {
+      "id": "bridge-monitor-tvs-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "TVS 防静电和浪涌",
+      "kind": "label",
+      "summary": "TVS 防静电和浪涌：40 个器件；关键芯片 U6(KF301-5.0-3P)、U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)、U5(TPS5450DDA)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N15, $1N20, $1N26, $1N286, $1N289, $1N290, $1N83",
+      "chips": [
+        {
+          "designator": "U6",
+          "mpn": "KF301-5.0-3P",
+          "name": "KF301-5.0-3P"
+        },
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "bridge-monitor-typec-otg",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "TYPEC--OTG",
+      "kind": "label",
+      "summary": "TYPEC--OTG：25 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N221, $1N26, $1N286, $1N289, $1N290, $1N306, $1N397, $1N398, 12V_EN, 3.3V",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        }
+      ],
+      "component_count": 25
+    },
+    {
+      "id": "bridge-monitor-uart0",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "UART0",
+      "kind": "label",
+      "summary": "UART0：8 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)；网络 $1N286, 12V_EN, 3.3V, 5V, BOOT, CHARGE_EN, CHRG_NC, EN, GND, IIC_SCL, IIC_SDA, IO1",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        }
+      ],
+      "component_count": 8
+    },
+    {
+      "id": "bridge-monitor-c-4ca583f8",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "主控芯片供电",
+      "kind": "label",
+      "summary": "主控芯片供电：37 个器件；关键芯片 U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N15, $1N20, $1N26, $1N306, 12V, 3.3V, 5V",
+      "chips": [
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 37
+    },
+    {
+      "id": "bridge-monitor-c-d5dc67f3",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "倾角采集",
+      "kind": "label",
+      "summary": "倾角采集：12 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)；网络 $1N15, $1N20, $1N226, $1N26, $1N306, 3.3V, 5V, B+, BATTER, GND",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        }
+      ],
+      "component_count": 12
+    },
+    {
+      "id": "bridge-monitor-0-20ma",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "双路模拟量采集【0-20mA】",
+      "kind": "label",
+      "summary": "双路模拟量采集【0-20mA】：11 个器件；关键芯片 U14(ADS1115IDGSR)；网络 12V, 3.3V, 8.4V, A0, A1, A2, A3, GND, IIC_SCL, IIC_SDA",
+      "chips": [
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 11
+    },
+    {
+      "id": "bridge-monitor-page-v2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "桥梁监测主板V2图纸（整页）",
+      "kind": "page",
+      "summary": "桥梁监测主板V2图纸：114 个器件，10 个芯片/模块，59 个离线网络；标签 I2C & SPI, UART0, ESP32-S3-WROOM-1U-N16R8, 35、36、37\n已被PSRAM占用, TYPEC--OTG, 主控芯片供电",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U9",
+          "mpn": "ICM-42688P-HXY",
+          "name": "ICM-42688P-HXY"
+        },
+        {
+          "designator": "U8",
+          "mpn": "TPS5450DDA",
+          "name": ""
+        },
+        {
+          "designator": "U26",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        },
+        {
+          "designator": "U6",
+          "mpn": "KF301-5.0-3P",
+          "name": "KF301-5.0-3P"
+        },
+        {
+          "designator": "U2",
+          "mpn": "AMS1117-3.3V",
+          "name": "AMS1117-3.3V"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 114
+    },
+    {
+      "id": "bridge-monitor-adc",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板V2原理图",
+      "page_title": "桥梁监测主板V2图纸",
+      "title": "预留ADC",
+      "kind": "label",
+      "summary": "预留ADC：37 个器件；关键芯片 U18(SP485EEN-L/TR)、U1(SS-12D00-G3)、U2(AMS1117-3.3V)、U5(TPS5450DDA)、U14(ADS1115IDGSR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N15, $1N20, $1N26, $1N306, 12V, 3.3V, 5V",
+      "chips": [
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U2",
+          "mpn": "AMS1117-3.3V",
+          "name": "AMS1117-3.3V"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 37
+    },
+    {
+      "id": "bridge-monitor-7-4v-to-5v-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "7.4V to 5V",
+      "kind": "label",
+      "summary": "7.4V to 5V：31 个器件；关键芯片 U5(TPS5450DDA)、U1(SS-12D00-G3)、U14(ADS1115IDGSR)、U16(MT3608B)；网络 $1N15, $1N20, $1N26, $1N290, $1N305, $1N306, $1N309, +12V, 12V, 12V_EN, 3.3V, 5V",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        },
+        {
+          "designator": "U16",
+          "mpn": "MT3608B",
+          "name": "MT3608B"
+        }
+      ],
+      "component_count": 31
+    },
+    {
+      "id": "bridge-monitor-as32-ttl-1w",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "AS32-TTL-1W",
+      "kind": "label",
+      "summary": "AS32-TTL-1W：5 个器件；关键芯片 无 U 类芯片；网络 3.3V, 5V, GND, LoRa_RX, LoRa_TX, MD0, MD1",
+      "chips": [],
+      "component_count": 5
+    },
+    {
+      "id": "bridge-monitor-dc-buck-3",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "DC-BUCK",
+      "kind": "label",
+      "summary": "DC-BUCK：40 个器件；关键芯片 U1(SS-12D00-G3)、U26(SS-12D00-G3)、U5(TPS5450DDA)、U23(TP5100)、U14(ADS1115IDGSR)、U16(MT3608B)；网络 $1N15, $1N20, $1N210, $1N221, $1N226, $1N26, $1N289, $1N290, $1N305, $1N306, $1N309, $1N401",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U26",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        },
+        {
+          "designator": "U16",
+          "mpn": "MT3608B",
+          "name": "MT3608B"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "bridge-monitor-dc12v1a-input",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "DC12V1A-INPUT",
+      "kind": "label",
+      "summary": "DC12V1A-INPUT：6 个器件；关键芯片 U26(SS-12D00-G3)；网络 $1N210, $1N401, 12V, GND, IN",
+      "chips": [
+        {
+          "designator": "U26",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        }
+      ],
+      "component_count": 6
+    },
+    {
+      "id": "bridge-monitor-lora-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "LoRa预留",
+      "kind": "label",
+      "summary": "LoRa预留：5 个器件；关键芯片 无 U 类芯片；网络 3.3V, 5V, GND, LoRa_RX, LoRa_TX, MD0, MD1",
+      "chips": [],
+      "component_count": 5
+    },
+    {
+      "id": "bridge-monitor-rs485-ttl-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "RS485转TTL",
+      "kind": "label",
+      "summary": "RS485转TTL：15 个器件；关键芯片 U18(SP485EEN-L/TR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, 5V, A+, B-, GND, RS485_RX, RS485_TX",
+      "chips": [
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        }
+      ],
+      "component_count": 15
+    },
+    {
+      "id": "bridge-monitor-rst",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "RST",
+      "kind": "label",
+      "summary": "RST：28 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U14(ADS1115IDGSR)；网络 $1N286, $1N290, $1N305, 12V, 12V_EN, 3.3V, 5V, 8.4V, A0, A1, A2, A3",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 28
+    },
+    {
+      "id": "bridge-monitor-tvs-3",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "TVS 防静电和浪涌",
+      "kind": "label",
+      "summary": "TVS 防静电和浪涌：20 个器件；关键芯片 U6(KF301-5.0-3P)、U18(SP485EEN-L/TR)、U16(MT3608B)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N305, $1N306, $1N309, +12V, 5V, A+, B+",
+      "chips": [
+        {
+          "designator": "U6",
+          "mpn": "KF301-5.0-3P",
+          "name": "KF301-5.0-3P"
+        },
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        },
+        {
+          "designator": "U16",
+          "mpn": "MT3608B",
+          "name": "MT3608B"
+        }
+      ],
+      "component_count": 20
+    },
+    {
+      "id": "bridge-monitor-typec-otg-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "TYPEC--OTG",
+      "kind": "label",
+      "summary": "TYPEC--OTG：28 个器件；关键芯片 U16(MT3608B)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U23(TP5100)、U14(ADS1115IDGSR)；网络 $1N15, $1N20, $1N221, $1N226, $1N26, $1N289, $1N290, $1N305, $1N306, $1N309, $1N397, $1N398",
+      "chips": [
+        {
+          "designator": "U16",
+          "mpn": "MT3608B",
+          "name": "MT3608B"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 28
+    },
+    {
+      "id": "bridge-monitor-uart0-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "UART0",
+      "kind": "label",
+      "summary": "UART0：29 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N286, $1N305, 12V_EN, 3.3V, 5V, A+, B-",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        }
+      ],
+      "component_count": 29
+    },
+    {
+      "id": "bridge-monitor-c-5f2ab890",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "主控",
+      "kind": "label",
+      "summary": "主控：18 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U23(TP5100)、U16(MT3608B)；网络 $1N221, $1N226, $1N286, $1N289, $1N305, $1N306, $1N309, $1N330, $1N332, 12V_EN, 3.3V, 5V",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        },
+        {
+          "designator": "U16",
+          "mpn": "MT3608B",
+          "name": "MT3608B"
+        }
+      ],
+      "component_count": 18
+    },
+    {
+      "id": "bridge-monitor-c-8ddd5a11",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "充电控制",
+      "kind": "label",
+      "summary": "充电控制：40 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U18(SP485EEN-L/TR)、U23(TP5100)；网络 $1N103, $1N104, $1N106, $1N109, $1N114, $1N221, $1N226, $1N286, $1N289, $1N290, $1N330, $1N332",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        },
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "bridge-monitor-0-20ma-2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "双路模拟量采集【0-20mA】",
+      "kind": "label",
+      "summary": "双路模拟量采集【0-20mA】：40 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U23(TP5100)、U14(ADS1115IDGSR)；网络 $1N221, $1N226, $1N290, $1N330, $1N332, 12V, 12V_EN, 3.3V, 5V, 8.4V, A0, A1",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "bridge-monitor-c-06278130",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "备用",
+      "kind": "label",
+      "summary": "备用：40 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U23(TP5100)、U14(ADS1115IDGSR)、U16(MT3608B)；网络 $1N15, $1N20, $1N221, $1N226, $1N26, $1N290, $1N305, $1N306, $1N309, $1N330, $1N332, 12V",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        },
+        {
+          "designator": "U16",
+          "mpn": "MT3608B",
+          "name": "MT3608B"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "bridge-monitor-c-6880f86a",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "外设供电控制",
+      "kind": "label",
+      "summary": "外设供电控制：29 个器件；关键芯片 U17(ESP32-S3-WROOM-1U-N4)、U6(KF301-5.0-3P)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U16(MT3608B)；网络 $1N15, $1N20, $1N26, $1N286, $1N305, $1N306, $1N309, +12V, 12V_EN, 3.3V, 5V, 8.4V",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U6",
+          "mpn": "KF301-5.0-3P",
+          "name": "KF301-5.0-3P"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U16",
+          "mpn": "MT3608B",
+          "name": "MT3608B"
+        }
+      ],
+      "component_count": 29
+    },
+    {
+      "id": "bridge-monitor-c-8db22c15",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "姿态检测",
+      "kind": "label",
+      "summary": "姿态检测：18 个器件；关键芯片 U14(ADS1115IDGSR)、U9(ICM-42688P-HXY)；网络 $1N290, 12V, 3.3V, 8.4V, A0, A1, A2, A3, BAT+, BATTER, GND, IIC_SCL",
+      "chips": [
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        },
+        {
+          "designator": "U9",
+          "mpn": "ICM-42688P-HXY",
+          "name": "ICM-42688P-HXY"
+        }
+      ],
+      "component_count": 18
+    },
+    {
+      "id": "bridge-monitor-c-032961f2",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "板载温湿度采集",
+      "kind": "label",
+      "summary": "板载温湿度采集：4 个器件；关键芯片 U11(SHT40-AD1B-R2)、U2(AMS1117-3.3V)；网络 $1N83, 3.3V, 5V, GND, IIC_SCL, IIC_SDA",
+      "chips": [
+        {
+          "designator": "U11",
+          "mpn": "SHT40-AD1B-R2",
+          "name": "SHT40-AD1B-R2"
+        },
+        {
+          "designator": "U2",
+          "mpn": "AMS1117-3.3V",
+          "name": "AMS1117-3.3V"
+        }
+      ],
+      "component_count": 4
+    },
+    {
+      "id": "bridge-monitor-page-9c3b7a3b",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "桥梁监测主板图纸（整页）",
+      "kind": "page",
+      "summary": "桥梁监测主板图纸：123 个器件，12 个芯片/模块，49 个离线网络；标签 备用, TYPEC--OTG, RST, UART0, A0--电池电压\nA1--模拟量采集通道一\nA2--模拟量采集通道二\nA3--12V输入采集, 外设供电控制",
+      "chips": [
+        {
+          "designator": "U16",
+          "mpn": "MT3608B",
+          "name": "MT3608B"
+        },
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U9",
+          "mpn": "ICM-42688P-HXY",
+          "name": "ICM-42688P-HXY"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U23",
+          "mpn": "TP5100",
+          "name": "TP5100"
+        },
+        {
+          "designator": "U11",
+          "mpn": "SHT40-AD1B-R2",
+          "name": "SHT40-AD1B-R2"
+        },
+        {
+          "designator": "U26",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U2",
+          "mpn": "AMS1117-3.3V",
+          "name": "AMS1117-3.3V"
+        },
+        {
+          "designator": "U6",
+          "mpn": "KF301-5.0-3P",
+          "name": "KF301-5.0-3P"
+        },
+        {
+          "designator": "U18",
+          "mpn": "SP485EEN-L/TR",
+          "name": "SP485EEN-L/TR"
+        }
+      ],
+      "component_count": 123
+    },
+    {
+      "id": "bridge-monitor-boost",
+      "project_id": "bridge-monitor",
+      "schematic": "桥梁监测主板原理图",
+      "page_title": "桥梁监测主板图纸",
+      "title": "电池Boost电路",
+      "kind": "label",
+      "summary": "电池Boost电路：21 个器件；关键芯片 U6(KF301-5.0-3P)、U17(ESP32-S3-WROOM-1U-N4)、U1(SS-12D00-G3)、U5(TPS5450DDA)、U16(MT3608B)；网络 $1N15, $1N20, $1N26, $1N305, $1N306, $1N309, +12V, 12V_EN, 3.3V, 5V, 8.4V, B+",
+      "chips": [
+        {
+          "designator": "U6",
+          "mpn": "KF301-5.0-3P",
+          "name": "KF301-5.0-3P"
+        },
+        {
+          "designator": "U17",
+          "mpn": "ESP32-S3-WROOM-1U-N4",
+          "name": "ESP32-S3-WROOM-1U-N4"
+        },
+        {
+          "designator": "U1",
+          "mpn": "SS-12D00-G3",
+          "name": "SS-12D00-G3"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U16",
+          "mpn": "MT3608B",
+          "name": "MT3608B"
+        }
+      ],
+      "component_count": 21
+    },
+    {
+      "id": "pipe-robot-page-ch9121a-r0-1v1",
+      "project_id": "pipe-robot",
+      "schematic": "CH9121A-R0-1v1",
+      "page_title": "CH9121A-R0-1v1",
+      "title": "CH9121A-R0-1v1（整页）",
+      "kind": "page",
+      "summary": "CH9121A-R0-1v1：61 个器件，2 个芯片/模块，27 个离线网络；标签 POWER, CH9121T, XTAL, PIN, ETH",
+      "chips": [
+        {
+          "designator": "U2",
+          "mpn": "AP7361-10ER-13",
+          "name": "AP7361-10ER-13"
+        },
+        {
+          "designator": "U1",
+          "mpn": "MIC29302WU(UMW)",
+          "name": "MIC29302WU(UMW)"
+        }
+      ],
+      "component_count": 61
+    },
+    {
+      "id": "pipe-robot-ch9121t",
+      "project_id": "pipe-robot",
+      "schematic": "CH9121A-R0-1v1",
+      "page_title": "CH9121A-R0-1v1",
+      "title": "CH9121T",
+      "kind": "label",
+      "summary": "CH9121T：20 个器件；关键芯片 U2(AP7361-10ER-13)；网络 $1N102, $1N108, $1N353, $1N356, $1N359, $1N95, $2N51, $2N52, 12V, 1V, 3.3V, DC+5V",
+      "chips": [
+        {
+          "designator": "U2",
+          "mpn": "AP7361-10ER-13",
+          "name": "AP7361-10ER-13"
+        }
+      ],
+      "component_count": 20
+    },
+    {
+      "id": "pipe-robot-eth",
+      "project_id": "pipe-robot",
+      "schematic": "CH9121A-R0-1v1",
+      "page_title": "CH9121A-R0-1v1",
+      "title": "ETH",
+      "kind": "label",
+      "summary": "ETH：8 个器件；关键芯片 无 U 类芯片；网络 $1N353, $1N603, $1N604, $1N610, $1N613, $1N95, 12V, 3.3V, DC+5V, GND, RXN, RXP",
+      "chips": [],
+      "component_count": 8
+    },
+    {
+      "id": "pipe-robot-pin",
+      "project_id": "pipe-robot",
+      "schematic": "CH9121A-R0-1v1",
+      "page_title": "CH9121A-R0-1v1",
+      "title": "PIN",
+      "kind": "label",
+      "summary": "PIN：1 个器件；关键芯片 无 U 类芯片；网络 -",
+      "chips": [],
+      "component_count": 1
+    },
+    {
+      "id": "pipe-robot-power",
+      "project_id": "pipe-robot",
+      "schematic": "CH9121A-R0-1v1",
+      "page_title": "CH9121A-R0-1v1",
+      "title": "POWER",
+      "kind": "label",
+      "summary": "POWER：3 个器件；关键芯片 U1(MIC29302WU(UMW))；网络 $1N350, 3.3V, DC+5V, GND",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "MIC29302WU(UMW)",
+          "name": "MIC29302WU(UMW)"
+        }
+      ],
+      "component_count": 3
+    },
+    {
+      "id": "pipe-robot-xtal",
+      "project_id": "pipe-robot",
+      "schematic": "CH9121A-R0-1v1",
+      "page_title": "CH9121A-R0-1v1",
+      "title": "XTAL",
+      "kind": "label",
+      "summary": "XTAL：5 个器件；关键芯片 无 U 类芯片；网络 $1N77, $1N86, 12V, 24V, DC+5V, GND",
+      "chips": [],
+      "component_count": 5
+    },
+    {
+      "id": "pipe-robot-15",
+      "project_id": "pipe-robot",
+      "schematic": "舍弃部分留存",
+      "page_title": "P1",
+      "title": "15",
+      "kind": "label",
+      "summary": "15：5 个器件；关键芯片 U28(CH9121)；网络 $2N49, $2N69, 3.3V, GND, XI, XO",
+      "chips": [
+        {
+          "designator": "U28",
+          "mpn": "CH9121",
+          "name": ""
+        }
+      ],
+      "component_count": 5
+    },
+    {
+      "id": "pipe-robot-page-p1",
+      "project_id": "pipe-robot",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "P1（整页）",
+      "kind": "page",
+      "summary": "P1：0 个器件，0 个芯片/模块，0 个离线网络；标签 ",
+      "chips": [],
+      "component_count": 0
+    },
+    {
+      "id": "pipe-robot-page-p1-2",
+      "project_id": "pipe-robot",
+      "schematic": "舍弃部分留存",
+      "page_title": "P1",
+      "title": "P1（整页）",
+      "kind": "page",
+      "summary": "P1：49 个器件，5 个芯片/模块，15 个离线网络；标签 UART to RJ45, UART to RJ45, 低电平进入串口配置模式\n高电平或悬空退出, 15, W5500_Module, 功率模式修改",
+      "chips": [
+        {
+          "designator": "U27",
+          "mpn": "AMS1117-1.8V",
+          "name": ""
+        },
+        {
+          "designator": "U28",
+          "mpn": "CH9121",
+          "name": ""
+        },
+        {
+          "designator": "U16",
+          "mpn": "BMP280",
+          "name": "BMP280"
+        },
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        }
+      ],
+      "component_count": 49
+    },
+    {
+      "id": "pipe-robot-uart-to-rj45",
+      "project_id": "pipe-robot",
+      "schematic": "舍弃部分留存",
+      "page_title": "P1",
+      "title": "UART to RJ45",
+      "kind": "label",
+      "summary": "UART to RJ45：29 个器件；关键芯片 U17(DS18B20)、U16(BMP280)、U27(AMS1117-1.8V)；网络 $1N580, $1N603, $1N604, $1N610, $1N613, $1N770, $1N779, $1N980, $2N2, $2N5, $2N50, $2N51",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U16",
+          "mpn": "BMP280",
+          "name": "BMP280"
+        },
+        {
+          "designator": "U27",
+          "mpn": "AMS1117-1.8V",
+          "name": ""
+        }
+      ],
+      "component_count": 29
+    },
+    {
+      "id": "pipe-robot-w5500-module",
+      "project_id": "pipe-robot",
+      "schematic": "舍弃部分留存",
+      "page_title": "P1",
+      "title": "W5500_Module",
+      "kind": "label",
+      "summary": "W5500_Module：11 个器件；关键芯片 U25(W25Q128JVSIQ)；网络 $1N769, 1V, 3.3V, FLASH_CS, GND, IIC1_SDA, SPI1_CLK, SPI1_MISO, SPI1_MOSI",
+      "chips": [
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        }
+      ],
+      "component_count": 11
+    },
+    {
+      "id": "pipe-robot-c-8b0dcb4f",
+      "project_id": "pipe-robot",
+      "schematic": "舍弃部分留存",
+      "page_title": "P1",
+      "title": "功率模式修改",
+      "kind": "label",
+      "summary": "功率模式修改：8 个器件；关键芯片 无 U 类芯片；网络 $1N603, $1N604, $1N610, $1N613, $1N966, $1N990, 3.3V, ACT, GND, LINK/RESET, NRST, RXN",
+      "chips": [],
+      "component_count": 8
+    },
+    {
+      "id": "pipe-robot-16",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "16位电压电流采集",
+      "kind": "label",
+      "summary": "16位电压电流采集：9 个器件；关键芯片 U10(INA240A2PWR)、U14(ADS1115IDGSR)；网络 $1N405, 24V, 24VIN, 3.3V, A0, A1, A2, GND, IIC1_SCL, IIC1_SDA, IN",
+      "chips": [
+        {
+          "designator": "U10",
+          "mpn": "INA240A2PWR",
+          "name": "INA240A2PWR"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 9
+    },
+    {
+      "id": "pipe-robot-16-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "16位电压电流采集",
+      "kind": "label",
+      "summary": "16位电压电流采集：9 个器件；关键芯片 U10(INA240A2PWR)、U14(ADS1115IDGSR)；网络 $1N405, 24V, 24VIN, 3.3V, A0, A1, A2, GND, IIC1_SCL, IIC1_SDA, IN",
+      "chips": [
+        {
+          "designator": "U10",
+          "mpn": "INA240A2PWR",
+          "name": "INA240A2PWR"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 9
+    },
+    {
+      "id": "pipe-robot-1v1a-ldo",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "1V1A-LDO",
+      "kind": "label",
+      "summary": "1V1A-LDO：4 个器件；关键芯片 U2(AP7361-10ER-13)；网络 1V, 3.3V, GND",
+      "chips": [
+        {
+          "designator": "U2",
+          "mpn": "AP7361-10ER-13",
+          "name": "AP7361-10ER-13"
+        }
+      ],
+      "component_count": 4
+    },
+    {
+      "id": "pipe-robot-1v1a-ldo-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "1V1A-LDO",
+      "kind": "label",
+      "summary": "1V1A-LDO：4 个器件；关键芯片 U2(AP7361-10ER-13)；网络 1V, 3.3V, GND",
+      "chips": [
+        {
+          "designator": "U2",
+          "mpn": "AP7361-10ER-13",
+          "name": "AP7361-10ER-13"
+        }
+      ],
+      "component_count": 4
+    },
+    {
+      "id": "pipe-robot-24v-to-12v",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "24V to 12V",
+      "kind": "label",
+      "summary": "24V to 12V：6 个器件；关键芯片 U4(TPS5450DDA)；网络 $1N353, $1N356, $1N359, 12V, 24V, GND",
+      "chips": [
+        {
+          "designator": "U4",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 6
+    },
+    {
+      "id": "pipe-robot-24v-to-12v-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "24V to 12V",
+      "kind": "label",
+      "summary": "24V to 12V：6 个器件；关键芯片 U4(TPS5450DDA)；网络 $1N353, $1N356, $1N359, 12V, 24V, GND",
+      "chips": [
+        {
+          "designator": "U4",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 6
+    },
+    {
+      "id": "pipe-robot-24v-to-5v",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "24V to 5V",
+      "kind": "label",
+      "summary": "24V to 5V：6 个器件；关键芯片 U5(TPS5450DDA)；网络 $1N102, $1N108, $1N95, 24V, DC+5V, GND",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 6
+    },
+    {
+      "id": "pipe-robot-24v-to-5v-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "24V to 5V",
+      "kind": "label",
+      "summary": "24V to 5V：6 个器件；关键芯片 U5(TPS5450DDA)；网络 $1N102, $1N108, $1N95, 24V, DC+5V, GND",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 6
+    },
+    {
+      "id": "pipe-robot-5-phy",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "5路交换机【仅PHY，已禁用其余功能】",
+      "kind": "label",
+      "summary": "5路交换机【仅PHY，已禁用其余功能】：40 个器件；关键芯片 U24(PH2.54-01-03PZD)、U14(ADS1115IDGSR)；网络 $1N405, $1N769, $1N770, $1N966, $1N980, $1N983, $1N990, 24V, 3.3V, A0, A1, A2",
+      "chips": [
+        {
+          "designator": "U24",
+          "mpn": "PH2.54-01-03PZD",
+          "name": "PH2.54-01-03PZD"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-5-phy-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "5路交换机【仅PHY，已禁用其余功能】",
+      "kind": "label",
+      "summary": "5路交换机【仅PHY，已禁用其余功能】：40 个器件；关键芯片 U24(PH2.54-01-03PZD)、U14(ADS1115IDGSR)；网络 $1N405, $1N769, $1N770, $1N966, $1N980, $1N983, $1N990, 24V, 3.3V, A0, A1, A2",
+      "chips": [
+        {
+          "designator": "U24",
+          "mpn": "PH2.54-01-03PZD",
+          "name": "PH2.54-01-03PZD"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-dc-buck",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "DC-BUCK",
+      "kind": "label",
+      "summary": "DC-BUCK：3 个器件；关键芯片 无 U 类芯片；网络 24V, GND",
+      "chips": [],
+      "component_count": 3
+    },
+    {
+      "id": "pipe-robot-dc-buck-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "DC-BUCK",
+      "kind": "label",
+      "summary": "DC-BUCK：3 个器件；关键芯片 无 U 类芯片；网络 24V, GND",
+      "chips": [],
+      "component_count": 3
+    },
+    {
+      "id": "pipe-robot-dc24v6a-input",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "DC24V6A-INPUT",
+      "kind": "label",
+      "summary": "DC24V6A-INPUT：1 个器件；关键芯片 无 U 类芯片；网络 GND, IN",
+      "chips": [],
+      "component_count": 1
+    },
+    {
+      "id": "pipe-robot-dc24v6a-input-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "DC24V6A-INPUT",
+      "kind": "label",
+      "summary": "DC24V6A-INPUT：1 个器件；关键芯片 无 U 类芯片；网络 GND, IN",
+      "chips": [],
+      "component_count": 1
+    },
+    {
+      "id": "pipe-robot-flash",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "FLASH",
+      "kind": "label",
+      "summary": "FLASH：40 个器件；关键芯片 U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U23(RTL8367N-VB-CG)；网络 $1N1035, $1N233, $1N234, $1N689, $1N769, $1N770, $1N779, $1N966, $1N980, $1N983, $1N990, 1V",
+      "chips": [
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U23",
+          "mpn": "RTL8367N-VB-CG",
+          "name": "RTL8367N-VB-CG"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-flash-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "FLASH",
+      "kind": "label",
+      "summary": "FLASH：40 个器件；关键芯片 U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U23(RTL8367N-VB-CG)；网络 $1N1035, $1N233, $1N234, $1N689, $1N769, $1N770, $1N779, $1N966, $1N980, $1N983, $1N990, 1V",
+      "chips": [
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U23",
+          "mpn": "RTL8367N-VB-CG",
+          "name": "RTL8367N-VB-CG"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-ldo",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "LDO",
+      "kind": "label",
+      "summary": "LDO：7 个器件；关键芯片 无 U 类芯片；网络 3.3V, DC+5V, GND",
+      "chips": [],
+      "component_count": 7
+    },
+    {
+      "id": "pipe-robot-ldo-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "LDO",
+      "kind": "label",
+      "summary": "LDO：7 个器件；关键芯片 无 U 类芯片；网络 3.3V, DC+5V, GND",
+      "chips": [],
+      "component_count": 7
+    },
+    {
+      "id": "pipe-robot-uart4",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "UART4【预留】",
+      "kind": "label",
+      "summary": "UART4【预留】：7 个器件；关键芯片 U5(TPS5450DDA)；网络 $1N102, $1N108, $1N95, 24V, DC+5V, GND, UART4_RX, UART4_TX",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 7
+    },
+    {
+      "id": "pipe-robot-uart4-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "UART4【预留】",
+      "kind": "label",
+      "summary": "UART4【预留】：7 个器件；关键芯片 U5(TPS5450DDA)；网络 $1N102, $1N108, $1N95, 24V, DC+5V, GND, UART4_RX, UART4_TX",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 7
+    },
+    {
+      "id": "pipe-robot-uart5",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "UART5【预留】",
+      "kind": "label",
+      "summary": "UART5【预留】：10 个器件；关键芯片 U5(TPS5450DDA)；网络 $1N102, $1N108, $1N95, 24V, DC+5V, GND, UART5_RX, UART5_TX",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 10
+    },
+    {
+      "id": "pipe-robot-uart5-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "UART5【预留】",
+      "kind": "label",
+      "summary": "UART5【预留】：10 个器件；关键芯片 U5(TPS5450DDA)；网络 $1N102, $1N108, $1N95, 24V, DC+5V, GND, UART5_RX, UART5_TX",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 10
+    },
+    {
+      "id": "pipe-robot-rgb",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "两路RGB状态灯",
+      "kind": "label",
+      "summary": "两路RGB状态灯：37 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U11(WS2812)、U13(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX, DBG_TX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U11",
+          "mpn": "WS2812",
+          "name": "WS2812"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 37
+    },
+    {
+      "id": "pipe-robot-rgb-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "两路RGB状态灯",
+      "kind": "label",
+      "summary": "两路RGB状态灯：2 个器件；关键芯片 U8()；网络 -",
+      "chips": [
+        {
+          "designator": "U8",
+          "mpn": "",
+          "name": ""
+        }
+      ],
+      "component_count": 2
+    },
+    {
+      "id": "pipe-robot-c-02284628",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "两路电机驱动",
+      "kind": "label",
+      "summary": "两路电机驱动：38 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U11(WS2812)、U13(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX, DBG_TX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U11",
+          "mpn": "WS2812",
+          "name": "WS2812"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 38
+    },
+    {
+      "id": "pipe-robot-c-23f50cd8",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "两路电机驱动",
+      "kind": "label",
+      "summary": "两路电机驱动：37 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U13(2.54-6PWT)、U19(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX, DBG_TX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 37
+    },
+    {
+      "id": "pipe-robot-ttl-to-eth",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "主控数据转换--TTL To ETH",
+      "kind": "label",
+      "summary": "主控数据转换--TTL To ETH：14 个器件；关键芯片 U22(CH9121T)；网络 $1N580, $1N603, $1N604, $1N610, $1N613, 3.3V, ACT, CFG, GND, IIC1_SCL, IIC1_SDA, LINK/RESET",
+      "chips": [
+        {
+          "designator": "U22",
+          "mpn": "CH9121T",
+          "name": "CH9121T_C45354919"
+        }
+      ],
+      "component_count": 14
+    },
+    {
+      "id": "pipe-robot-ttl-to-eth-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "主控数据转换--TTL To ETH",
+      "kind": "label",
+      "summary": "主控数据转换--TTL To ETH：14 个器件；关键芯片 U22(CH9121T)；网络 $1N580, $1N603, $1N604, $1N610, $1N613, 3.3V, ACT, CFG, GND, IIC1_SCL, IIC1_SDA, LINK/RESET",
+      "chips": [
+        {
+          "designator": "U22",
+          "mpn": "CH9121T",
+          "name": "CH9121T_C45354919"
+        }
+      ],
+      "component_count": 14
+    },
+    {
+      "id": "pipe-robot-c-197b207c",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "主控芯片",
+      "kind": "label",
+      "summary": "主控芯片：40 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U11(WS2812)、U13(2.54-6PWT)；网络 $1N1035, $1N1206, $1N1207, $1N233, $1N234, $1N555, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U11",
+          "mpn": "WS2812",
+          "name": "WS2812"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-c-34ff8517",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "主控芯片",
+      "kind": "label",
+      "summary": "主控芯片：39 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U13(2.54-6PWT)、U19(2.54-6PWT)；网络 $1N1035, $1N1206, $1N1207, $1N233, $1N234, $1N555, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 39
+    },
+    {
+      "id": "pipe-robot-c-f76a889e",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "主控芯片供电",
+      "kind": "label",
+      "summary": "主控芯片供电：4 个器件；关键芯片 U1(MIC29302WU(UMW))；网络 $1N350, 3.3V, DC+5V, GND",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "MIC29302WU(UMW)",
+          "name": "MIC29302WU(UMW)"
+        }
+      ],
+      "component_count": 4
+    },
+    {
+      "id": "pipe-robot-c-be3bae0c",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "主控芯片供电",
+      "kind": "label",
+      "summary": "主控芯片供电：4 个器件；关键芯片 U1(MIC29302WU(UMW))；网络 $1N350, 3.3V, DC+5V, GND",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "MIC29302WU(UMW)",
+          "name": "MIC29302WU(UMW)"
+        }
+      ],
+      "component_count": 4
+    },
+    {
+      "id": "pipe-robot-c-1adca842",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "云台控制【垂直】",
+      "kind": "label",
+      "summary": "云台控制【垂直】：39 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U1(MIC29302WU(UMW))、U25(W25Q128JVSIQ)、U11(WS2812)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N350, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U1",
+          "mpn": "MIC29302WU(UMW)",
+          "name": "MIC29302WU(UMW)"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U11",
+          "mpn": "WS2812",
+          "name": "WS2812"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 39
+    },
+    {
+      "id": "pipe-robot-c-d87df936",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "云台控制【垂直】",
+      "kind": "label",
+      "summary": "云台控制【垂直】：38 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U1(MIC29302WU(UMW))、U25(W25Q128JVSIQ)、U13(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N350, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U1",
+          "mpn": "MIC29302WU(UMW)",
+          "name": "MIC29302WU(UMW)"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 38
+    },
+    {
+      "id": "pipe-robot-c-a80dec4c",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "云台控制【水平】",
+      "kind": "label",
+      "summary": "云台控制【水平】：36 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U11(WS2812)、U13(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX, DBG_TX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U11",
+          "mpn": "WS2812",
+          "name": "WS2812"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 36
+    },
+    {
+      "id": "pipe-robot-c-cc1d0cca",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "云台控制【水平】",
+      "kind": "label",
+      "summary": "云台控制【水平】：35 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U13(2.54-6PWT)、U19(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX, DBG_TX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 35
+    },
+    {
+      "id": "pipe-robot-pll",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "交换机芯片PLL供电",
+      "kind": "label",
+      "summary": "交换机芯片PLL供电：1 个器件；关键芯片 无 U 类芯片；网络 3.3V, GND",
+      "chips": [],
+      "component_count": 1
+    },
+    {
+      "id": "pipe-robot-pll-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "交换机芯片PLL供电",
+      "kind": "label",
+      "summary": "交换机芯片PLL供电：1 个器件；关键芯片 无 U 类芯片；网络 3.3V, GND",
+      "chips": [],
+      "component_count": 1
+    },
+    {
+      "id": "pipe-robot-c-b7c72380",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "光照强度检测",
+      "kind": "label",
+      "summary": "光照强度检测：40 个器件；关键芯片 U4(TPS5450DDA)、U21(STM32F405RGT6)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N353, $1N356, $1N359, 12V, 24V, 3.3V, ADC_LIGHT, AVDD",
+      "chips": [
+        {
+          "designator": "U4",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-c-62689453",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "光照强度检测",
+      "kind": "label",
+      "summary": "光照强度检测：40 个器件；关键芯片 U4(TPS5450DDA)、U21(STM32F405RGT6)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N353, $1N356, $1N359, 12V, 24V, 3.3V, ADC_LIGHT, AVDD",
+      "chips": [
+        {
+          "designator": "U4",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-c-a9f654b3",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "升降器",
+      "kind": "label",
+      "summary": "升降器：36 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U11(WS2812)、U13(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX, DBG_TX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U11",
+          "mpn": "WS2812",
+          "name": "WS2812"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 36
+    },
+    {
+      "id": "pipe-robot-c-e27fe68a",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "升降器",
+      "kind": "label",
+      "summary": "升降器：35 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U13(2.54-6PWT)、U19(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX, DBG_TX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 35
+    },
+    {
+      "id": "pipe-robot-c-c2aa5e6d",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "姿态检测",
+      "kind": "label",
+      "summary": "姿态检测：8 个器件；关键芯片 U4(TPS5450DDA)、U9(ICM-42688P-HXY)；网络 $1N353, $1N356, $1N359, 12V, 24V, 3.3V, GND, SPI1_CLK, SPI1_ICM_INT, SPI1_MISO, SPI1_MOSI, SPI_ICM_CS",
+      "chips": [
+        {
+          "designator": "U4",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U9",
+          "mpn": "ICM-42688P-HXY",
+          "name": "ICM-42688P-HXY"
+        }
+      ],
+      "component_count": 8
+    },
+    {
+      "id": "pipe-robot-c-5b12aedc",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "姿态检测",
+      "kind": "label",
+      "summary": "姿态检测：8 个器件；关键芯片 U4(TPS5450DDA)、U9(ICM-42688P-HXY)；网络 $1N353, $1N356, $1N359, 12V, 24V, 3.3V, GND, SPI1_CLK, SPI1_ICM_INT, SPI1_MISO, SPI1_MOSI, SPI_ICM_CS",
+      "chips": [
+        {
+          "designator": "U4",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U9",
+          "mpn": "ICM-42688P-HXY",
+          "name": "ICM-42688P-HXY"
+        }
+      ],
+      "component_count": 8
+    },
+    {
+      "id": "pipe-robot-c-13d6a836",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "摄像头电源",
+      "kind": "label",
+      "summary": "摄像头电源：7 个器件；关键芯片 无 U 类芯片；网络 $1N1217, 12V, 24V, 24VIN, GND, IN",
+      "chips": [],
+      "component_count": 7
+    },
+    {
+      "id": "pipe-robot-c-ff183bab",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "摄像头电源",
+      "kind": "label",
+      "summary": "摄像头电源：7 个器件；关键芯片 无 U 类芯片；网络 $1N1217, 12V, 24V, 24VIN, GND, IN",
+      "chips": [],
+      "component_count": 7
+    },
+    {
+      "id": "pipe-robot-c-b99d764a",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "气体检测【预留】",
+      "kind": "label",
+      "summary": "气体检测【预留】：37 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U11(WS2812)、U13(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX, DBG_TX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U11",
+          "mpn": "WS2812",
+          "name": "WS2812"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 37
+    },
+    {
+      "id": "pipe-robot-c-cbb89c8d",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "气体检测【预留】",
+      "kind": "label",
+      "summary": "气体检测【预留】：36 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U13(2.54-6PWT)、U19(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX, DBG_TX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 36
+    },
+    {
+      "id": "pipe-robot-c-773a2629",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "气压检测",
+      "kind": "label",
+      "summary": "气压检测：40 个器件；关键芯片 U23(RTL8367N-VB-CG)、U14(ADS1115IDGSR)、U16(BMP280)；网络 $1N405, $1N689, $1N769, $1N770, $1N779, $1N966, $1N980, $1N983, $1N990, 12V, 1V, 24V",
+      "chips": [
+        {
+          "designator": "U23",
+          "mpn": "RTL8367N-VB-CG",
+          "name": "RTL8367N-VB-CG"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        },
+        {
+          "designator": "U16",
+          "mpn": "BMP280",
+          "name": "BMP280"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-c-7265f92a",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "气压检测",
+      "kind": "label",
+      "summary": "气压检测：40 个器件；关键芯片 U23(RTL8367N-VB-CG)、U14(ADS1115IDGSR)、U16(BMP280)；网络 $1N405, $1N689, $1N769, $1N770, $1N779, $1N966, $1N980, $1N983, $1N990, 12V, 1V, 24V",
+      "chips": [
+        {
+          "designator": "U23",
+          "mpn": "RTL8367N-VB-CG",
+          "name": "RTL8367N-VB-CG"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        },
+        {
+          "designator": "U16",
+          "mpn": "BMP280",
+          "name": "BMP280"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-ch9121",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "测试引脚【CH9121】",
+      "kind": "label",
+      "summary": "测试引脚【CH9121】：40 个器件；关键芯片 U21(STM32F405RGT6)、U22(CH9121T)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N580, $1N603, $1N604, $1N610, $1N613, 3.3V, ACT, ADC_LIGHT",
+      "chips": [
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U22",
+          "mpn": "CH9121T",
+          "name": "CH9121T_C45354919"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-ch9121-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "测试引脚【CH9121】",
+      "kind": "label",
+      "summary": "测试引脚【CH9121】：40 个器件；关键芯片 U21(STM32F405RGT6)、U22(CH9121T)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N580, $1N603, $1N604, $1N610, $1N613, 3.3V, ACT, ADC_LIGHT",
+      "chips": [
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U22",
+          "mpn": "CH9121T",
+          "name": "CH9121T_C45354919"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-c-8a504605",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "测试点【硬件流控】",
+      "kind": "label",
+      "summary": "测试点【硬件流控】：40 个器件；关键芯片 U21(STM32F405RGT6)、U22(CH9121T)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N580, $1N603, $1N604, $1N610, $1N613, 3.3V, ACT, ADC_LIGHT",
+      "chips": [
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U22",
+          "mpn": "CH9121T",
+          "name": "CH9121T_C45354919"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-c-c469726d",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "测试点【硬件流控】",
+      "kind": "label",
+      "summary": "测试点【硬件流控】：40 个器件；关键芯片 U21(STM32F405RGT6)、U22(CH9121T)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N580, $1N603, $1N604, $1N610, $1N613, 3.3V, ACT, ADC_LIGHT",
+      "chips": [
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U22",
+          "mpn": "CH9121T",
+          "name": "CH9121T_C45354919"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-sht30-40",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "温湿度检测【SHT30/40】",
+      "kind": "label",
+      "summary": "温湿度检测【SHT30/40】：3 个器件；关键芯片 无 U 类芯片；网络 24V, 3.3V, GND, IIC1_SCL, IIC1_SDA",
+      "chips": [],
+      "component_count": 3
+    },
+    {
+      "id": "pipe-robot-sht30-40-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "温湿度检测【SHT30/40】",
+      "kind": "label",
+      "summary": "温湿度检测【SHT30/40】：3 个器件；关键芯片 无 U 类芯片；网络 24V, 3.3V, GND, IIC1_SCL, IIC1_SDA",
+      "chips": [],
+      "component_count": 3
+    },
+    {
+      "id": "pipe-robot-c-a88bcd4f",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "激光测距",
+      "kind": "label",
+      "summary": "激光测距：7 个器件；关键芯片 U5(TPS5450DDA)；网络 $1N102, $1N108, $1N95, 24V, DC+5V, GND, USART2_RX, USART2_TX",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 7
+    },
+    {
+      "id": "pipe-robot-c-8bfa14ae",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "激光测距",
+      "kind": "label",
+      "summary": "激光测距：7 个器件；关键芯片 U5(TPS5450DDA)；网络 $1N102, $1N108, $1N95, 24V, DC+5V, GND, USART2_RX, USART2_TX",
+      "chips": [
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        }
+      ],
+      "component_count": 7
+    },
+    {
+      "id": "pipe-robot-pwm",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "照明灯PWM调光",
+      "kind": "label",
+      "summary": "照明灯PWM调光：40 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U11(WS2812)、U13(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N555, 12V, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U11",
+          "mpn": "WS2812",
+          "name": "WS2812"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-pwm-3",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "照明灯PWM调光",
+      "kind": "label",
+      "summary": "照明灯PWM调光：40 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U13(2.54-6PWT)、U19(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N555, 12V, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-pwm-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "照明灯PWM调光2",
+      "kind": "label",
+      "summary": "照明灯PWM调光2：39 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U11(WS2812)、U13(2.54-6PWT)；网络 $1N1035, $1N1206, $1N1207, $1N233, $1N234, 12V, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U11",
+          "mpn": "WS2812",
+          "name": "WS2812"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 39
+    },
+    {
+      "id": "pipe-robot-pwm-2-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "照明灯PWM调光2",
+      "kind": "label",
+      "summary": "照明灯PWM调光2：38 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U13(2.54-6PWT)、U19(2.54-6PWT)；网络 $1N1035, $1N1206, $1N1207, $1N233, $1N234, 12V, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 38
+    },
+    {
+      "id": "pipe-robot-c-71d4c966",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "电源指示灯",
+      "kind": "label",
+      "summary": "电源指示灯：7 个器件；关键芯片 无 U 类芯片；网络 $1N77, $1N81, $1N86, 12V, 1V, 3.3V, DC+5V, GND",
+      "chips": [],
+      "component_count": 7
+    },
+    {
+      "id": "pipe-robot-c-b3676855",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "电源指示灯",
+      "kind": "label",
+      "summary": "电源指示灯：7 个器件；关键芯片 无 U 类芯片；网络 $1N77, $1N81, $1N86, 12V, 1V, 3.3V, DC+5V, GND",
+      "chips": [],
+      "component_count": 7
+    },
+    {
+      "id": "pipe-robot-page-v1",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "管道机器人V1图纸（整页）",
+      "kind": "page",
+      "summary": "管道机器人V1图纸：208 个器件，19 个芯片/模块，132 个离线网络；标签 升降器, 测试点【硬件流控】, 24V to 5V, DC24V6A-INPUT, Ihold-5A\nItrip-10A, 两路RGB状态灯",
+      "chips": [
+        {
+          "designator": "U24",
+          "mpn": "PH2.54-01-03PZD",
+          "name": "PH2.54-01-03PZD"
+        },
+        {
+          "designator": "U23",
+          "mpn": "RTL8367N-VB-CG",
+          "name": "RTL8367N-VB-CG"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U22",
+          "mpn": "CH9121T",
+          "name": "CH9121T_C45354919"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U11",
+          "mpn": "WS2812",
+          "name": "WS2812"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U4",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U16",
+          "mpn": "BMP280",
+          "name": "BMP280"
+        },
+        {
+          "designator": "U9",
+          "mpn": "ICM-42688P-HXY",
+          "name": "ICM-42688P-HXY"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        },
+        {
+          "designator": "U10",
+          "mpn": "INA240A2PWR",
+          "name": "INA240A2PWR"
+        },
+        {
+          "designator": "U2",
+          "mpn": "AP7361-10ER-13",
+          "name": "AP7361-10ER-13"
+        },
+        {
+          "designator": "U1",
+          "mpn": "MIC29302WU(UMW)",
+          "name": "MIC29302WU(UMW)"
+        }
+      ],
+      "component_count": 208
+    },
+    {
+      "id": "pipe-robot-page-v1-4",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "管道机器人V1图纸（整页）",
+      "kind": "page",
+      "summary": "管道机器人V1图纸：208 个器件，19 个芯片/模块，132 个离线网络；标签 主控芯片供电, LDO, Ihold-5A\nItrip-10A, DC24V6A-INPUT, 电源指示灯, DC-BUCK",
+      "chips": [
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U5",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U1",
+          "mpn": "MIC29302WU(UMW)",
+          "name": "MIC29302WU(UMW)"
+        },
+        {
+          "designator": "U4",
+          "mpn": "TPS5450DDA",
+          "name": "TPS5450DDA"
+        },
+        {
+          "designator": "U16",
+          "mpn": "BMP280",
+          "name": "BMP280"
+        },
+        {
+          "designator": "U9",
+          "mpn": "ICM-42688P-HXY",
+          "name": "ICM-42688P-HXY"
+        },
+        {
+          "designator": "U10",
+          "mpn": "INA240A2PWR",
+          "name": "INA240A2PWR"
+        },
+        {
+          "designator": "U14",
+          "mpn": "ADS1115IDGSR",
+          "name": "ADS1115IDGSR"
+        },
+        {
+          "designator": "U22",
+          "mpn": "CH9121T",
+          "name": "CH9121T_C45354919"
+        },
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U23",
+          "mpn": "RTL8367N-VB-CG",
+          "name": "RTL8367N-VB-CG"
+        },
+        {
+          "designator": "U2",
+          "mpn": "AP7361-10ER-13",
+          "name": "AP7361-10ER-13"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U24",
+          "mpn": "PH2.54-01-03PZD",
+          "name": "PH2.54-01-03PZD"
+        },
+        {
+          "designator": "U8",
+          "mpn": "",
+          "name": ""
+        }
+      ],
+      "component_count": 208
+    },
+    {
+      "id": "pipe-robot-c-29fd8486",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "设备仓温度",
+      "kind": "label",
+      "summary": "设备仓温度：37 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U11(WS2812)、U13(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX, DBG_TX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U11",
+          "mpn": "WS2812",
+          "name": "WS2812"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 37
+    },
+    {
+      "id": "pipe-robot-c-c4876e1f",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "设备仓温度",
+      "kind": "label",
+      "summary": "设备仓温度：36 个器件；关键芯片 U17(DS18B20)、U18(2.54-6PWT)、U21(STM32F405RGT6)、U25(W25Q128JVSIQ)、U13(2.54-6PWT)、U19(2.54-6PWT)；网络 $1N1035, $1N1206, $1N233, $1N234, 24V, 3.3V, ADC_LIGHT, AVDD, BOOT0, BOOT1, DBG_RX, DBG_TX",
+      "chips": [
+        {
+          "designator": "U17",
+          "mpn": "DS18B20",
+          "name": "DS18B20"
+        },
+        {
+          "designator": "U18",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U25",
+          "mpn": "W25Q128JVSIQ",
+          "name": "W25Q128JVSIQ"
+        },
+        {
+          "designator": "U13",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        },
+        {
+          "designator": "U19",
+          "mpn": "2.54-6PWT",
+          "name": "2.54-6PWT"
+        }
+      ],
+      "component_count": 36
+    },
+    {
+      "id": "pipe-robot-c-3ed4b995",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸",
+      "title": "预留引脚&测试焊盘",
+      "kind": "label",
+      "summary": "预留引脚&测试焊盘：40 个器件；关键芯片 U21(STM32F405RGT6)、U22(CH9121T)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N580, $1N603, $1N604, $1N610, $1N613, 3.3V, ACT, ADC_LIGHT",
+      "chips": [
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U22",
+          "mpn": "CH9121T",
+          "name": "CH9121T_C45354919"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-c-dcebcde0",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸",
+      "title": "预留引脚&测试焊盘",
+      "kind": "label",
+      "summary": "预留引脚&测试焊盘：40 个器件；关键芯片 U21(STM32F405RGT6)、U22(CH9121T)；网络 $1N1035, $1N1206, $1N233, $1N234, $1N580, $1N603, $1N604, $1N610, $1N613, 3.3V, ACT, ADC_LIGHT",
+      "chips": [
+        {
+          "designator": "U21",
+          "mpn": "STM32F405RGT6",
+          "name": "STM32F405RGT6"
+        },
+        {
+          "designator": "U22",
+          "mpn": "CH9121T",
+          "name": "CH9121T_C45354919"
+        }
+      ],
+      "component_count": 40
+    },
+    {
+      "id": "pipe-robot-c-db04dcb7",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸2",
+      "title": "交换机五路端口引出",
+      "kind": "label",
+      "summary": "交换机五路端口引出：15 个器件；关键芯片 无 U 类芯片；网络 $2N2, $2N49, $2N5, $2N50, $2N51, $2N52, $2N58, $2N69, $2N7, $2N8, GND, P0AN",
+      "chips": [],
+      "component_count": 15
+    },
+    {
+      "id": "pipe-robot-c-db04dcb7-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸2",
+      "title": "交换机五路端口引出",
+      "kind": "label",
+      "summary": "交换机五路端口引出：15 个器件；关键芯片 无 U 类芯片；网络 $2N2, $2N49, $2N5, $2N50, $2N51, $2N52, $2N58, $2N69, $2N7, $2N8, GND, P0AN",
+      "chips": [],
+      "component_count": 15
+    },
+    {
+      "id": "pipe-robot-page-v1-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸2",
+      "title": "管道机器人V1图纸2（整页）",
+      "kind": "page",
+      "summary": "管道机器人V1图纸2：15 个器件，0 个芯片/模块，50 个离线网络；标签 交换机五路端口引出",
+      "chips": [],
+      "component_count": 15
+    },
+    {
+      "id": "pipe-robot-page-v1-2-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸2",
+      "title": "管道机器人V1图纸2（整页）",
+      "kind": "page",
+      "summary": "管道机器人V1图纸2：15 个器件，0 个芯片/模块，50 个离线网络；标签 交换机五路端口引出",
+      "chips": [],
+      "component_count": 15
+    },
+    {
+      "id": "pipe-robot-page-v1-3",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图",
+      "page_title": "管道机器人V1图纸3",
+      "title": "管道机器人V1图纸3（整页）",
+      "kind": "page",
+      "summary": "管道机器人V1图纸3：0 个器件，0 个芯片/模块，0 个离线网络；标签 主控芯片引脚分配表",
+      "chips": [],
+      "component_count": 0
+    },
+    {
+      "id": "pipe-robot-page-v1-3-2",
+      "project_id": "pipe-robot",
+      "schematic": "管道机器人V1原理图_1",
+      "page_title": "管道机器人V1图纸3",
+      "title": "管道机器人V1图纸3（整页）",
+      "kind": "page",
+      "summary": "管道机器人V1图纸3：0 个器件，0 个芯片/模块，0 个离线网络；标签 主控芯片引脚分配表",
+      "chips": [],
+      "component_count": 0
+    },
+    {
+      "id": "pipe-robot-page-v1-5",
+      "project_id": "pipe-robot",
+      "schematic": "线缆车V1PCB板原理图",
+      "page_title": "线缆车V1图纸",
+      "title": "线缆车V1图纸（整页）",
+      "kind": "page",
+      "summary": "线缆车V1图纸：9 个器件，0 个芯片/模块，10 个离线网络；标签 ",
+      "chips": [],
+      "component_count": 9
+    },
+    {
+      "id": "voice-agent-02-ams1117-3-3",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "02    AMS1117-3.3   /   线性稳压与去耦",
+      "kind": "label",
+      "summary": "02    AMS1117-3.3   /   线性稳压与去耦：20 个器件；关键芯片 U1(ESP32-S3-WROOM-1)；网络 $1N39, 3V3, 5V_IN, 5V_OUT, BAT_ADC, BOOT, EN_M, GND, LCD_BL, LCD_CS, LCD_DC, LCD_MOSI",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "ESP32-S3-WROOM-1",
+          "name": "ESP32-S3-WROOM-1"
+        }
+      ],
+      "component_count": 20
+    },
+    {
+      "id": "voice-agent-03-esp32-s3",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "03    ESP32-S3    /    复位与调试",
+      "kind": "label",
+      "summary": "03    ESP32-S3    /    复位与调试：17 个器件；关键芯片 U1(ESP32-S3-WROOM-1)；网络 $1N39, 3V3, 5V_OUT, BAT_ADC, BOOT, EN_M, GND, LCD_BL, LCD_CS, LCD_DC, LCD_MOSI, LCD_RST",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "ESP32-S3-WROOM-1",
+          "name": "ESP32-S3-WROOM-1"
+        }
+      ],
+      "component_count": 17
+    },
+    {
+      "id": "voice-agent-04-mic-max9814",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "04    MIC   /   MAX9814",
+      "kind": "label",
+      "summary": "04    MIC   /   MAX9814：19 个器件；关键芯片 U1(ESP32-S3-WROOM-1)、U2(AMS1117-3.3)；网络 $1N39, 3V3, 5V_OUT, BAT_ADC, BOOT, EN_M, GND, LCD_BL, LCD_CS, LCD_DC, LCD_MOSI, LCD_RST",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "ESP32-S3-WROOM-1",
+          "name": "ESP32-S3-WROOM-1"
+        },
+        {
+          "designator": "U2",
+          "mpn": "AMS1117-3.3",
+          "name": "AMS1117-3.3"
+        }
+      ],
+      "component_count": 19
+    },
+    {
+      "id": "voice-agent-06-uart0-3-3-v",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "06    UART0    /    3.3 V",
+      "kind": "label",
+      "summary": "06    UART0    /    3.3 V：17 个器件；关键芯片 U1(ESP32-S3-WROOM-1)；网络 $1N39, 3V3, 5V_OUT, BAT_ADC, BOOT, EN_M, GND, LCD_BL, LCD_CS, LCD_DC, LCD_MOSI, LCD_RST",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "ESP32-S3-WROOM-1",
+          "name": "ESP32-S3-WROOM-1"
+        }
+      ],
+      "component_count": 17
+    },
+    {
+      "id": "voice-agent-08-usb-c-ups",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "08   USB-C    /    下载与 UPS 输入",
+      "kind": "label",
+      "summary": "08   USB-C    /    下载与 UPS 输入：20 个器件；关键芯片 U1(ESP32-S3-WROOM-1)、U5(MSUSBLC6-2SC6)；网络 $1N39, 3V3, 5V_OUT, BAT_ADC, BOOT, EN_M, GND, LCD_BL, LCD_CS, LCD_DC, LCD_MOSI, LCD_RST",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "ESP32-S3-WROOM-1",
+          "name": "ESP32-S3-WROOM-1"
+        },
+        {
+          "designator": "U5",
+          "mpn": "MSUSBLC6-2SC6",
+          "name": "MSUSBLC6-2SC6"
+        }
+      ],
+      "component_count": 20
+    },
+    {
+      "id": "voice-agent-3-5v-out-ups",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "3   5V_OUT  ←   UPS 输出+",
+      "kind": "label",
+      "summary": "3   5V_OUT  ←   UPS 输出+：1 个器件；关键芯片 无 U 类芯片；网络 3V3",
+      "chips": [],
+      "component_count": 1
+    },
+    {
+      "id": "voice-agent-j-tp",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "J_TP 无地脚，外接触摸需另共地。",
+      "kind": "label",
+      "summary": "J_TP 无地脚，外接触摸需另共地。：17 个器件；关键芯片 U1(ESP32-S3-WROOM-1)；网络 $1N39, 3V3, 5V_OUT, BAT_ADC, BOOT, EN_M, GND, LCD_BL, LCD_CS, LCD_DC, LCD_MOSI, LCD_RST",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "ESP32-S3-WROOM-1",
+          "name": "ESP32-S3-WROOM-1"
+        }
+      ],
+      "component_count": 17
+    },
+    {
+      "id": "voice-agent-page-p1",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "P1（整页）",
+      "kind": "page",
+      "summary": "P1：41 个器件，3 个芯片/模块，34 个离线网络；标签 VOICE  /  03     语音智能体   ·   模块化母板, ESP32-S3-WROOM-1      /      P1     ·     SCHEMATIC ONLY, 01    UPS   /   输入与回供, 02 ",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "ESP32-S3-WROOM-1",
+          "name": "ESP32-S3-WROOM-1"
+        },
+        {
+          "designator": "U2",
+          "mpn": "AMS1117-3.3",
+          "name": "AMS1117-3.3"
+        },
+        {
+          "designator": "U5",
+          "mpn": "MSUSBLC6-2SC6",
+          "name": "MSUSBLC6-2SC6"
+        }
+      ],
+      "component_count": 41
+    },
+    {
+      "id": "voice-agent-ups-ldo",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "UPS 峰值余量与 LDO 温升待实测。",
+      "kind": "label",
+      "summary": "UPS 峰值余量与 LDO 温升待实测。：1 个器件；关键芯片 无 U 类芯片；网络 GND, VBUS_IN",
+      "chips": [],
+      "component_count": 1
+    },
+    {
+      "id": "voice-agent-vbus-in-f1-5v-in",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "VBUS_IN   →   F1   →   5V_IN",
+      "kind": "label",
+      "summary": "VBUS_IN   →   F1   →   5V_IN：19 个器件；关键芯片 U1(ESP32-S3-WROOM-1)；网络 $1N39, 3V3, 5V_IN, 5V_OUT, BAT_ADC, BOOT, EN_M, GND, LCD_BL, LCD_CS, LCD_DC, LCD_MOSI",
+      "chips": [
+        {
+          "designator": "U1",
+          "mpn": "ESP32-S3-WROOM-1",
+          "name": "ESP32-S3-WROOM-1"
+        }
+      ],
+      "component_count": 19
+    },
+    {
+      "id": "voice-agent-ups-usb",
+      "project_id": "voice-agent",
+      "schematic": "Schematic1",
+      "page_title": "P1",
+      "title": "未接 UPS 时，USB 不直接给主控供电。",
+      "kind": "label",
+      "summary": "未接 UPS 时，USB 不直接给主控供电。：1 个器件；关键芯片 无 U 类芯片；网络 GND",
+      "chips": [],
+      "component_count": 1
+    }
+  ]
+}

@@ -34,14 +34,16 @@ MCP host (Trae / Claude Code / other agents)
         │  stdio or Streamable HTTP
         ▼
 lceda-schematic-mcp
-├── lceda_cli.py       → lceda-pro doctor / open / session / invoke / doc / format validate
-├── eprj3.py           → offline parser for .eprj3 folders (.esch2 / .ecfg / project.eprj3)
-├── module_store.py    → SQLite module index + modules/ fragments
-├── elem_client.py     → ELEM inventory AI API (local stock lookup)
-├── js/                → invoke snippets (project info, netlist, native DRC/ERC)
-└── server.py          → FastMCP tools
+├── lceda_cli.py       → lceda-pro doctor / open / session / invoke / doc / format validate (HALF_OFFLINE enforced)
+├── eprj3.py / epro2.py → offline .eprj3 reader + .epro2 → .eprj3 converter (schematics + PCBs)
+├── cloud_bridge.py    → logged-in desktop session → list/export cloud projects (.epro2 → .eprj3)
+├── catalog.py         → project library catalog index (projects / pages / components / chips / circuits)
+├── elem_client.py     → ELEM inventory AI API (read-only stock lookup)
+├── js/                → invoke snippets (netlist, native DRC/ERC, PNG export)
+└── server.py          → 25 MCP tools
         ▼
-JLCEDA Pro desktop client (lceda-pro 4.1.140) / local .eprj3 projects
+JLCEDA Pro desktop client (4.1.148) / library/projects/*.eprj3 (schematics + PCBs)
+dashboard/app.py       → Flask test console (browse library, search circuits/chips, reindex)
 ```
 
 ## Features (current milestone)
@@ -52,26 +54,34 @@ JLCEDA Pro desktop client (lceda-pro 4.1.140) / local .eprj3 projects
 - **Source validation**: `validate_source` wraps `lceda-pro format validate` (schema, references, CRLF warnings)
 - **Netlist export**: `export_netlist` opens a headless session, waits for project/document/canvas barriers, exports `JLCEDA` / `Protel2` … netlists and returns normalized components + nets
 - **Native ERC/DRC**: `run_erc` runs `sch_Drc.check(true, false, true)` per page and reports violations by severity
-- **Module library**: `search_modules`, `get_module`, `add_module_to_lib`, `review_module`; every module is stored as a standalone `.eprj3` project (`modules/<category>/<module-id>/`) and legacy projects are migrated to `.eprj3` before ingestion
+- **Project library + catalog index**: each captured project is stored as a complete `.eprj3` (schematic + PCB) under `library/projects/<slug>/`; `catalog.py` builds a searchable index of **circuits** (functional blocks, e.g. `24V to 5V` → TPS5450DDA + 15uH + feedback divider), **chips** (MPN, LCSC part, footprint, pin nets, neighbors, nearest block label) and components, exported to SQLite + `library/index/<slug>.md` + `catalog.json`
+- **Catalog-first tooling**: `list_library_projects`, `search_catalog`, `get_circuit`, `get_chip`, `clone_page_to_project` (copy a source page into a new project as a tweak baseline), `run_project_js` (advanced source-level tweaks)
+- **Drawing aids**: `search_library_device` (JLCEDA system library search when the catalog has no record), `datasheet_links` (LCSC / Alldatasheet links for reading typical applications), `export_page_png` + `zoom_schematic_image` (export schematic PNG and inspect zoomed crops with a coordinate grid — crop-before-confirm idea borrowed from SayHand)
 - **Inventory lookup**: `search_inventory`, `inventory_stats`, `inventory_bins` (read-only, ELEM inventory API)
 - **Cloud project bridge**: `list_cloud_projects` / `export_cloud_project` (reuses a logged-in desktop client session → `.epro2` → `.eprj3` in `incoming/cloud/`) and offline `convert_epro2_file` / `tools/cloud_sync.py convert` for `.epro2` archives exported from the web editor
+- **Test console (Flask)**: `python dashboard/app.py` → http://127.0.0.1:7860 to browse projects, search circuits/chips, view details and rebuild the index
 
 ## Repository layout
 
 See [docs/directory-guide.md](docs/directory-guide.md) for details.
 
 ```text
-src/lceda_mcp/     MCP server source (tools, CLI wrapper, .eprj3 parser, module store, inventory client)
-skill/             Agent Skill (SKILL.md) describing the workflow
-rules/             Hard rules + calibration checklist for agents
-modules/           Module fragments (page.esch2 + module.json)
-data/              Runtime SQLite index and exports (gitignored)
+src/lceda_mcp/     MCP server source (tools, CLI wrapper, .eprj3/.epro2 parsing, catalog, cloud bridge, inventory client)
+library/projects/  Complete .eprj3 projects (schematics + PCBs): pipe-robot, bridge-monitor, voice-agent
+library/index/     Generated human-readable catalogs (<slug>.md) and catalog.json
+library/renders/   Exported schematic PNG renders
+dashboard/         Flask test console (browser for catalog + quick reindex)
+skill/             Agent Skill (SKILL.md): catalog-first drawing workflow
+rules/             Hard rules R1-R19 + calibration log for agents
+data/              Runtime data (gitignored): catalog.db, netlist cache, exports, renders
 cases/             Reproducible acceptance cases (case-01 .. case-03)
-tools/             Standalone helper scripts (probe_env.py, eprj3_report.py)
-docs/              Directory guide, CLI capability report, inventory API notes, architecture, originals
+tools/             probe_env.py, eprj3_report.py, cloud_sync.py, catalog_build.py
+docs/              Directory guide, architecture, CLI report, drawing route, calibration notes, surveys
 reference/         Official easyeda-cli-skill, sample .eprj3 project, schematic renders
 tests/             pytest unit tests
 ```
+
+> Legacy note: the earlier page-splitting `modules/` directory and `module_store.py` are deprecated (superseded by complete `.eprj3` projects + catalog index) and are kept only until the maintainer confirms cleanup.
 
 ## Requirements
 
@@ -142,11 +152,14 @@ Example MCP host configuration (stdio, tested without any third-party Python pac
 - Minimal offline-scaffolded `.eprj3` passes `format validate` (0 error) and opens with `Schematic1 / P1`
 - Offline parser: 59 components / 34 nets read from the sample page without the editor
 - `.epro2 → .eprj3`: sample exported to `.epro2` (176 KB) was converted offline, opened in EDA and produced the same 43 components / 36 nets
-- Cloud bridge live test (2026-12-30, logged-in desktop session): listed 31 cloud projects; exported `管道机器人` (4.92 MB `.epro2`) → offline `.eprj3` (6 schematics / 10 pages / 4 PCBs / 1 panel) → opened headless and exported netlist with 216 components / 172 nets
-- stdio MCP handshake (`initialize` / `tools/list` / `tools/call`) verified with 19 tools; `create_project` → `validate_source` → `inspect_project` and `add_module_to_lib` → `review_module` → `search_modules` flows pass end to end
+- Cloud bridge live test (2026-12-30, logged-in desktop session): listed 31 cloud projects; exported `管道机器人` (4.92 MB `.epro2`) → offline `.eprj3` (6 schematics / 10 pages / 4 PCBs / 1 panel) → opened headless and exported netlist with 216 components / 172 nets; also exported `桥梁路面检测` (3 schematics / 3 PCBs, contains SHT40-AD1B-R2 + ESP32-S3)
+- Catalog index (3 projects): 14 pages, 947 components, 77 chips, 180 circuits; e.g. `温湿度` → `板载温湿度采集` (SHT40-AD1B-R2 U11, C2909890, nets IIC_SCL/IIC_SDA/3.3V/GND), `24V to 5V` → TPS5450DDA + 15uH + feedback divider
+- Rendering + zoom-grid inspection: `export_page_png` exported `voice-agent` P1 at 1600 px (~699 KB) and `zoom_schematic_image` produced a 2× annotated crop
+- Flask test console verified (`/`, `/api/search`, `/api/project/<id>`, `/api/circuit/<id>`)
+- stdio MCP handshake (`initialize` / `tools/list` / `tools/call`) verified with **25 tools**
 
 Details and limitations (what the CLI can and cannot do) are recorded in [docs/cli-capability-report.md](docs/cli-capability-report.md).
-Surveys and design notes: [docs/community-skill-survey.md](docs/community-skill-survey.md), [docs/reused-methods.md](docs/reused-methods.md).
+Surveys and design notes: [docs/community-skill-survey.md](docs/community-skill-survey.md), [docs/reused-methods.md](docs/reused-methods.md), [docs/drawing-route.md](docs/drawing-route.md), [docs/project-calibration/pipe-robot-v1.md](docs/project-calibration/pipe-robot-v1.md).
 
 ## Acceptance cases (in progress)
 
@@ -163,8 +176,10 @@ Acceptance checklist (target):
 - [x] Offline `.eprj3` parser and minimal project scaffolding
 - [x] Module library with review gate
 - [x] Inventory AI API client and read-only MCP tools
-- [x] Offline `.epro2 → .eprj3` converter and cloud bridge tools (live cloud export verified with the `管道机器人` project)
-- [x] Module library stored as standalone `.eprj3` projects with review gate
+- [x] Offline `.epro2 → .eprj3` converter and cloud bridge tools (live cloud export verified with `管道机器人` and `桥梁路面检测`)
+- [x] Complete `.eprj3` project library + circuit/chip catalog index + Flask test console
+- [x] Device library search, datasheet links, PNG export and zoom-grid visual checks
+- [ ] ESP32-S3 temperature/humidity drawing test (next topic, see `docs/drawing-route.md`)
 - [ ] Source-API based incremental drawing tools (place component / wire / net label)
 - [ ] Module reuse into an existing project (CBB file or Source rebuild) + consistency check
 - [ ] `.eprj2 / .eprj / .epro → .eprj3` migration tool

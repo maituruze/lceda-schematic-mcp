@@ -25,6 +25,19 @@
 - 状态轮询替代固定 sleep（`js/netlist.js`、`js/drc.js`、`lceda_cli._wait_project_ready`）。
 - 工具返回可直接复核的观察数据（`validate_source` 的 summary/problems、`export_netlist` 的器件/网络摘要、`run_erc` 的严重度统计）。
 
+## 2.1 SayHand 项目借鉴（https://github.com/Lenfaa/SayHand，2026-12-30 研读）
+
+SayHand（Rust，语音操作 Windows 的 GUI Agent）中与“Agent 截图查看”相关的细节：
+- **点击前再核对一次画面**：目标周围一小块与截图时不同就不点、带新截图重新判断（`executor.rs`）；
+- **精确点击**：点窄小目标前先局部放大再看一次（`crops.rs`）；
+- **标注跟着内容移动**：滚动/变化后叠加标注需跟随（`track.rs`）。
+
+映射到本项目：
+- `export_page_png` 导出图页 PNG + `zoom_schematic_image` 裁剪放大局部并叠加坐标网格（相当于“放大确认”），
+  已写入 R19：排版视觉核对必须“局部放大 → 判断 → 修改后再导出复核”，不得只看整页缩略图下结论；
+- 校验失败/网表异常时同样“缩小范围”：只放大问题区块、只查单页 DRC / 单器件网络，再决定修改；
+- 后续 M2：可在 PNG 上用 Pillow 叠加器件框/pin 点标注（类似 `annotate.rs`），辅助核对文字重叠与连线。
+
 ## 3. 计划中（M2/M3）
 
 - 工程操作历史与回放：`snapshot` / `history` / `restore` 工具（整目录备份 + 记录级 diff + checksum）。

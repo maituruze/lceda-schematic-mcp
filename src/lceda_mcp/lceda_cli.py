@@ -145,6 +145,7 @@ class LcedaCli:
         headless: bool = True,
         mode: str | None = None,
         wait_timeout: float = 45.0,
+        wait_project: bool = True,
     ) -> dict:
         """打开工程并等待会话状态变为 alive。"""
         args = ["open"]
@@ -160,7 +161,7 @@ class LcedaCli:
         session_id = value.get("sessionId")
         if session_id:
             value["alive"] = self._wait_session_alive(session_id, wait_timeout)
-            if path and value["alive"]:
+            if path and value["alive"] and wait_project:
                 # 工程树异步加载：确认 getCurrentProjectInfo / getAllSchematicsInfo 可用后再返回
                 value["project_ready"] = self._wait_project_ready(session_id, min(wait_timeout, 45.0))
         return value

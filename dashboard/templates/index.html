@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LCEDA MCP · 项目库测试上位机</title>
+  <style>
+    :root {
+      --bg: #0f172a; --panel: #111c33; --panel2: #16233d; --border: #263859;
+      --text: #e6eefc; --muted: #93a4c3; --accent: #38bdf8; --accent2: #a78bfa; --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--text); }
+    header { padding: 18px 28px; border-bottom: 1px solid var(--border); display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    header h1 { font-size: 20px; margin: 0; letter-spacing: .5px; }
+    header .sub { color: var(--muted); font-size: 13px; }
+    header .stats { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill { background: var(--panel2); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 12px; color: var(--muted); }
+    .pill b { color: var(--accent); font-weight: 600; }
+    main { padding: 20px 28px 60px; display: grid; gap: 18px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); cursor: pointer; color: var(--muted); font-size: 13px; }
+    .tab.active { color: #fff; border-color: var(--accent); background: #10324a; }
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+    .panel h2 { font-size: 15px; margin: 0 0 12px; color: #fff; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input, select, button { font: inherit; color: var(--text); background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+    input:focus, select:focus { outline: 1px solid var(--accent); }
+    button { cursor: pointer; }
+    button.primary { background: #0e7490; border-color: #0891b2; color: #fff; }
+    .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: 1fr; } }
+    .result { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 10px; background: var(--panel2); cursor: pointer; }
+    .result:hover { border-color: var(--accent); }
+    .result .top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #1e3a5f; color: #bae6fd; }
+    .tag.chip { background: #3b1e5f; color: #ddd6fe; }
+    .tag.component { background: #22432e; color: #bbf7d0; }
+    .tag.project { background: #4a2d17; color: #fed7aa; }
+    .result .title { font-weight: 600; }
+    .result .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .result .summary { color: #cbd5e1; font-size: 13px; margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    code { background: #0b1222; padding: 1px 6px; border-radius: 4px; font-size: 12px; color: #7dd3fc; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; font-size: 13px; }
+    .kv .k { color: var(--muted); }
+    .viewer { max-width: 100%; border: 1px solid var(--border); border-radius: 8px; margin-top: 8px; }
+    .chips-list { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .chipbtn { font-size: 12px; padding: 3px 8px; border-radius: 6px; background: #1b2b4a; border: 1px solid var(--border); cursor: pointer; }
+    .chipbtn:hover { border-color: var(--accent); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .scroll { max-height: 560px; overflow: auto; }
+    .hidden { display: none !important; }
+    footer { color: var(--muted); font-size: 12px; padding: 10px 28px 30px; }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>LCEDA MCP · 项目库测试上位机</h1>
+    <div class="sub">完整 .eprj3 工程（原理图 + PCB） + 电路 / 芯片目录索引 · 先检索目录 → 拷贝微调</div>
+  </div>
+  <div class="stats">
+    <span class="pill">工程 <b>{{ stats.projects }}</b></span>
+    <span class="pill">图页 <b>{{ stats.pages }}</b></span>
+    <span class="pill">器件 <b>{{ stats.components }}</b></span>
+    <span class="pill">芯片 <b>{{ stats.chips }}</b></span>
+    <span class="pill">电路 <b>{{ stats.circuits }}</b></span>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <div class="tab active" data-tab="search">目录检索</div>
+    <div class="tab" data-tab="projects">项目库</div>
+    <div class="tab" data-tab="chips">芯片速查</div>
+    <div class="tab" data-tab="project-detail">工程详情</div>
+    <div class="tab" data-tab="about">使用说明</div>
+  </div>
+
+  <!-- 目录检索 -->
+  <section id="tab-search">
+    <div class="panel">
+      <h2>目录检索（电路 / 芯片 / 器件 / 工程）</h2>
+      <div class="row">
+        <input id="q" style="min-width: 360px" placeholder="输入芯片型号或功能词，如 SHT40 / ESP32-S3 / 温湿度 / DC-BUCK / AMS1117 / IIC">
+        <select id="kind">
+          <option value="all">全部</option>
+          <option value="circuit">电路 (circuit)</option>
+          <option value="chip">芯片 (chip)</option>
+          <option value="component">器件 (component)</option>
+          <option value="project">工程 (project)</option>
+        </select>
+        <button class="primary" onclick="doSearch()">检索</button>
+        <button onclick="reindex()">重建索引（网表缓存已有时约 2 秒）</button>
+        <span id="status" class="muted"></span>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <div>
+          <div class="muted">点击结果查看详情 →</div>
+          <div id="results" class="scroll" style="margin-top:6px"></div>
+        </div>
+        <div class="panel" style="margin:0; background: #0c1528">
+          <div id="detail"><div class="muted">检索并选择一条记录查看详情。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目库 -->
+  <section id="tab-projects" class="hidden">
+    <div class="panel">
+      <h2>项目库（library/projects，每个工程 = 完整 .eprj3：原理图 + PCB）</h2>
+      <table>
+        <thead><tr><th>id</th><th>名称</th><th>来源</th><th>图页</th><th>PCB</th><th>离线器件</th><th>芯片</th><th>电路</th><th>路径</th><th></th></tr></thead>
+        <tbody>
+        {% for p in projects %}
+          <tr>
+            <td><code>{{ p.id }}</code></td>
+            <td>{{ p.name }}</td>
+            <td class="muted">{{ p.source }}{% if p.source_uuid %} · {{ p.source_uuid[:8] }}…{% endif %}</td>
+            <td>{{ p.page_count }}</td>
+            <td>{{ p.pcb_count }}</td>
+            <td>{{ p.component_count }}</td>
+            <td>{{ stats.chips_by_project.get(p.id, 0) }}</td>
+            <td>{{ stats.circuits_by_project.get(p.id, 0) }}</td>
+            <td class="muted" style="max-width:340px; word-break:break-all">{{ p.path }}</td>
+            <td><button onclick="showProject('{{ p.id }}')">查看</button></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 芯片速查 -->
+  <section id="tab-chips" class="hidden">
+    <div class="panel">
+      <h2>芯片速查</h2>
+      <div class="row">
+        <input id="chipq" placeholder="芯片型号/位号，如 SHT40、ESP32-S3、U11" style="min-width:320px">
+        <button class="primary" onclick="doChipSearch()">搜索芯片</button>
+      </div>
+      <div id="chipresults" class="scroll" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- 工程详情 -->
+  <section id="tab-project-detail" class="hidden">
+    <div class="panel">
+      <h2 id="pd-title">工程详情</h2>
+      <div id="pd-body"><div class="muted">在“项目库”中点击“查看”。</div></div>
+    </div>
+  </section>
+
+  <!-- 使用说明 -->
+  <section id="tab-about" class="hidden">
+    <div class="panel">
+      <h2>测试上位机说明</h2>
+      <ul class="muted" style="line-height: 1.9">
+        <li>数据源：<code>library/projects/&lt;slug&gt;/&lt;slug&gt;.eprj3</code>（完整工程，含原理图与 PCB）+ <code>data/catalog.db</code>（可重建）+ <code>library/index/&lt;slug&gt;.md</code>（人读目录）。</li>
+        <li>目录条目：<b>电路 circuit</b>（按图页分区标签 + 非全局网络扩展得到典型应用器件集）、<b>芯片 chip</b>（型号/立创编号/封装/引脚网络/相邻器件）、<b>器件 component</b>、<b>工程 project</b>。</li>
+        <li>与 MCP 工具对应：<code>search_catalog</code> ↔ 本页“目录检索”；<code>get_circuit / get_chip</code> ↔ 详情面板；<code>search_library_device / datasheet_links</code> 用于目录无记录时的器件库检索与数据手册阅览。</li>
+        <li>重建索引：<code>python tools/catalog_build.py</code>（网表缓存于 <code>data/cache/netlists/</code>）；上位机按钮与命令行等价。</li>
+        <li>渲染图：将 PNG 放入 <code>library/renders/</code> 或 <code>reference/renders/</code> 即可通过 <code>/renders/相对路径</code> 预览；MCP 的 <code>export_page_png + zoom_schematic_image</code> 可导出并局部放大核对。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>LCEDA MCP 测试上位机 · Flask · 数据只读（重建索引除外） · #嘉立创EDA AI生态热身赛</footer>
+
+<script>
+const tabs = document.querySelectorAll('.tab');
+tabs.forEach(t => t.addEventListener('click', () => {
+  tabs.forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  ['search','projects','chips','project-detail','about'].forEach(id => {
+    document.getElementById('tab-' + id).classList.toggle('hidden', id !== t.dataset.tab);
+  });
+}));
+
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+async function doSearch() {
+  const q = document.getElementById('q').value.trim();
+  const kind = document.getElementById('kind').value;
+  const status = document.getElementById('status');
+  status.textContent = '检索中…';
+  const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&kind=${kind}&limit=30`).then(r => r.json());
+  status.textContent = `命中 ${res.total} 条`;
+  const box = document.getElementById('results');
+  if (!res.items.length) { box.innerHTML = '<div class="muted" style="margin-top:8px">没有命中。</div>'; return; }
+  box.innerHTML = res.items.map((it, idx) => `
+    <div class="result" data-idx="${idx}" onclick='openItem(${JSON.stringify(it)})'>
+      <div class="top"><span class="tag ${esc(it.kind)}">${esc(it.kind)}</span><span class="title">${esc(it.title)}</span>
+        <span class="muted" style="margin-left:auto">score ${it.score}</span></div>
+      <div class="meta">${esc(it.project_id)} · ${esc(it.schematic || '-')} / ${esc(it.page || '-')} · <code>${esc(it.id)}</code></div>
+      <div class="summary">${esc(it.summary || '')}</div>
+    </div>`).join('');
+}
+
+async function openItem(it) {
+  const detail = document.getElementById('detail');
+  detail.innerHTML = '<div class="muted">读取中…</div>';
+  if (it.kind === 'circuit') {
+    const data = await fetch('/api/circuit/' + encodeURIComponent(it.id)).then(r => r.json());
+    const c = data.circuit;
+    detail.innerHTML = `
+      <h2>${esc(c.title)} <span class="tag">电路</span></h2>
+      <div class="kv">
+        <div class="k">circuit_id</div><div><code>${esc(c.id)}</code></div>
+        <div class="k">工程/图页</div><div>${esc(c.project_name || c.project_id)} · ${esc(c.schematic)} / ${esc(c.page_title)}</div>
+        <div class="k">源文件</div><div class="muted">${esc(c.source_file)}</div>
+        <div class="k">摘要</div><div>${esc(c.summary)}</div>
+        <div class="k">网络</div><div>${(c.nets || []).map(n => `<code>${esc(n)}</code>`).join(' ')}</div>
+        <div class="k">工程目录</div><div class="muted" style="word-break:break-all">${esc(c.project_path || '')}</div>
+      </div>
+      <h2 style="margin-top:14px">关键芯片</h2>
+      <div class="chips-list">${(c.chips || []).map(ch => `<span class="chipbtn" onclick='chipSearch(${JSON.stringify(ch.mpn || ch.designator)})'>${esc(ch.designator)} ${esc(ch.mpn || ch.name)}</span>`).join('') || '<span class="muted">无 U 类芯片</span>'}</div>
+      <h2 style="margin-top:14px">器件清单（${c.components.length}）</h2>
+      <div class="scroll"><table><thead><tr><th>位号</th><th>型号/名称</th><th>值</th><th>封装</th><th>立创</th></tr></thead><tbody>
+      ${c.components.map(x => `<tr><td>${esc(x.designator)}</td><td>${esc(x.mpn || x.name)}</td><td>${esc(x.value)}</td><td>${esc(x.footprint)}</td><td>${esc(x.supplier_part)}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  } else if (it.kind === 'chip') {
+    const data = await fetch('/api/chip/' + encodeURIComponent(it.id)).then(r => r.json());
+    const ch = data.chip;
+    detail.innerHTML = `
+      <h2>${esc(ch.designator)} · ${esc(ch.mpn || ch.name)} <span class="tag chip">芯片</span></h2>
+      <div class="kv">
+        <div class="k">chip_id</div><div><code>${esc(ch.id)}</code></div>
+        <div class="k">工程/图页</div><div>${esc(ch.project_name || ch.project_id)} · ${esc(ch.schematic)} / ${esc(ch.page_title)}</div>
+        <div class="k">型号/名称</div><div>${esc(ch.mpn || '-')} / ${esc(ch.name || '-')}</div>
+        <div class="k">立创编号</div><div>${esc(ch.supplier_part || '-')}</div>
+        <div class="k">封装</div><div>${esc(ch.footprint || '-')}</div>
+        <div class="k">引脚数</div><div>${ch.pin_count || '-'}</div>
+        <div class="k">所在分区</div><div>${esc(ch.nearest_label || '-')}</div>
+        <div class="k">连接网络</div><div>${(ch.nets || []).map(n => `<code>${esc(n)}</code>`).join(' ')}</div>
+      </div>
+      <h2 style="margin-top:14px">相邻外围器件（共享网络）</h2>
+      <div class="scroll"><table><thead><tr><th>位号</th><th>型号/名称</th><th>值</th><th>共享网络数</th></tr></thead><tbody>
+      ${(ch.neighbors || []).map(n => `<tr><td>${esc(n.designator)}</td><td>${esc(n.mpn || n.name)}</td><td>${esc(n.value)}</td><td>${n.shared_net_count}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  } else if (it.kind === 'project') {
+    showProject(it.id);
+  } else {
+    detail.innerHTML = `<h2>${esc(it.title)} <span class="tag component">器件</span></h2>
+      <div class="kv"><div class="k">id</div><div><code>${esc(it.id)}</code></div><div class="k">摘要</div><div>${esc(it.summary)}</div></div>
+      <p class="muted">属于 ${esc(it.project_id)} · ${esc(it.schematic)} / ${esc(it.page)}</p>`;
+  }
+}
+
+async function showProject(pid) {
+  tabs.forEach(x => x.classList.toggle('active', x.dataset.tab === 'project-detail'));
+  ['search','projects','chips','project-detail','about'].forEach(id => document.getElementById('tab-' + id).classList.toggle('hidden', id !== 'project-detail'));
+  const data = await fetch('/api/project/' + encodeURIComponent(pid)).then(r => r.json());
+  const p = data.project;
+  document.getElementById('pd-title').textContent = `${p.name}（${p.id}）`;
+  const renders = [];
+  document.getElementById('pd-body').innerHTML = `
+    <div class="panel" style="background:#0c1528">
+      <div class="kv">
+        <div class="k">完整工程</div><div class="muted" style="word-break:break-all">${esc(p.path)}</div>
+        <div class="k">清单</div><div class="muted" style="word-break:break-all">${esc(p.manifest)}</div>
+        <div class="k">来源</div><div>${esc(p.source || '-')} ${p.source_uuid ? '· UUID <code>' + esc(p.source_uuid) + '</code>' : ''}</div>
+        <div class="k">说明</div><div>${esc(p.description || '-')}</div>
+        <div class="k">规模</div><div>${p.page_count} 图页 / ${p.pcb_count} PCB / ${p.component_count} 离线器件 / ${p.chips.length} 芯片 / ${p.circuits.length} 电路</div>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:14px">
+      <div>
+        <h2>图页</h2>
+        <table><thead><tr><th>原理图</th><th>图页</th><th>真实器件</th><th>离线网络</th><th>文件</th></tr></thead><tbody>
+        ${(p.pages || []).map(pg => `<tr><td>${esc(pg.schematic)}</td><td>${esc(pg.title)}</td><td>${pg.real_component_count}</td><td>${pg.net_count}</td><td class="muted">${esc(pg.file)}</td></tr>`).join('')}
+        </tbody></table>
+        <h2 style="margin-top:14px">PCB（完整工程内）</h2>
+        <div>${(p.pcbs || []).map(x => `<code>${esc(x)}</code>`).join(' ') || '<span class="muted">无</span>'}</div>
+      </div>
+      <div>
+        <h2>芯片（${p.chips.length}）</h2>
+        <div class="scroll" style="max-height:260px"><table><thead><tr><th>位号</th><th>型号</th><th>立创</th><th>分区</th></tr></thead><tbody>
+        ${p.chips.map(ch => `<tr><td>${esc(ch.designator)}</td><td>${esc(ch.mpn || ch.name)}</td><td>${esc(ch.supplier_part)}</td><td class="muted">${esc(ch.nearest_label)}</td></tr>`).join('')}
+        </tbody></table></div>
+      </div>
+    </div>
+    <h2 style="margin-top:14px">电路目录（${p.circuits.length}）</h2>
+    <div class="scroll" style="max-height:320px"><table><thead><tr><th>circuit_id</th><th>标题</th><th>类型</th><th>图页</th><th>摘要</th></tr></thead><tbody>
+    ${p.circuits.map(c => `<tr><td><code>${esc(c.id)}</code></td><td>${esc(c.title)}</td><td>${esc(c.kind)}</td><td class="muted">${esc(c.page_title)}</td><td class="muted">${esc((c.summary || '').slice(0, 120))}</td></tr>`).join('')}
+    </tbody></table></div>
+  `;
+}
+
+async function doChipSearch() {
+  const q = document.getElementById('chipq').value.trim();
+  const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&kind=chip&limit=30`).then(r => r.json());
+  const box = document.getElementById('chipresults');
+  if (!res.items.length) { box.innerHTML = '<div class="muted">无命中。</div>'; return; }
+  box.innerHTML = res.items.map(it => `
+    <div class="result" onclick='openItem(${JSON.stringify(it)})'>
+      <div class="top"><span class="tag chip">chip</span><span class="title">${esc(it.title)}</span></div>
+      <div class="meta">${esc(it.project_id)} · ${esc(it.schematic)} / ${esc(it.page)} · <code>${esc(it.id)}</code></div>
+      <div class="summary">${esc(it.summary)}</div>
+    </div>`).join('');
+  // 切回检索面板显示详情
+  document.querySelector('.tab[data-tab="search"]').click();
+  document.getElementById('results').innerHTML = box.innerHTML;
+}
+
+async function chipSearch(q) {
+  document.getElementById('q').value = q || '';
+  document.getElementById('kind').value = 'chip';
+  await doSearch();
+}
+
+async function reindex() {
+  const status = document.getElementById('status');
+  status.textContent = '重建索引中…';
+  const r = await fetch('/api/reindex', {method: 'POST'}).then(x => x.json());
+  status.textContent = r.ok ? '重建完成（刷新页面查看统计）' : '重建失败：' + (r.stderr || '').slice(0, 120);
+  if (r.ok) setTimeout(() => location.reload(), 800);
+}
+
+document.getElementById('q').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+document.getElementById('chipq').addEventListener('keydown', e => { if (e.key === 'Enter') doChipSearch(); });
+doSearch();
+</script>
+</body>
+</html>
